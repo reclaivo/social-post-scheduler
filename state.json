@@ -18,21 +18,21 @@
     "x-20261216-1530|x": {
       "state": "created",
       "buffer_post_id": "6b21fda615fab30c3c4f9d62",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-16T15:30:00+00:00",
       "recorded_at": "2026-12-16T02:55:34+00:00"
     },
     "x-20261216-1730|x": {
       "state": "created",
       "buffer_post_id": "6b21fda611a78920f85fc998",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-16T17:30:00+00:00",
       "recorded_at": "2026-12-16T02:55:34+00:00"
     },
     "x-20261216-1930|x": {
       "state": "created",
       "buffer_post_id": "6b21fda6ff6a69206465941a",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-16T19:30:00+00:00",
       "recorded_at": "2026-12-16T02:55:35+00:00"
     },
@@ -60,21 +60,21 @@
     "x-20261216-1530|threads": {
       "state": "created",
       "buffer_post_id": "6b21fda75737ad864460243d",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-16T15:30:00+00:00",
       "recorded_at": "2026-12-16T02:55:35+00:00"
     },
     "x-20261216-1730|threads": {
       "state": "created",
       "buffer_post_id": "6b21fda73bd148c2c9a40c74",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-16T17:30:00+00:00",
       "recorded_at": "2026-12-16T02:55:35+00:00"
     },
     "x-20261216-1930|threads": {
       "state": "created",
       "buffer_post_id": "6b21fda75737ad864460243e",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-16T19:30:00+00:00",
       "recorded_at": "2026-12-16T02:55:35+00:00"
     },
@@ -126,6 +126,48 @@
       "status": "scheduled",
       "due_at": "2026-12-17T15:30:00+00:00",
       "recorded_at": "2026-12-16T15:26:20+00:00"
+    },
+    "x-20261217-1730|x": {
+      "state": "created",
+      "buffer_post_id": "6b22f7038a10d73317092842",
+      "status": "scheduled",
+      "due_at": "2026-12-17T17:30:00+00:00",
+      "recorded_at": "2026-12-16T20:39:31+00:00"
+    },
+    "x-20261217-1930|x": {
+      "state": "created",
+      "buffer_post_id": "6b22f70334bd0f5efd5d4a92",
+      "status": "scheduled",
+      "due_at": "2026-12-17T19:30:00+00:00",
+      "recorded_at": "2026-12-16T20:39:31+00:00"
+    },
+    "x-20261217-2130|x": {
+      "state": "created",
+      "buffer_post_id": "6b22f70437b0bb60c26cc0bf",
+      "status": "scheduled",
+      "due_at": "2026-12-17T21:30:00+00:00",
+      "recorded_at": "2026-12-16T20:39:32+00:00"
+    },
+    "x-20261217-1730|threads": {
+      "state": "created",
+      "buffer_post_id": "6b22f704a82de17990b48033",
+      "status": "scheduled",
+      "due_at": "2026-12-17T17:30:00+00:00",
+      "recorded_at": "2026-12-16T20:39:32+00:00"
+    },
+    "x-20261217-1930|threads": {
+      "state": "created",
+      "buffer_post_id": "6b22f70404abdfeebe93fcdd",
+      "status": "scheduled",
+      "due_at": "2026-12-17T19:30:00+00:00",
+      "recorded_at": "2026-12-16T20:39:32+00:00"
+    },
+    "x-20261217-2130|threads": {
+      "state": "created",
+      "buffer_post_id": "6b22f70434bd0f5efd5d4a95",
+      "status": "scheduled",
+      "due_at": "2026-12-17T21:30:00+00:00",
+      "recorded_at": "2026-12-16T20:39:33+00:00"
     }
   }
 }

@@ -36,6 +36,8 @@ CONFIG_FILE = os.path.join(ROOT, "config.json")
 API_URL = "https://api.buffer.com"
 QUEUED_STATUSES = ("scheduled", "sending", "needs_approval")
 DEFAULT_CHANNELS = ["x", "threads"]
+DEFAULT_THREADS_TOPIC = "AI Threads"
+THREADS_TOPIC_MAX = 50
 
 POSTS_Q = """
 query($org: OrganizationId!, $ch: [ChannelId!], $after: String) {
@@ -114,6 +116,14 @@ def first_line(text):
     return ""
 
 
+def threads_topic(post_topic, default):
+    """One Threads topic label, at most 50 characters. A per-post topic overrides the default."""
+    chosen = post_topic if isinstance(post_topic, str) and post_topic.strip() else default
+    if not isinstance(chosen, str) or not chosen.strip():
+        chosen = DEFAULT_THREADS_TOPIC
+    return chosen.strip()[:THREADS_TOPIC_MAX]
+
+
 def fetch_buffer_posts(key, org, channel_ids):
     out, after, calls = [], None, 0
     while True:
@@ -165,6 +175,7 @@ def main():
     max_queue = int(cfg.get("max_queue_per_channel", 10))
     lead = dt.timedelta(minutes=int(cfg.get("min_lead_minutes", 10)))
     limits = cfg.get("char_limits", {})
+    default_topic = threads_topic(None, cfg.get("threads_topic", DEFAULT_THREADS_TOPIC))
 
     data = load_json(POSTS_FILE)
     planned = data["posts"] if isinstance(data, dict) else data
@@ -173,6 +184,7 @@ def main():
 
     problems = []
     items = []  # (due, post_id, channel, text)
+    topic_overrides = {}
     seen_ids = set()
     for p in planned:
         pid = p.get("id") or ""
@@ -187,6 +199,8 @@ def main():
             problems.append(f"{pid}: duplicate id in posts file, skipped")
             continue
         seen_ids.add(pid)
+        if isinstance(p.get("topic"), str) and p["topic"].strip():
+            topic_overrides[pid] = threads_topic(p["topic"], default_topic)
         for ch in p.get("channels") or DEFAULT_CHANNELS:
             if ch not in channels:
                 problems.append(f"{pid}: unknown channel {ch!r}, skipped")
@@ -270,7 +284,7 @@ def main():
             inp = {"channelId": cid, "text": text, "assets": [], "mode": "customScheduled",
                    "schedulingType": "automatic", "needsApproval": False, "dueAt": due_s}
             if ch == "threads":
-                inp["metadata"] = {"threads": {"type": "post"}}
+                inp["metadata"] = {"threads": {"type": "post", "topic": topic_overrides.get(pid, default_topic)}}
             creates += 1
             try:
                 res = gql(key, CREATE_M, {"input": inp})["createPost"]

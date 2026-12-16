@@ -1,0 +1,384 @@
+{
+  "timezone": "Europe/London",
+  "_note": "Each post goes to every channel listed. Times carry a UK offset (+00:00 in winter, +01:00 in summer). See README.md.",
+  "posts": [
+    {
+      "id": "x-20261216-0830",
+      "at": "2026-12-16T08:30+00:00",
+      "text": "Most small businesses do not need a clever agent yet.\n\nThey need one boring job to happen the same way every time, even on the days nobody has time to check it.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261216-1130",
+      "at": "2026-12-16T11:30+00:00",
+      "text": "Today I am sketching a small n8n flow that turns a product enquiry into a tidy row in a sheet.\n\nThe hard part is not the nodes. It is deciding what the row should look like before anything gets built.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261216-1530",
+      "at": "2026-12-16T15:30+00:00",
+      "text": "Hot take. Prompt engineering gets far too much credit in small business automation.\n\nClean data and a clear process do most of the work.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261216-1730",
+      "at": "2026-12-16T17:30+00:00",
+      "text": "Give an AI agent one job, one rule for when it stops, and one person who checks it.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261216-1930",
+      "at": "2026-12-16T19:30+00:00",
+      "text": "Something I keep noticing with online shops.\n\nEveryone has plenty of product photos, but turning them into fresh ad videos every week is still slow and fiddly.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261216-2130",
+      "at": "2026-12-16T21:30+00:00",
+      "text": "Late thought. The best automations are the ones you forget exist until you switch them off.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261217-0830",
+      "at": "2026-12-17T08:30+00:00",
+      "text": "Today I built a tiny test for an AI step.\n\nI gave it a handful of old examples where I already knew the right answer, and it showed me exactly where it drifts. Far more useful than reading the output once and hoping.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261217-1130",
+      "at": "2026-12-17T11:30+00:00",
+      "text": "Automation is not about removing people. It is about removing the copy and paste.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261217-1530",
+      "at": "2026-12-17T15:30+00:00",
+      "text": "Unpopular opinion in the builder crowd.\n\nA Google Sheet with clear columns beats a half finished custom app for most small teams, and it is much easier to hand over.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261217-1730",
+      "at": "2026-12-17T17:30+00:00",
+      "text": "If you sell on Amazon, which part of a listing takes the longest to get right?\n\nThe main image, the title, or the bullet points?",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261217-1930",
+      "at": "2026-12-17T19:30+00:00",
+      "text": "A small rule I like when using Make or Zapier.\n\nAdd a note on every step saying what it does and why. Future you will be grateful when something breaks at the worst moment.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261217-2130",
+      "at": "2026-12-17T21:30+00:00",
+      "text": "AI agents will not replace small teams. They will quietly take over the jobs nobody wanted anyway.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261218-0830",
+      "at": "2026-12-18T08:30+00:00",
+      "text": "Friday thought.\n\nIf a task only happens once a quarter, automating it is probably not worth the setup. Frequency matters more than how annoying the task feels.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261218-1130",
+      "at": "2026-12-18T11:30+00:00",
+      "text": "Honest question for people running a small agency or online business.\n\nWhich weekly report do you still put together by hand, even though the numbers already live in your tools?",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261218-1530",
+      "at": "2026-12-18T15:30+00:00",
+      "text": "Today I spent the afternoon trying to break my own workflow on purpose.\n\nEmpty fields, odd characters, a duplicate entry. It is the quickest way to find out whether an automation is ready for real use.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261218-1730",
+      "at": "2026-12-18T17:30+00:00",
+      "text": "There is a whole category of software that charges enterprise prices for one small feature.\n\nThose gaps are where tiny tools charging £50 to £100 a month can do really well.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261218-1930",
+      "at": "2026-12-18T19:30+00:00",
+      "text": "An AI agent is only as good as the instructions it can actually follow.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261218-2130",
+      "at": "2026-12-18T21:30+00:00",
+      "text": "Small businesses do not want to learn AI. They want Friday to finish earlier.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261219-0830",
+      "at": "2026-12-19T08:30+00:00",
+      "text": "Weekend project idea for anyone learning automation.\n\nPick one task you did by hand this week and rebuild it in n8n with dummy data only. You will learn more in an afternoon than from a week of tutorials.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261219-1130",
+      "at": "2026-12-19T11:30+00:00",
+      "text": "Today I tidied up an old workflow and deleted two steps that did nothing useful.\n\nIt runs the same as before, just with fewer places for things to go wrong.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261219-1530",
+      "at": "2026-12-19T15:30+00:00",
+      "text": "Builders love debating which model is smartest.\n\nSmall business owners mostly care whether the thing works on Monday morning without them.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261219-1730",
+      "at": "2026-12-19T17:30+00:00",
+      "text": "Curious about product video for small online brands.\n\nDo you make your ad videos in house, use AI tools, or pay someone else to do it?",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261219-1930",
+      "at": "2026-12-19T19:30+00:00",
+      "text": "Reliability is a feature, and most AI demos skip it.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261219-2130",
+      "at": "2026-12-19T21:30+00:00",
+      "text": "The future of small business software is fewer tabs, not more features.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261220-0830",
+      "at": "2026-12-20T08:30+00:00",
+      "text": "Sunday reset.\n\nBefore adding a new AI tool, list every app your business already pays for. It is surprising how often one of them already does the thing you were about to buy.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261220-1130",
+      "at": "2026-12-20T11:30+00:00",
+      "text": "A chatbot answers. An agent acts.\n\nThat difference is exactly why an agent needs clearer limits before it goes live.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261220-1530",
+      "at": "2026-12-20T15:30+00:00",
+      "text": "Some of the best micro SaaS ideas are hiding in messy shared spreadsheets.\n\nWhen a team keeps a sheet alive with colour codes and notes in the margins, there is usually a job that deserves its own small tool.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261220-1730",
+      "at": "2026-12-20T17:30+00:00",
+      "text": "Today I wrote down every step of a task before automating it, including the bits I normally do without thinking.\n\nThose hidden bits are where automations usually fall over.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261220-1930",
+      "at": "2026-12-20T19:30+00:00",
+      "text": "What is a tool you pay for every month that you secretly think a weekend build could replace?",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261220-2130",
+      "at": "2026-12-20T21:30+00:00",
+      "text": "Soon the question will not be whether a business uses AI agents, but how well it checks what they did.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261221-0830",
+      "at": "2026-12-21T08:30+00:00",
+      "text": "Monday reminder for anyone building with AI.\n\nStart with the task that is boring, frequent and easy to check. Save the exciting stuff for later.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261221-1130",
+      "at": "2026-12-21T11:30+00:00",
+      "text": "Nobody gets excited about error handling until the first silent failure.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261221-1530",
+      "at": "2026-12-21T15:30+00:00",
+      "text": "Self hosted n8n or n8n Cloud?\n\nI keep going back and forth. Owning the setup feels good until updates and backups become your job too.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261221-1730",
+      "at": "2026-12-21T17:30+00:00",
+      "text": "For small online businesses, the slowest part of launching a new product is rarely the product itself.\n\nIt is usually the photos, the video and the listing copy.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261221-1930",
+      "at": "2026-12-21T19:30+00:00",
+      "text": "Today I tried getting an AI model to sort customer questions into categories.\n\nIt did well on the clear ones and wobbled on anything vague, which is a good reminder to send the unclear ones to a person.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261221-2130",
+      "at": "2026-12-21T21:30+00:00",
+      "text": "Within a few years, every small business will have workflows running in the background that nobody remembers setting up.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261222-0830",
+      "at": "2026-12-22T08:30+00:00",
+      "text": "A good automation should be boring to watch.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261222-1130",
+      "at": "2026-12-22T11:30+00:00",
+      "text": "Something agencies could probably automate more.\n\nChasing approvals on creative work. A simple reminder that goes out on its own saves a lot of awkward follow ups.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261222-1530",
+      "at": "2026-12-22T15:30+00:00",
+      "text": "Today I mapped a simple booking process from start to finish on paper.\n\nSeeing it laid out made it obvious which two steps were pure repetition and which ones really needed a human.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261222-1730",
+      "at": "2026-12-22T17:30+00:00",
+      "text": "Plenty of legacy tools still look like they were designed before smartphones existed.\n\nIf you use one every week, what is it and what would you change first?",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261222-1930",
+      "at": "2026-12-22T19:30+00:00",
+      "text": "My favourite kind of AI workflow is the one where a person still says yes before anything goes out.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261222-2130",
+      "at": "2026-12-22T21:30+00:00",
+      "text": "The small businesses that win with AI will be the ones that fixed their processes before they automated them.",
+      "channels": [
+        "x",
+        "threads"
+      ]
+    }
+  ]
+}

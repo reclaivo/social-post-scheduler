@@ -1,0 +1,59 @@
+name: Buffer top-up
+
+on:
+  schedule:
+    # Every 2 hours, at :17 past (UTC). GitHub cron is always UTC and can start a few minutes late.
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Plan only (read Buffer, create nothing)"
+        type: boolean
+        default: false
+  push:
+    paths:
+      - "posts/**"
+      - "scripts/**"
+      - "config.json"
+      - ".github/workflows/buffer-topup.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: buffer-topup
+  cancel-in-progress: false
+
+jobs:
+  topup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Top up Buffer queues
+        id: topup
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+        run: python3 scripts/topup.py
+
+      - name: Save state
+        if: steps.topup.outputs.state_changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Buffer state [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin "${{ github.event.repository.default_branch }}" && git push && exit 0
+            sleep 5
+          done
+          exit 1

@@ -1,0 +1,319 @@
+#!/usr/bin/env python3
+"""Keep Buffer's X and Threads queues topped up from posts/posts.json.
+
+Runs on a GitHub Actions schedule. Each run:
+  1. reads every post Buffer knows about on the X and Threads channels (one read query),
+  2. works out which planned posts are already queued or already sent (in Buffer, or in state.json),
+  3. schedules the next due planned posts, earliest first, until each channel holds
+     max_queue_per_channel posts (Buffer Free allows 10 scheduled posts per channel),
+  4. records what it scheduled in state.json so nothing is ever posted twice.
+
+Duplicate safety:
+  * a planned post/channel is skipped if state.json already has it,
+  * or if Buffer has any post on that channel (scheduled, sent, draft, error, anything)
+    with the same text, or at the same minute with the same first line,
+  * the state entry is written as "pending" BEFORE the create call, so if a run dies
+    mid-way the next run checks Buffer rather than blindly creating again,
+  * posts whose time has passed, or is less than min_lead_minutes away, are never scheduled.
+
+Usage:
+  python3 scripts/topup.py            # real run (needs BUFFER_API_KEY)
+  python3 scripts/topup.py --dry-run  # reads Buffer, prints the plan, creates and writes nothing
+Never prints the API key. Standard library only.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+POSTS_FILE = os.path.join(ROOT, "posts", "posts.json")
+STATE_FILE = os.path.join(ROOT, "state.json")
+CONFIG_FILE = os.path.join(ROOT, "config.json")
+API_URL = "https://api.buffer.com"
+QUEUED_STATUSES = ("scheduled", "sending", "needs_approval")
+DEFAULT_CHANNELS = ["x", "threads"]
+
+POSTS_Q = """
+query($org: OrganizationId!, $ch: [ChannelId!], $after: String) {
+  posts(first: 100, after: $after, input: {organizationId: $org, filter: {channelIds: $ch}}) {
+    edges { node { id status dueAt channelId text } }
+    pageInfo { hasNextPage endCursor }
+  }
+}"""
+
+CREATE_M = """
+mutation($input: CreatePostInput!) {
+  createPost(input: $input) {
+    __typename
+    ... on PostActionSuccess { post { id status dueAt channelId } }
+    ... on MutationError { message }
+  }
+}"""
+
+
+def now_utc():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def log(msg):
+    print(f"{now_utc().strftime('%Y-%m-%d %H:%M:%S')}Z {msg}", flush=True)
+
+
+def load_json(path, default=None):
+    if not os.path.exists(path):
+        return default
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_json(path, data):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+def gql(key, query, variables=None):
+    body = json.dumps({"query": query, "variables": variables or {}}).encode()
+    req = urllib.request.Request(API_URL, data=body, method="POST", headers={
+        "Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read().decode(errors='replace')[:400]}")
+    if data.get("errors"):
+        raise RuntimeError("GraphQL errors: " + json.dumps(data["errors"])[:400])
+    return data["data"]
+
+
+def parse_time(s):
+    t = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    if t.tzinfo is None:
+        raise ValueError(f"time {s!r} has no UTC offset")
+    return t.astimezone(dt.timezone.utc)
+
+
+def minute(t):
+    return t.replace(second=0, microsecond=0)
+
+
+def norm(text):
+    return " ".join((text or "").split())
+
+
+def first_line(text):
+    for ln in (text or "").strip().splitlines():
+        if ln.strip():
+            return " ".join(ln.split())
+    return ""
+
+
+def fetch_buffer_posts(key, org, channel_ids):
+    out, after, calls = [], None, 0
+    while True:
+        d = gql(key, POSTS_Q, {"org": org, "ch": channel_ids, "after": after})["posts"]
+        calls += 1
+        out += [e["node"] for e in d["edges"]]
+        if not d["pageInfo"]["hasNextPage"]:
+            return out, calls
+        after = d["pageInfo"]["endCursor"]
+
+
+class ChannelIndex:
+    """What Buffer already holds on one channel, for duplicate checks."""
+
+    def __init__(self, posts):
+        self.posts = posts
+        self.by_id = {p["id"]: p for p in posts}
+        self.texts = {}
+        self.slots = {}
+        for p in posts:
+            self.add(p)
+
+    def add(self, p):
+        self.texts.setdefault(norm(p["text"]), p)
+        if p.get("dueAt"):
+            self.slots.setdefault((minute(parse_time(p["dueAt"])), first_line(p["text"])), p)
+
+    def find(self, text, due):
+        return self.texts.get(norm(text)) or self.slots.get((minute(due), first_line(text)))
+
+    def queued(self):
+        return sum(1 for p in self.posts if p["status"] in QUEUED_STATUSES)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true", help="plan only, create and write nothing")
+    args = ap.parse_args()
+    dry = args.dry_run or os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
+
+    key = os.environ.get("BUFFER_API_KEY", "").strip()
+    if not key:
+        log("ERROR: BUFFER_API_KEY is not set. Add it as a repository secret named BUFFER_API_KEY.")
+        return 2
+
+    cfg = load_json(CONFIG_FILE)
+    org = cfg["organization_id"]
+    channels = cfg["channels"]
+    max_queue = int(cfg.get("max_queue_per_channel", 10))
+    lead = dt.timedelta(minutes=int(cfg.get("min_lead_minutes", 10)))
+    limits = cfg.get("char_limits", {})
+
+    data = load_json(POSTS_FILE)
+    planned = data["posts"] if isinstance(data, dict) else data
+    state = load_json(STATE_FILE, {"version": 1, "entries": {}})
+    entries = state.setdefault("entries", {})
+
+    problems = []
+    items = []  # (due, post_id, channel, text)
+    seen_ids = set()
+    for p in planned:
+        pid = p.get("id") or ""
+        try:
+            due = parse_time(p["at"])
+        except Exception as e:
+            problems.append(f"{pid or p.get('at')}: bad time ({e})")
+            continue
+        if not pid:
+            pid = "p-" + due.strftime("%Y%m%d-%H%M")
+        if pid in seen_ids:
+            problems.append(f"{pid}: duplicate id in posts file, skipped")
+            continue
+        seen_ids.add(pid)
+        for ch in p.get("channels") or DEFAULT_CHANNELS:
+            if ch not in channels:
+                problems.append(f"{pid}: unknown channel {ch!r}, skipped")
+                continue
+            lim = limits.get(ch)
+            if lim and len(p["text"]) > lim:
+                problems.append(f"{pid}: {len(p['text'])} chars is over the {ch} limit of {lim}, skipped")
+                continue
+            items.append((due, pid, ch, p["text"]))
+    items.sort(key=lambda x: (x[0], x[1], x[2]))
+
+    buffer_posts, reads = fetch_buffer_posts(key, org, list(channels.values()))
+    index = {name: ChannelIndex([b for b in buffer_posts if b["channelId"] == cid])
+             for name, cid in channels.items()}
+    now = now_utc()
+    state_changed = False
+
+    todo = {name: [] for name in channels}
+    stats = {name: {"already": 0, "past": 0, "attention": 0} for name in channels}
+    for due, pid, ch, text in items:
+        skey = f"{pid}|{ch}"
+        idx = index[ch]
+        ent = entries.get(skey)
+        found = idx.find(text, due)
+        if ent is not None:
+            # Recorded earlier. If Buffer confirms it, refresh status. If Buffer no longer has it
+            # and it was really created, it was deleted by hand: respect that and never recreate.
+            if found is not None and ent.get("buffer_post_id") != found["id"]:
+                ent["buffer_post_id"] = found["id"]
+                state_changed = True
+            if found is not None and ent.get("status") != found["status"]:
+                ent["status"] = found["status"]
+                state_changed = True
+            if found is not None and ent.get("state") == "pending":
+                ent["state"] = "created"
+                state_changed = True
+            if found is None and ent.get("state") == "pending":
+                # A previous run marked it pending but Buffer does not have it: the create failed.
+                if due > now + lead:
+                    todo[ch].append((due, pid, ch, text))
+                else:
+                    stats[ch]["past"] += 1
+                continue
+            if found is None and ent.get("state") == "created" and due > now:
+                stats[ch]["attention"] += 1
+                log(f"NOTE {skey}: recorded as scheduled but not found in Buffer (deleted there?). Not recreating.")
+            stats[ch]["already"] += 1
+            continue
+        if found is not None:
+            stats[ch]["already"] += 1
+            if not dry:
+                entries[skey] = {"state": "created", "buffer_post_id": found["id"], "status": found["status"],
+                                 "due_at": due.isoformat(), "source": "found_in_buffer",
+                                 "recorded_at": now.isoformat(timespec="seconds")}
+                state_changed = True
+            continue
+        if due <= now + lead:
+            stats[ch]["past"] += 1
+            continue
+        todo[ch].append((due, pid, ch, text))
+
+    creates = 0
+    errors = []
+    summary = []
+    for ch, cid in channels.items():
+        idx = index[ch]
+        queued_before = idx.queued()
+        slots = max(0, max_queue - queued_before)
+        scheduled = []
+        for due, pid, _, text in todo[ch][:slots]:
+            due_s = due.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+            label = due.strftime("%Y-%m-%d %H:%M UTC")
+            if dry:
+                scheduled.append(label + " (dry-run)")
+                continue
+            skey = f"{pid}|{ch}"
+            entries[skey] = {"state": "pending", "due_at": due.isoformat(),
+                             "recorded_at": now_utc().isoformat(timespec="seconds")}
+            save_json(STATE_FILE, state)
+            state_changed = True
+            inp = {"channelId": cid, "text": text, "assets": [], "mode": "customScheduled",
+                   "schedulingType": "automatic", "needsApproval": False, "dueAt": due_s}
+            if ch == "threads":
+                inp["metadata"] = {"threads": {"type": "post"}}
+            creates += 1
+            try:
+                res = gql(key, CREATE_M, {"input": inp})["createPost"]
+            except Exception as e:
+                # Unknown outcome. Leave it pending: the next run looks in Buffer before retrying.
+                errors.append(f"{ch} {label}: {e}")
+                break
+            if res.get("__typename") == "PostActionSuccess" and res["post"]["channelId"] == cid:
+                post = res["post"]
+                entries[skey] = {"state": "created", "buffer_post_id": post["id"], "status": post["status"],
+                                 "due_at": due.isoformat(), "recorded_at": now_utc().isoformat(timespec="seconds")}
+                save_json(STATE_FILE, state)
+                idx.add({"id": post["id"], "status": post["status"], "dueAt": post["dueAt"],
+                         "channelId": cid, "text": text})
+                scheduled.append(f"{label} id={post['id']}")
+            else:
+                # Buffer refused it, so nothing was created. Drop the pending mark so it can be retried.
+                entries.pop(skey, None)
+                save_json(STATE_FILE, state)
+                errors.append(f"{ch} {label}: {res.get('__typename')} {res.get('message')}")
+                break
+        waiting = max(0, len(todo[ch]) - len(scheduled))
+        s = stats[ch]
+        summary.append(f"{ch}: queued_before={queued_before} slots={slots} scheduled_now={len(scheduled)} "
+                       f"already_in_buffer_or_state={s['already']} missed_or_too_close={s['past']} "
+                       f"waiting_for_slot={waiting}" + (" | " + "; ".join(scheduled) if scheduled else ""))
+
+    if state_changed and not dry:
+        save_json(STATE_FILE, state)
+
+    log(("DRY-RUN " if dry else "") + f"reads={reads} creates={creates}")
+    for line in summary:
+        log(line)
+    for p in problems:
+        log("PROBLEM " + p)
+    for e in errors:
+        log("ERROR " + e)
+    gh_out = os.environ.get("GITHUB_OUTPUT")
+    if gh_out:
+        with open(gh_out, "a", encoding="utf-8") as f:
+            f.write(f"state_changed={'true' if state_changed and not dry else 'false'}\n")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

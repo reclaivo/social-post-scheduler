@@ -1,0 +1,10 @@
+{
+  "organization_id": "6b171d3190b1909f40092dbd",
+  "channels": {
+    "x": "6b171d525ead0a865d4b8992",
+    "threads": "6b1b45745ead0a865d8c9573"
+  },
+  "max_queue_per_channel": 10,
+  "min_lead_minutes": 10,
+  "char_limits": {"x": 280, "threads": 500}
+}

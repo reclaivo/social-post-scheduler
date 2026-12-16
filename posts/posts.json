@@ -14,7 +14,7 @@
     {
       "id": "x-20261216-1130",
       "at": "2026-12-16T11:30+00:00",
-      "text": "Today I am sketching a small n8n flow that turns a product enquiry into a tidy row in a sheet.\n\nThe hard part is not the nodes. It is deciding what the row should look like before anything gets built.",
+      "text": "A small n8n flow that turns a product enquiry into a tidy row in a sheet sounds simple enough.\n\nThe hard part is not the nodes. It is deciding what the row should look like before anything gets built.",
       "channels": [
         "x",
         "threads"
@@ -41,7 +41,7 @@
     {
       "id": "x-20261216-1930",
       "at": "2026-12-16T19:30+00:00",
-      "text": "Something I keep noticing with online shops.\n\nEveryone has plenty of product photos, but turning them into fresh ad videos every week is still slow and fiddly.",
+      "text": "Something that comes up a lot with online shops.\n\nEveryone has plenty of product photos, but turning them into fresh ad videos every week is still slow and fiddly.",
       "channels": [
         "x",
         "threads"
@@ -59,7 +59,7 @@
     {
       "id": "x-20261217-0830",
       "at": "2026-12-17T08:30+00:00",
-      "text": "Today I built a tiny test for an AI step.\n\nI gave it a handful of old examples where I already knew the right answer, and it showed me exactly where it drifts. Far more useful than reading the output once and hoping.",
+      "text": "A tiny test goes a long way for any AI step.\n\nRun it on a handful of old examples where the right answer is already known, and it shows exactly where it drifts. Far more useful than reading the output once and hoping.",
       "channels": [
         "x",
         "threads"
@@ -95,7 +95,7 @@
     {
       "id": "x-20261217-1930",
       "at": "2026-12-17T19:30+00:00",
-      "text": "A small rule I like when using Make or Zapier.\n\nAdd a note on every step saying what it does and why. Future you will be grateful when something breaks at the worst moment.",
+      "text": "A small rule worth following when using Make or Zapier.\n\nAdd a note on every step saying what it does and why. Future you will be grateful when something breaks at the worst moment.",
       "channels": [
         "x",
         "threads"
@@ -131,7 +131,7 @@
     {
       "id": "x-20261218-1530",
       "at": "2026-12-18T15:30+00:00",
-      "text": "Today I spent the afternoon trying to break my own workflow on purpose.\n\nEmpty fields, odd characters, a duplicate entry. It is the quickest way to find out whether an automation is ready for real use.",
+      "text": "Try to break a new workflow on purpose before it goes live.\n\nEmpty fields, odd characters, a duplicate entry. It is the quickest way to find out whether an automation is ready for real use.",
       "channels": [
         "x",
         "threads"
@@ -176,7 +176,7 @@
     {
       "id": "x-20261219-1130",
       "at": "2026-12-19T11:30+00:00",
-      "text": "Today I tidied up an old workflow and deleted two steps that did nothing useful.\n\nIt runs the same as before, just with fewer places for things to go wrong.",
+      "text": "Tidying up an old workflow and deleting the steps that do nothing useful is time well spent.\n\nIt runs the same as before, just with fewer places for things to go wrong.",
       "channels": [
         "x",
         "threads"
@@ -248,7 +248,7 @@
     {
       "id": "x-20261220-1730",
       "at": "2026-12-20T17:30+00:00",
-      "text": "Today I wrote down every step of a task before automating it, including the bits I normally do without thinking.\n\nThose hidden bits are where automations usually fall over.",
+      "text": "Write down every step of a task before automating it, including the bits that normally happen without thinking.\n\nThose hidden bits are where automations usually fall over.",
       "channels": [
         "x",
         "threads"
@@ -293,7 +293,7 @@
     {
       "id": "x-20261221-1530",
       "at": "2026-12-21T15:30+00:00",
-      "text": "Self hosted n8n or n8n Cloud?\n\nI keep going back and forth. Owning the setup feels good until updates and backups become your job too.",
+      "text": "Self hosted n8n or n8n Cloud?\n\nIt is a hard one to settle. Owning the setup feels good until updates and backups become your job too.",
       "channels": [
         "x",
         "threads"
@@ -311,7 +311,7 @@
     {
       "id": "x-20261221-1930",
       "at": "2026-12-21T19:30+00:00",
-      "text": "Today I tried getting an AI model to sort customer questions into categories.\n\nIt did well on the clear ones and wobbled on anything vague, which is a good reminder to send the unclear ones to a person.",
+      "text": "An AI model asked to sort customer questions into categories is a good test of where it struggles.\n\nIt tends to do well on the clear ones and wobble on anything vague, which is a good reminder to send the unclear ones to a person.",
       "channels": [
         "x",
         "threads"
@@ -347,7 +347,7 @@
     {
       "id": "x-20261222-1530",
       "at": "2026-12-22T15:30+00:00",
-      "text": "Today I mapped a simple booking process from start to finish on paper.\n\nSeeing it laid out made it obvious which two steps were pure repetition and which ones really needed a human.",
+      "text": "Mapping a simple booking process from start to finish on paper is worth the time.\n\nSeeing it laid out makes it obvious which steps are pure repetition and which ones really need a human.",
       "channels": [
         "x",
         "threads"
@@ -365,7 +365,7 @@
     {
       "id": "x-20261222-1930",
       "at": "2026-12-22T19:30+00:00",
-      "text": "My favourite kind of AI workflow is the one where a person still says yes before anything goes out.",
+      "text": "The best kind of AI workflow is the one where a person still says yes before anything goes out.",
       "channels": [
         "x",
         "threads"

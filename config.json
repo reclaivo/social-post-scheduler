@@ -7,5 +7,6 @@
   "max_queue_per_channel": 10,
   "min_lead_minutes": 10,
   "char_limits": {"x": 280, "threads": 500},
-  "threads_topic": "AI Threads"
+  "threads_topic": "AI Threads",
+  "x_cutoff_hour_london": 16
 }

@@ -14,7 +14,10 @@ Duplicate safety:
     with the same text, or at the same minute with the same first line,
   * the state entry is written as "pending" BEFORE the create call, so if a run dies
     mid-way the next run checks Buffer rather than blindly creating again,
-  * posts whose time has passed, or is less than min_lead_minutes away, are never scheduled.
+  * posts whose time has passed, or is less than min_lead_minutes away, are never scheduled,
+  * the x channel is skipped when the post's Europe/London time is at or after
+    x_cutoff_hour_london (default 16:00). Threads still gets every slot. Evening
+    posts stay in posts.json for Threads and the X Community workflow.
 
 Usage:
   python3 scripts/topup.py            # real run (needs BUFFER_API_KEY)
@@ -28,6 +31,7 @@ import os
 import sys
 import urllib.error
 import urllib.request
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS_FILE = os.path.join(ROOT, "posts", "posts.json")
@@ -38,6 +42,9 @@ QUEUED_STATUSES = ("scheduled", "sending", "needs_approval")
 DEFAULT_CHANNELS = ["x", "threads"]
 DEFAULT_THREADS_TOPIC = "AI Threads"
 THREADS_TOPIC_MAX = 50
+LONDON = ZoneInfo("Europe/London")
+# First London clock hour that is NOT sent to the x channel. 16 keeps 15:30 and skips 16:00.
+DEFAULT_X_CUTOFF_HOUR_LONDON = 16
 
 POSTS_Q = """
 query($org: OrganizationId!, $ch: [ChannelId!], $after: String) {
@@ -124,6 +131,51 @@ def threads_topic(post_topic, default):
     return chosen.strip()[:THREADS_TOPIC_MAX]
 
 
+def x_cutoff_hour(raw):
+    """London clock hour at which the x channel stops, or None to schedule every X post.
+
+    16 means a post at 15:30 Europe/London is scheduled on X and a post at 16:00 is not.
+    None, or 24, turns the cutoff off. The comparison uses Europe/London, so GMT and BST
+    both follow the London clock rather than the UTC offset stored on the post.
+    """
+    if raw is None:
+        return None
+    if isinstance(raw, bool) or not isinstance(raw, int):
+        raise ValueError(f"x_cutoff_hour_london must be an integer 0..24, got {raw!r}")
+    if raw < 0 or raw > 24:
+        raise ValueError(f"x_cutoff_hour_london must be an integer 0..24, got {raw}")
+    if raw == 24:
+        return None
+    return raw
+
+
+def schedules_on_x(due, cutoff_hour):
+    """True when `due` is strictly before cutoff_hour:00 in Europe/London."""
+    if cutoff_hour is None:
+        return True
+    local = due.astimezone(LONDON)
+    return local.timetz().replace(tzinfo=None) < dt.time(cutoff_hour, 0)
+
+
+def select_channels(requested, due, known_channels, x_cutoff):
+    """Channels to schedule for one planned post.
+
+    Returns (selected, unknown, x_skipped). x_skipped is 1 when this post listed x
+    and the London time is at or after the cutoff, otherwise 0.
+    """
+    selected, unknown = [], []
+    x_skipped = 0
+    for ch in requested or DEFAULT_CHANNELS:
+        if ch not in known_channels:
+            unknown.append(ch)
+            continue
+        if ch == "x" and not schedules_on_x(due, x_cutoff):
+            x_skipped += 1
+            continue
+        selected.append(ch)
+    return selected, unknown, x_skipped
+
+
 def fetch_buffer_posts(key, org, channel_ids):
     out, after, calls = [], None, 0
     while True:
@@ -176,6 +228,12 @@ def main():
     lead = dt.timedelta(minutes=int(cfg.get("min_lead_minutes", 10)))
     limits = cfg.get("char_limits", {})
     default_topic = threads_topic(None, cfg.get("threads_topic", DEFAULT_THREADS_TOPIC))
+    config_problem = None
+    try:
+        x_cutoff = x_cutoff_hour(cfg.get("x_cutoff_hour_london", DEFAULT_X_CUTOFF_HOUR_LONDON))
+    except ValueError as e:
+        config_problem = f"{e}; using {DEFAULT_X_CUTOFF_HOUR_LONDON}"
+        x_cutoff = DEFAULT_X_CUTOFF_HOUR_LONDON
 
     data = load_json(POSTS_FILE)
     planned = data["posts"] if isinstance(data, dict) else data
@@ -183,9 +241,12 @@ def main():
     entries = state.setdefault("entries", {})
 
     problems = []
+    if config_problem:
+        problems.append(config_problem)
     items = []  # (due, post_id, channel, text)
     topic_overrides = {}
     seen_ids = set()
+    x_skipped = 0
     for p in planned:
         pid = p.get("id") or ""
         try:
@@ -201,10 +262,11 @@ def main():
         seen_ids.add(pid)
         if isinstance(p.get("topic"), str) and p["topic"].strip():
             topic_overrides[pid] = threads_topic(p["topic"], default_topic)
-        for ch in p.get("channels") or DEFAULT_CHANNELS:
-            if ch not in channels:
-                problems.append(f"{pid}: unknown channel {ch!r}, skipped")
-                continue
+        selected, unknown, skipped_here = select_channels(p.get("channels"), due, channels, x_cutoff)
+        x_skipped += skipped_here
+        for ch in unknown:
+            problems.append(f"{pid}: unknown channel {ch!r}, skipped")
+        for ch in selected:
             lim = limits.get(ch)
             if lim and len(p["text"]) > lim:
                 problems.append(f"{pid}: {len(p['text'])} chars is over the {ch} limit of {lim}, skipped")
@@ -308,14 +370,19 @@ def main():
                 break
         waiting = max(0, len(todo[ch]) - len(scheduled))
         s = stats[ch]
+        cutoff_note = ""
+        if ch == "x" and x_cutoff is not None:
+            cutoff_note = f" skipped_at_or_after_{x_cutoff:02d}00_london={x_skipped}"
         summary.append(f"{ch}: queued_before={queued_before} slots={slots} scheduled_now={len(scheduled)} "
                        f"already_in_buffer_or_state={s['already']} missed_or_too_close={s['past']} "
-                       f"waiting_for_slot={waiting}" + (" | " + "; ".join(scheduled) if scheduled else ""))
+                       f"waiting_for_slot={waiting}{cutoff_note}"
+                       + (" | " + "; ".join(scheduled) if scheduled else ""))
 
     if state_changed and not dry:
         save_json(STATE_FILE, state)
 
-    log(("DRY-RUN " if dry else "") + f"reads={reads} creates={creates}")
+    cutoff_note = "x_cutoff=off" if x_cutoff is None else f"x_cutoff={x_cutoff:02d}:00 Europe/London"
+    log(("DRY-RUN " if dry else "") + f"reads={reads} creates={creates} {cutoff_note}")
     for line in summary:
         log(line)
     for p in problems:

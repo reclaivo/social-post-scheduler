@@ -235,7 +235,7 @@
     "x-20261219-1530|x": {
       "state": "created",
       "buffer_post_id": "6b23e022ce32c16b473da65d",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-19T15:30:00+00:00",
       "recorded_at": "2026-12-17T13:14:10+00:00"
     },
@@ -312,14 +312,14 @@
     "x-20261219-1530|threads": {
       "state": "created",
       "buffer_post_id": "6b252cbe170ef80f0f21e20c",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-19T15:30:00+00:00",
       "recorded_at": "2026-12-18T12:53:18+00:00"
     },
     "x-20261219-1730|threads": {
       "state": "created",
       "buffer_post_id": "6b252cbf18f908a548d3eb7d",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-19T17:30:00+00:00",
       "recorded_at": "2026-12-18T12:53:19+00:00"
     },
@@ -357,6 +357,41 @@
       "status": "scheduled",
       "due_at": "2026-12-20T08:30:00+00:00",
       "recorded_at": "2026-12-19T12:18:59+00:00"
+    },
+    "x-20261222-0830|x": {
+      "state": "created",
+      "buffer_post_id": "6b26ccf5425e7504c45035bc",
+      "status": "scheduled",
+      "due_at": "2026-12-22T08:30:00+00:00",
+      "recorded_at": "2026-12-19T18:29:09+00:00"
+    },
+    "x-20261222-1130|x": {
+      "state": "created",
+      "buffer_post_id": "6b26ccf58853afb10bdc9a57",
+      "status": "scheduled",
+      "due_at": "2026-12-22T11:30:00+00:00",
+      "recorded_at": "2026-12-19T18:29:09+00:00"
+    },
+    "x-20261220-1130|threads": {
+      "state": "created",
+      "buffer_post_id": "6b26ccf5ba690c34a1eff8a7",
+      "status": "scheduled",
+      "due_at": "2026-12-20T11:30:00+00:00",
+      "recorded_at": "2026-12-19T18:29:09+00:00"
+    },
+    "x-20261220-1530|threads": {
+      "state": "created",
+      "buffer_post_id": "6b26ccf68853afb10bdc9a58",
+      "status": "scheduled",
+      "due_at": "2026-12-20T15:30:00+00:00",
+      "recorded_at": "2026-12-19T18:29:10+00:00"
+    },
+    "x-20261220-1730|threads": {
+      "state": "created",
+      "buffer_post_id": "6b26ccf6ba690c34a1eff8a8",
+      "status": "scheduled",
+      "due_at": "2026-12-20T17:30:00+00:00",
+      "recorded_at": "2026-12-19T18:29:10+00:00"
     }
   }
 }

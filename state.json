@@ -326,7 +326,7 @@
     "x-20261219-1930|threads": {
       "state": "created",
       "buffer_post_id": "6b2582412b182f5020bedb43",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-19T19:30:00+00:00",
       "recorded_at": "2026-12-18T18:58:09+00:00"
     },
@@ -347,7 +347,7 @@
     "x-20261219-2130|threads": {
       "state": "created",
       "buffer_post_id": "6b26763226775268ff4da33e",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-19T21:30:00+00:00",
       "recorded_at": "2026-12-19T12:18:58+00:00"
     },

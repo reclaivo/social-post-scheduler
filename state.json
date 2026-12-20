@@ -403,14 +403,14 @@
     "x-20261220-1930|threads": {
       "state": "created",
       "buffer_post_id": "6b27c972c7a6e541bd34d6cd",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-20T19:30:00+00:00",
       "recorded_at": "2026-12-20T12:26:27+00:00"
     },
     "x-20261220-2130|threads": {
       "state": "created",
       "buffer_post_id": "6b27c973cdca2b4c2a831127",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-20T21:30:00+00:00",
       "recorded_at": "2026-12-20T12:26:27+00:00"
     },

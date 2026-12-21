@@ -434,6 +434,27 @@
       "status": "scheduled",
       "due_at": "2026-12-21T15:30:00+00:00",
       "recorded_at": "2026-12-20T18:28:52+00:00"
+    },
+    "x-20261221-1730|threads": {
+      "state": "created",
+      "buffer_post_id": "6b28bd54f2c012c1b7a8d8db",
+      "status": "scheduled",
+      "due_at": "2026-12-21T17:30:00+00:00",
+      "recorded_at": "2026-12-21T05:47:00+00:00"
+    },
+    "x-20261221-1930|threads": {
+      "state": "created",
+      "buffer_post_id": "6b28bd55e5e3a1422b50b7c3",
+      "status": "scheduled",
+      "due_at": "2026-12-21T19:30:00+00:00",
+      "recorded_at": "2026-12-21T05:47:01+00:00"
+    },
+    "x-20261221-2130|threads": {
+      "state": "created",
+      "buffer_post_id": "6b28bd55544619e16062f5b0",
+      "status": "scheduled",
+      "due_at": "2026-12-21T21:30:00+00:00",
+      "recorded_at": "2026-12-21T05:47:01+00:00"
     }
   }
 }

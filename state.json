@@ -395,8 +395,8 @@
     },
     "x-20261222-1530|x": {
       "state": "created",
-      "buffer_post_id": "6b27c972544619e160087983",
-      "status": "scheduled",
+      "buffer_post_id": "6b2aa2df8db021d1e6ee7d0a",
+      "status": "sent",
       "due_at": "2026-12-22T15:30:00+00:00",
       "recorded_at": "2026-12-20T12:26:26+00:00"
     },
@@ -487,7 +487,7 @@
     "x-20261222-1930|threads": {
       "state": "created",
       "buffer_post_id": "6b29b048d0a54c3fadb52e4e",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-22T19:30:00+00:00",
       "recorded_at": "2026-12-21T23:03:36+00:00"
     },

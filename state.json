@@ -563,6 +563,14 @@
       "status": "scheduled",
       "due_at": "2026-12-25T08:30:00+00:00",
       "recorded_at": "2026-12-23T21:46:49+00:00"
+    },
+    "x-20261223-1800|x": {
+      "state": "created",
+      "buffer_post_id": "6b2c41892880381f1916e825",
+      "status": "sent",
+      "due_at": "2026-12-23T21:45:00+00:00",
+      "source": "publish_now",
+      "recorded_at": "2026-12-23T21:47:55+00:00"
     }
   }
 }

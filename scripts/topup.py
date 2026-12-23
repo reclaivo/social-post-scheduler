@@ -9,12 +9,16 @@ Runs on a GitHub Actions schedule. Each run:
   4. records what it scheduled in state.json so nothing is ever posted twice.
 
 Duplicate safety:
-  * a planned post/channel is skipped if state.json already has it,
-  * or if Buffer has any post on that channel (scheduled, sent, draft, error, anything)
-    with the same text, or at the same minute with the same first line,
+  * a planned post/channel is matched first by the Buffer id saved in state.json,
+    then by the same text, or at the same minute with the same first line,
+  * if that queued Buffer post's text differs from posts.json, the text is edited
+    in place; 13:00 posts and posts not defined in posts.json are never edited,
   * the state entry is written as "pending" BEFORE the create call, so if a run dies
     mid-way the next run checks Buffer rather than blindly creating again,
   * posts whose time has passed, or is less than min_lead_minutes away, are never scheduled,
+  * if a posts.json post from 24 Dec 2026 onward is due within 20 minutes, or became
+    due in the last 20 minutes, was never sent, and is not queued because the channel
+    has no free slot, it is published immediately with shareNow,
   * the x channel is skipped when the post's Europe/London time is at or after
     x_cutoff_hour_london (default 16:00). Threads still gets every slot. Evening
     posts stay in posts.json for Threads and the X Community workflow.
@@ -39,6 +43,10 @@ STATE_FILE = os.path.join(ROOT, "state.json")
 CONFIG_FILE = os.path.join(ROOT, "config.json")
 API_URL = "https://api.buffer.com"
 QUEUED_STATUSES = ("scheduled", "sending", "needs_approval")
+SENT_STATUSES = ("sent", "sending")
+FALLBACK_WINDOW = dt.timedelta(minutes=20)
+# Do not publish-now anything due on 23 Dec 2026 or earlier.
+FALLBACK_FROM = dt.datetime(2026, 12, 24, 0, 0, tzinfo=ZoneInfo("Europe/London"))
 DEFAULT_CHANNELS = ["x", "threads"]
 DEFAULT_THREADS_TOPIC = "AI Threads"
 THREADS_TOPIC_MAX = 50
@@ -59,6 +67,15 @@ mutation($input: CreatePostInput!) {
   createPost(input: $input) {
     __typename
     ... on PostActionSuccess { post { id status dueAt channelId } }
+    ... on MutationError { message }
+  }
+}"""
+
+EDIT_M = """
+mutation($input: EditPostInput!) {
+  editPost(input: $input) {
+    __typename
+    ... on PostActionSuccess { post { id status dueAt channelId text } }
     ... on MutationError { message }
   }
 }"""
@@ -206,8 +223,70 @@ class ChannelIndex:
     def find(self, text, due):
         return self.texts.get(norm(text)) or self.slots.get((minute(due), first_line(text)))
 
+    def find_recorded(self, ent, text, due):
+        """Match a recorded post by its saved Buffer id first, then by text."""
+        bid = (ent or {}).get("buffer_post_id")
+        if bid and bid in self.by_id:
+            return self.by_id[bid]
+        return self.find(text, due)
+
     def queued(self):
         return sum(1 for p in self.posts if p["status"] in QUEUED_STATUSES)
+
+    def sent_match(self, text, buffer_id=None):
+        if buffer_id and buffer_id in self.by_id and self.by_id[buffer_id]["status"] in SENT_STATUSES:
+            return self.by_id[buffer_id]
+        for p in self.posts:
+            if p["status"] in SENT_STATUSES and norm(p["text"]) == norm(text):
+                return p
+        return None
+
+
+def london_clock(due_or_stamp):
+    if isinstance(due_or_stamp, str):
+        due_or_stamp = parse_time(due_or_stamp)
+    return due_or_stamp.astimezone(LONDON)
+
+
+def is_thirteen_hundred(post):
+    if not post or not post.get("dueAt"):
+        return False
+    local = london_clock(post["dueAt"])
+    return local.hour == 13 and local.minute == 0
+
+
+def fallback_eligible(due, now):
+    if london_clock(due) < FALLBACK_FROM:
+        return False
+    return (due - FALLBACK_WINDOW) <= now <= (due + FALLBACK_WINDOW)
+
+
+def sync_queued_text(key, found, text, skey, dry, errors):
+    """If a queued posts.json post has different Buffer text, edit it in place."""
+    if found is None or norm(found.get("text")) == norm(text):
+        return
+    if is_thirteen_hundred(found):
+        log(f"NOTE {skey}: repo text differs from Buffer id={found['id']}, but that post is a 13:00 post. Not editing.")
+        return
+    if found.get("status") not in QUEUED_STATUSES:
+        log(f"NOTE {skey}: repo text differs from Buffer id={found['id']} status={found.get('status')}. Not editing a post that is not queued.")
+        return
+    if dry:
+        log(f"DRY-RUN EDIT {skey}: would update Buffer id={found['id']} text in place")
+        return
+    try:
+        res = gql(key, EDIT_M, {"input": {"id": found["id"], "text": text}})["editPost"]
+    except Exception as e:
+        log(f"NOTE {skey}: repo text differs from Buffer id={found['id']}; edit failed: {e}")
+        errors.append(f"{skey}: edit failed: {e}")
+        return
+    if res.get("__typename") == "PostActionSuccess":
+        found["text"] = text
+        log(f"EDIT {skey}: updated Buffer id={found['id']} text in place")
+        return
+    log(f"NOTE {skey}: repo text differs from Buffer id={found['id']}; edit refused: "
+        f"{res.get('__typename')} {res.get('message')}")
+    errors.append(f"{skey}: edit refused: {res.get('__typename')} {res.get('message')}")
 
 
 def main():
@@ -281,15 +360,27 @@ def main():
     state_changed = False
 
     todo = {name: [] for name in channels}
+    fallback = {name: [] for name in channels}
     stats = {name: {"already": 0, "past": 0, "attention": 0} for name in channels}
+    errors = []
     for due, pid, ch, text in items:
         skey = f"{pid}|{ch}"
         idx = index[ch]
         ent = entries.get(skey)
-        found = idx.find(text, due)
+        found = idx.find_recorded(ent, text, due)
+        sent = idx.sent_match(text, (ent or {}).get("buffer_post_id"))
+        if sent is not None or (ent is not None and ent.get("status") == "sent"):
+            stats[ch]["already"] += 1
+            if ent is not None and sent is not None and not dry:
+                if ent.get("buffer_post_id") != sent["id"] or ent.get("status") != "sent":
+                    ent["buffer_post_id"] = sent["id"]
+                    ent["status"] = "sent"
+                    state_changed = True
+            continue
+        if found is not None:
+            sync_queued_text(key, found, text, skey, dry, errors)
         if ent is not None:
-            # Recorded earlier. If Buffer confirms it, refresh status. If Buffer no longer has it
-            # and it was really created, it was deleted by hand: respect that and never recreate.
+            # Recorded earlier. Match by saved Buffer id first so a text edit is not treated as a deletion.
             if found is not None and ent.get("buffer_post_id") != found["id"]:
                 ent["buffer_post_id"] = found["id"]
                 state_changed = True
@@ -303,12 +394,17 @@ def main():
                 # A previous run marked it pending but Buffer does not have it: the create failed.
                 if due > now + lead:
                     todo[ch].append((due, pid, ch, text))
+                elif fallback_eligible(due, now):
+                    fallback[ch].append((due, pid, ch, text))
                 else:
                     stats[ch]["past"] += 1
                 continue
             if found is None and ent.get("state") == "created" and due > now:
                 stats[ch]["attention"] += 1
                 log(f"NOTE {skey}: recorded as scheduled but not found in Buffer (deleted there?). Not recreating.")
+            if found is None and fallback_eligible(due, now):
+                fallback[ch].append((due, pid, ch, text))
+                continue
             stats[ch]["already"] += 1
             continue
         if found is not None:
@@ -320,12 +416,14 @@ def main():
                 state_changed = True
             continue
         if due <= now + lead:
-            stats[ch]["past"] += 1
+            if fallback_eligible(due, now):
+                fallback[ch].append((due, pid, ch, text))
+            else:
+                stats[ch]["past"] += 1
             continue
         todo[ch].append((due, pid, ch, text))
 
     creates = 0
-    errors = []
     summary = []
     for ch, cid in channels.items():
         idx = index[ch]
@@ -368,6 +466,61 @@ def main():
                 save_json(STATE_FILE, state)
                 errors.append(f"{ch} {label}: {res.get('__typename')} {res.get('message')}")
                 break
+        # Posts that missed a queue slot, plus posts already inside the 20-minute window,
+        # are published immediately when the channel has no free slot.
+        waiting_items = todo[ch][slots:]
+        publish_now = []
+        if slots == 0:
+            seen_fallback = set()
+            for due, pid, _, text in fallback[ch] + [item for item in waiting_items if fallback_eligible(item[0], now)]:
+                skey = f"{pid}|{ch}"
+                if skey in seen_fallback:
+                    continue
+                seen_fallback.add(skey)
+                publish_now.append((due, pid, ch, text))
+        published = []
+        for due, pid, _, text in publish_now:
+            skey = f"{pid}|{ch}"
+            label = due.strftime("%Y-%m-%d %H:%M UTC")
+            if entries.get(skey, {}).get("status") == "sent" or idx.sent_match(text, entries.get(skey, {}).get("buffer_post_id")):
+                log(f"NOTE {skey}: already sent. Not publishing again.")
+                continue
+            if idx.find(text, due) is not None:
+                log(f"NOTE {skey}: already queued in Buffer. Not publishing now.")
+                continue
+            if dry:
+                log(f"DRY-RUN PUBLISH-NOW {skey}: due {label}, no free slot, would shareNow")
+                published.append(label + " shareNow (dry-run)")
+                continue
+            entries[skey] = {"state": "pending", "due_at": due.isoformat(),
+                             "recorded_at": now_utc().isoformat(timespec="seconds")}
+            save_json(STATE_FILE, state)
+            state_changed = True
+            inp = {"channelId": cid, "text": text, "assets": [], "mode": "shareNow",
+                   "schedulingType": "automatic", "needsApproval": False}
+            if ch == "threads":
+                inp["metadata"] = {"threads": {"type": "post", "topic": topic_overrides.get(pid, default_topic)}}
+            creates += 1
+            try:
+                res = gql(key, CREATE_M, {"input": inp})["createPost"]
+            except Exception as e:
+                errors.append(f"{ch} {label} shareNow: {e}")
+                break
+            if res.get("__typename") == "PostActionSuccess" and res["post"]["channelId"] == cid:
+                post = res["post"]
+                entries[skey] = {"state": "created", "buffer_post_id": post["id"], "status": "sent",
+                                 "due_at": due.isoformat(), "source": "publish_now",
+                                 "recorded_at": now_utc().isoformat(timespec="seconds")}
+                save_json(STATE_FILE, state)
+                idx.add({"id": post["id"], "status": post.get("status") or "sent", "dueAt": post.get("dueAt"),
+                         "channelId": cid, "text": text})
+                published.append(f"{label} shareNow id={post['id']}")
+                log(f"PUBLISH-NOW {skey}: shareNow id={post['id']}")
+            else:
+                entries.pop(skey, None)
+                save_json(STATE_FILE, state)
+                errors.append(f"{ch} {label} shareNow: {res.get('__typename')} {res.get('message')}")
+                break
         waiting = max(0, len(todo[ch]) - len(scheduled))
         s = stats[ch]
         cutoff_note = ""
@@ -376,7 +529,8 @@ def main():
         summary.append(f"{ch}: queued_before={queued_before} slots={slots} scheduled_now={len(scheduled)} "
                        f"already_in_buffer_or_state={s['already']} missed_or_too_close={s['past']} "
                        f"waiting_for_slot={waiting}{cutoff_note}"
-                       + (" | " + "; ".join(scheduled) if scheduled else ""))
+                       + (" | " + "; ".join(scheduled) if scheduled else "")
+                       + (" | publish_now " + "; ".join(published) if published else ""))
 
     if state_changed and not dry:
         save_json(STATE_FILE, state)

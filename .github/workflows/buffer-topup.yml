@@ -2,8 +2,8 @@ name: Buffer top-up
 
 on:
   schedule:
-    # Every 2 hours, at :17 past (UTC). GitHub cron is always UTC and can start a few minutes late.
-    - cron: "17 */2 * * *"
+    # Every 15 minutes (UTC). GitHub cron can start a few minutes late.
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:

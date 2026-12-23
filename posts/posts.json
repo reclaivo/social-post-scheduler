@@ -379,6 +379,62 @@
         "x",
         "threads"
       ]
+    },
+    {
+      "id": "x-20261224-1530",
+      "at": "2026-12-24T15:30+00:00",
+      "text": "5 AI automation tools ranked by how quickly a small team can ship one real workflow\n\n1) Zapier\n2) Make\n3) n8n Cloud\n4) Activepieces\n5) Pipedream\n\nZapier is the quickest to start. Pipedream sits last because it leans towards people who write code.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261225-1530",
+      "at": "2026-12-25T15:30+00:00",
+      "text": "5 AI agent frameworks ranked by how fast you can ship something real\n\n1) CrewAI\n2) OpenAI Agents SDK\n3) LangGraph\n4) Microsoft Agent Framework\n5) Google Agent Development Kit\n\nCrewAI gets a small agent team running fast. LangGraph takes longer but controls each step more tightly.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261226-1530",
+      "at": "2026-12-26T15:30+00:00",
+      "text": "5 agent tasks ranked by how easy they are to check\n\n1) Sorting enquiries into categories\n2) Pulling invoice data into a sheet\n3) Drafting replies for approval\n4) Summarising weekly reports\n5) Approving refunds alone\n\nThe first three leave a clear record. The last is hard to undo.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261227-1530",
+      "at": "2026-12-27T15:30+00:00",
+      "text": "5 no code AI agent builders ranked by how little setup they need\n\n1) Zapier Agents\n2) Lindy\n3) Gumloop\n4) Relevance AI\n5) Botpress\n\nZapier Agents is quick if your tools are already on Zapier. Botpress suits teams building a fuller support agent.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261228-1530",
+      "at": "2026-12-28T15:30+00:00",
+      "text": "5 ways to give an AI agent access ranked by how safe they are to start with\n\n1) Read only access to one sheet\n2) Drafts that wait for approval\n3) Test runs on old data\n4) Live updates checked by a person\n5) Full write access with no review\n\nMove down only once it earns trust.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261229-1530",
+      "at": "2026-12-29T15:30+00:00",
+      "text": "5 automation platforms ranked by how well they suit a small business on a budget\n\n1) n8n self hosted\n2) Activepieces\n3) Make\n4) Zapier\n5) Pipedream\n\nSelf hosted n8n keeps costs low if someone handles updates. Zapier is simpler but costs grow with volume.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261230-1530",
+      "at": "2026-12-30T15:30+00:00",
+      "text": "5 AI support setups ranked by how much control the owner keeps\n\n1) Chatbot using only your pages\n2) Agent drafting replies for approval\n3) Agent flagging exceptions\n4) Agent replying on its own\n5) Agent approving refunds on its own\n\nThe further down, the more each mistake costs.",
+      "channels": [
+        "x"
+      ]
     }
   ]
 }

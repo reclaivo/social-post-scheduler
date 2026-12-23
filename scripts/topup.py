@@ -45,8 +45,8 @@ API_URL = "https://api.buffer.com"
 QUEUED_STATUSES = ("scheduled", "sending", "needs_approval")
 SENT_STATUSES = ("sent", "sending")
 FALLBACK_WINDOW = dt.timedelta(minutes=20)
-# Do not publish-now anything due on 23 Dec 2026 or earlier.
-FALLBACK_FROM = dt.datetime(2026, 12, 24, 0, 0, tzinfo=ZoneInfo("Europe/London"))
+# Do not publish-now anything due before 19:30 UK on 23 Dec 2026.
+FALLBACK_FROM = dt.datetime(2026, 12, 23, 19, 30, tzinfo=ZoneInfo("Europe/London"))
 DEFAULT_CHANNELS = ["x", "threads"]
 DEFAULT_THREADS_TOPIC = "AI Threads"
 THREADS_TOPIC_MAX = 50
@@ -357,16 +357,6 @@ def main():
     index = {name: ChannelIndex([b for b in buffer_posts if b["channelId"] == cid])
              for name, cid in channels.items()}
     now = now_utc()
-    # One-off duplicate check for the three missed 23 Dec X posts.
-    x_idx = index.get("x")
-    if x_idx is not None:
-        for pid in ("x-20261223-0900", "x-20261223-1530", "x-20261223-1800"):
-            planned_text = next((p["text"] for p in planned if p.get("id") == pid), None)
-            sent = x_idx.sent_match(planned_text) if planned_text else None
-            if sent:
-                log(f"SENT-CHECK {pid}|x: already sent id={sent['id']} status={sent['status']}")
-            else:
-                log(f"SENT-CHECK {pid}|x: not found among sent X posts")
     state_changed = False
 
     todo = {name: [] for name in channels}

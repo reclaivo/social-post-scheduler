@@ -390,7 +390,7 @@
     },
     {
       "id": "x-20261223-0900",
-      "at": "2026-12-23T09:00+00:00",
+      "at": "2026-12-23T19:45+00:00",
       "text": "A test for any AI booking assistant. Ask it for the last free slot, then have a second request arrive a minute later.\n\nIf both get a yes, the confirmation is a little faster than the truth. Checking availability again before saying yes may be the safer design.",
       "channels": [
         "x"
@@ -398,7 +398,7 @@
     },
     {
       "id": "x-20261223-1530",
-      "at": "2026-12-23T15:30+00:00",
+      "at": "2026-12-23T20:45+00:00",
       "text": "5 reasons an AI agent workflow can go wrong, ranked by how often I would expect them\n\n1) Messy or missing inputs\n2) Permissions too wide or too tight\n3) Quiet changes in a connected app\n4) No stop rule when unsure\n5) The model itself\n\nI would check the setup before the model.",
       "channels": [
         "x"
@@ -406,7 +406,7 @@
     },
     {
       "id": "x-20261223-1800",
-      "at": "2026-12-23T18:00+00:00",
+      "at": "2026-12-23T21:45+00:00",
       "text": "A counterexample to instant booking. When a slot is cancelled, who is offered it first, and who confirms it?\n\nI would let an AI assistant suggest the next person on the waiting list. I would want a person, or a clear rule agreed in advance, to decide when two people are waiting.",
       "channels": [
         "x"

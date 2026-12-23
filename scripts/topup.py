@@ -466,18 +466,23 @@ def main():
                 save_json(STATE_FILE, state)
                 errors.append(f"{ch} {label}: {res.get('__typename')} {res.get('message')}")
                 break
-        # Posts that missed a queue slot, plus posts already inside the 20-minute window,
-        # are published immediately when the channel has no free slot.
+        # Publish immediately when the queue is full, and also when a post is already
+        # due, was never sent, and is not queued. A free slot cannot schedule a post
+        # whose time has passed or is inside the lead window.
         waiting_items = todo[ch][slots:]
         publish_now = []
+        seen_fallback = set()
+        candidates = list(fallback[ch])
         if slots == 0:
-            seen_fallback = set()
-            for due, pid, _, text in fallback[ch] + [item for item in waiting_items if fallback_eligible(item[0], now)]:
-                skey = f"{pid}|{ch}"
-                if skey in seen_fallback:
-                    continue
-                seen_fallback.add(skey)
-                publish_now.append((due, pid, ch, text))
+            candidates += [item for item in waiting_items if fallback_eligible(item[0], now)]
+        for due, pid, _, text in candidates:
+            if slots > 0 and due > now:
+                continue
+            skey = f"{pid}|{ch}"
+            if skey in seen_fallback:
+                continue
+            seen_fallback.add(skey)
+            publish_now.append((due, pid, ch, text))
         published = []
         for due, pid, _, text in publish_now:
             skey = f"{pid}|{ch}"

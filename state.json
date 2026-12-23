@@ -497,6 +497,13 @@
       "status": "sent",
       "due_at": "2026-12-22T21:30:00+00:00",
       "recorded_at": "2026-12-21T23:03:36+00:00"
+    },
+    "x-20261224-1530|x": {
+      "state": "created",
+      "buffer_post_id": "6b2b3c1ea30292cd8343311c",
+      "status": "scheduled",
+      "due_at": "2026-12-24T15:30:00+00:00",
+      "recorded_at": "2026-12-23T03:12:30+00:00"
     }
   }
 }

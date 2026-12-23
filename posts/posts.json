@@ -381,9 +381,97 @@
       ]
     },
     {
+      "id": "x-20261223-0830",
+      "at": "2026-12-23T08:30+00:00",
+      "text": "Your booking is confirmed by an AI assistant, and someone else turns up for the same slot.\n\nWould you rather hear no straight away, or get a quick yes and find out later?",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261223-0900",
+      "at": "2026-12-23T09:00+00:00",
+      "text": "A test for any AI booking assistant. Ask it for the last free slot, then have a second request arrive a minute later.\n\nIf both get a yes, the confirmation is a little faster than the truth. Checking availability again before saying yes may be the safer design.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261223-1530",
+      "at": "2026-12-23T15:30+00:00",
+      "text": "5 reasons an AI agent workflow can go wrong, ranked by how often I would expect them\n\n1) Messy or missing inputs\n2) Permissions too wide or too tight\n3) Quiet changes in a connected app\n4) No stop rule when unsure\n5) The model itself\n\nI would check the setup before the model.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261223-1800",
+      "at": "2026-12-23T18:00+00:00",
+      "text": "A counterexample to instant booking. When a slot is cancelled, who is offered it first, and who confirms it?\n\nI would let an AI assistant suggest the next person on the waiting list. I would want a person, or a clear rule agreed in advance, to decide when two people are waiting.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261223-1900",
+      "at": "2026-12-23T19:00+00:00",
+      "text": "My answer to this morning. I would rather hear no straight away.\n\nA quick yes feels good for a moment, but turning up to find the slot gone is the part people remember. A waiting list or a callback at least gives the second person a next step.",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261224-0830",
+      "at": "2026-12-24T08:30+00:00",
+      "text": "Which small task have you been putting off this week?\n\nWould an AI assistant help you start it, or would setting the assistant up become one more task on the list?",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261224-0900",
+      "at": "2026-12-24T09:00+00:00",
+      "text": "Replace \"follow up soon\" with a dated reminder.\n\nAn AI assistant that writes \"soon\" into a task list leaves the date for someone to guess. Asking it for an exact day, or for \"unknown\" when no date was agreed, makes the reminder easier to trust.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
       "id": "x-20261224-1530",
       "at": "2026-12-24T15:30+00:00",
       "text": "5 AI automation tools ranked by how quickly a small team can ship one real workflow\n\n1) Zapier\n2) Make\n3) n8n Cloud\n4) Activepieces\n5) Pipedream\n\nZapier is the quickest to start. Pipedream sits last because it leans towards people who write code.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261224-1800",
+      "at": "2026-12-24T18:00+00:00",
+      "text": "A comparison worth trying. Take one short email and ask an AI assistant to summarise it, then read the summary against the original.\n\nIf checking takes about as long as reading the email, the assistant may be a little less useful on short tasks than on long ones.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261224-1900",
+      "at": "2026-12-24T19:00+00:00",
+      "text": "My answer to this morning. For a task I keep putting off, I would ask an AI assistant to break it into one small first step, rather than do the whole thing.\n\nSometimes starting is the hard part, and a smaller first step can make that easier.",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261225-0830",
+      "at": "2026-12-25T08:30+00:00",
+      "text": "You ask a shop chatbot one question before buying, and it gives a confident answer that turns out to be wrong.\n\nWould you rather it said it was not sure, or gave its best guess quickly?",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261225-0900",
+      "at": "2026-12-25T09:00+00:00",
+      "text": "Before the sale, the questions are often simple. Is it in stock, what size, when will it arrive?\n\nA test for a shop chatbot. Ask it something the product page does not answer. Does it say it does not know, or fill the gap with a guess?",
       "channels": [
         "x"
       ]
@@ -397,9 +485,73 @@
       ]
     },
     {
+      "id": "x-20261225-1800",
+      "at": "2026-12-25T18:00+00:00",
+      "text": "Changes are a harder test than first bookings.\n\nAn AI booking assistant can confirm a new appointment neatly, then leave the old reminder in place when the date moves. I would test the change, not only the first booking, before trusting it with customers.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261225-1900",
+      "at": "2026-12-25T19:00+00:00",
+      "text": "My answer to this morning. I would rather hear that the chatbot is not sure.\n\nA guess can lead to a purchase I later regret, while an honest gap lets me check with a person before I buy.",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261226-0830",
+      "at": "2026-12-26T08:30+00:00",
+      "text": "An AI travel planner gives you a neat itinerary for a late arrival.\n\nWhich detail would you check yourself first? The last train, the hotel check in time, or the walk from the platform?",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261226-0900",
+      "at": "2026-12-26T09:00+00:00",
+      "text": "Checks I would ask an AI travel planner to list before a late arrival.\n\n1) When does the last train leave?\n2) How long to leave the terminal and reach the platform?\n3) Does the hotel allow late check in?\n4) What is the fallback if one step slips?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
       "id": "x-20261226-1530",
       "at": "2026-12-26T15:30+00:00",
       "text": "5 agent tasks ranked by how easy they are to check\n\n1) Sorting enquiries into categories\n2) Pulling invoice data into a sheet\n3) Drafting replies for approval\n4) Summarising weekly reports\n5) Approving refunds alone\n\nThe first three leave a clear record. The last is hard to undo.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261226-1800",
+      "at": "2026-12-26T18:00+00:00",
+      "text": "Planning and booking are different jobs for an AI agent.\n\nI would be comfortable letting it draft an itinerary and list what to check. Letting it book and pay before those checks are done feels like a step too far for me.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261226-1900",
+      "at": "2026-12-26T19:00+00:00",
+      "text": "My answer to this morning. I would check the hotel check in time first.\n\nMissing the last train is annoying, but arriving to a closed desk with nowhere to stay is the detail that could spoil the trip.",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261227-0830",
+      "at": "2026-12-27T08:30+00:00",
+      "text": "You explain a problem to a chatbot, then a person joins the chat and asks you to explain it again.\n\nWhat is the most annoying thing you have had to repeat to support?",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261227-0900",
+      "at": "2026-12-27T09:00+00:00",
+      "text": "When a chatbot hands a chat to a person, some details should travel with it.\n\nThe order number, what the customer asked, what has already been tried and anything already promised. If one of those is missing, the customer may be asked for it again.",
       "channels": [
         "x"
       ]
@@ -413,9 +565,89 @@
       ]
     },
     {
+      "id": "x-20261227-1800",
+      "at": "2026-12-27T18:00+00:00",
+      "text": "A handover test for any support automation. Start a chat, give the order number once, then ask for a person.\n\nIf the person asks for the number again, I would look at what the handover passes on before changing the chatbot.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261227-1900",
+      "at": "2026-12-27T19:00+00:00",
+      "text": "My view on repeating yourself to support. I would not mind a chatbot asking for my order number once.\n\nBeing asked again by the next person is the part that feels like nobody passed the message on.",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261228-0830",
+      "at": "2026-12-28T08:30+00:00",
+      "text": "Your flight is delayed and your AI itinerary still shows the original connection.\n\nWould you risk the connection, or change the hotel or the transport?",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261228-0900",
+      "at": "2026-12-28T09:00+00:00",
+      "text": "A buffer is only real once the transfer time is counted.\n\nA plan can show 100 minutes between landing and the last train. Take away the walk out of the airport and to the platform, and a delay has much less room than it first appears.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261228-1100",
+      "at": "2026-12-28T11:00+00:00",
+      "text": "A specific application for AI agents. When a flight is delayed, ask the assistant to redo only the steps after landing.\n\nWhich later connections still work, and which fallback is still available? Changing one step should not quietly leave the rest of the plan as it was.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
       "id": "x-20261228-1530",
       "at": "2026-12-28T15:30+00:00",
       "text": "5 ways to give an AI agent access ranked by how safe they are to start with\n\n1) Read only access to one sheet\n2) Drafts that wait for approval\n3) Test runs on old data\n4) Live updates checked by a person\n5) Full write access with no review\n\nMove down only once it earns trust.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261228-1800",
+      "at": "2026-12-28T18:00+00:00",
+      "text": "A counterexample to a tidy itinerary. The plan lists a flight, a train and a hotel, but no fallback.\n\nI would ask an AI planner for the next coach, a taxi option and a late check in, and keep each one marked unknown until it is checked.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261228-1900",
+      "at": "2026-12-28T19:00+00:00",
+      "text": "My answer to this morning. I would change the transport rather than risk the connection.\n\nA later coach or a taxi costs a little more, but missing the last train with luggage is the harder problem to fix late at night.",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261228-2100",
+      "at": "2026-12-28T21:00+00:00",
+      "text": "A different question for travel planning. If an AI agent replans a trip after a delay, should it tell you what it changed?\n\nI would want a short list of the old step, the new step and the reason, so I can check it before agreeing.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261229-0830",
+      "at": "2026-12-29T08:30+00:00",
+      "text": "A returns form asks for your order number, and then the chat asks for it again.\n\nWhat question on a form annoys you most?",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20261229-0900",
+      "at": "2026-12-29T09:00+00:00",
+      "text": "Before adding an AI assistant to a form, I would list every field and ask whether the customer has already given it.\n\nA repeated field is a step that could be removed, and a step that does not exist has nothing to go wrong.",
       "channels": [
         "x"
       ]
@@ -426,6 +658,22 @@
       "text": "5 automation platforms ranked by how well they suit a small business on a budget\n\n1) n8n self hosted\n2) Activepieces\n3) Make\n4) Zapier\n5) Pipedream\n\nSelf hosted n8n keeps costs low if someone handles updates. Zapier is simpler but costs grow with volume.",
       "channels": [
         "x"
+      ]
+    },
+    {
+      "id": "x-20261229-1800",
+      "at": "2026-12-29T18:00+00:00",
+      "text": "A case for removing a step before automating it.\n\nAn AI assistant can copy an order number from one form to another very quickly. If the second form did not need to ask again, the quicker copy is solving a problem that did not need to exist.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261229-1900",
+      "at": "2026-12-29T19:00+00:00",
+      "text": "My view on forms. I would rather fill in fewer questions than have an AI assistant fill in the same ones for me.\n\nIf a detail is already known, asking for it again feels like the form is not talking to the rest of the process.",
+      "channels": [
+        "threads"
       ]
     },
     {

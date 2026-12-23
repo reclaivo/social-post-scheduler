@@ -357,19 +357,6 @@ def main():
     index = {name: ChannelIndex([b for b in buffer_posts if b["channelId"] == cid])
              for name, cid in channels.items()}
     now = now_utc()
-    x_idx = index.get("x")
-    if x_idx is not None:
-        rec = x_idx.by_id.get("6b2c260eee91708c6ecaa4ae")
-        if rec:
-            log(f"SENT-CHECK x-20261223-0900|x: Buffer id={rec['id']} status={rec['status']}")
-        else:
-            log("SENT-CHECK x-20261223-0900|x: Buffer id 6b2c260eee91708c6ecaa4ae not in X posts")
-        planned_text = next((p["text"] for p in planned if p.get("id") == "x-20261223-0900"), None)
-        sent = x_idx.sent_match(planned_text, "6b2c260eee91708c6ecaa4ae") if planned_text else None
-        if sent:
-            log(f"SENT-CHECK x-20261223-0900|x: sent match id={sent['id']} status={sent['status']}")
-        else:
-            log("SENT-CHECK x-20261223-0900|x: not found among sent X posts")
     state_changed = False
 
     todo = {name: [] for name in channels}

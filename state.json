@@ -305,7 +305,7 @@
     "x-20261221-0830|x": {
       "state": "created",
       "buffer_post_id": "6b252cbe897aab219c5bb2d3",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-21T08:30:00+00:00",
       "recorded_at": "2026-12-18T12:53:18+00:00"
     },
@@ -333,14 +333,14 @@
     "x-20261221-1130|x": {
       "state": "created",
       "buffer_post_id": "6b26763287352906be21ac51",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-21T11:30:00+00:00",
       "recorded_at": "2026-12-19T12:18:58+00:00"
     },
     "x-20261221-1530|x": {
       "state": "created",
       "buffer_post_id": "6b26763287352906be21ac52",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-21T15:30:00+00:00",
       "recorded_at": "2026-12-19T12:18:58+00:00"
     },
@@ -361,14 +361,14 @@
     "x-20261222-0830|x": {
       "state": "created",
       "buffer_post_id": "6b26ccf5425e7504c45035bc",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-22T08:30:00+00:00",
       "recorded_at": "2026-12-19T18:29:09+00:00"
     },
     "x-20261222-1130|x": {
       "state": "created",
       "buffer_post_id": "6b26ccf58853afb10bdc9a57",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-22T11:30:00+00:00",
       "recorded_at": "2026-12-19T18:29:09+00:00"
     },
@@ -417,21 +417,21 @@
     "x-20261221-0830|threads": {
       "state": "created",
       "buffer_post_id": "6b281e64c7a6e541bd561b03",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-21T08:30:00+00:00",
       "recorded_at": "2026-12-20T18:28:52+00:00"
     },
     "x-20261221-1130|threads": {
       "state": "created",
       "buffer_post_id": "6b281e640a2e7b2b4289eecb",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-21T11:30:00+00:00",
       "recorded_at": "2026-12-20T18:28:52+00:00"
     },
     "x-20261221-1530|threads": {
       "state": "created",
       "buffer_post_id": "6b281e64c7a6e541bd561b0b",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-21T15:30:00+00:00",
       "recorded_at": "2026-12-20T18:28:52+00:00"
     },

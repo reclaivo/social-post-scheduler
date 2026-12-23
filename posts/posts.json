@@ -415,7 +415,7 @@
     {
       "id": "x-20261223-1900",
       "at": "2026-12-23T19:00+00:00",
-      "text": "My answer to this morning. I would rather hear no straight away.\n\nA quick yes feels good for a moment, but turning up to find the slot gone is the part people remember. A waiting list or a callback at least gives the second person a next step.",
+      "text": "My answer to this morning. If an AI booking agent has to choose, I would rather it said no straight away.\n\nA quick yes feels good for a moment, but turning up to find the slot gone is the part people remember. A waiting list or a callback at least gives the second person a next step.",
       "channels": [
         "threads"
       ]
@@ -463,7 +463,7 @@
     {
       "id": "x-20261225-0830",
       "at": "2026-12-25T08:30+00:00",
-      "text": "You ask a shop chatbot one question before buying, and it gives a confident answer that turns out to be wrong.\n\nWould you rather it said it was not sure, or gave its best guess quickly?",
+      "text": "You ask an AI shop agent one question before buying, and it gives a confident answer that turns out to be wrong.\n\nWould you rather it said it was not sure, or gave its best guess quickly?",
       "channels": [
         "threads"
       ]
@@ -471,7 +471,7 @@
     {
       "id": "x-20261225-0900",
       "at": "2026-12-25T09:00+00:00",
-      "text": "Before the sale, the questions are often simple. Is it in stock, what size, when will it arrive?\n\nA test for a shop chatbot. Ask it something the product page does not answer. Does it say it does not know, or fill the gap with a guess?",
+      "text": "Before the sale, the questions are often simple. Is it in stock, what size, when will it arrive?\n\nA test for an AI shop agent. Ask it something the product page does not answer. Does it say it does not know, or fill the gap with a guess?",
       "channels": [
         "x"
       ]
@@ -495,7 +495,7 @@
     {
       "id": "x-20261225-1900",
       "at": "2026-12-25T19:00+00:00",
-      "text": "My answer to this morning. I would rather hear that the chatbot is not sure.\n\nA guess can lead to a purchase I later regret, while an honest gap lets me check with a person before I buy.",
+      "text": "My answer to this morning. I would rather hear that the AI shop agent is not sure.\n\nA guess can lead to a purchase I later regret, while an honest gap lets me check with a person before I buy.",
       "channels": [
         "threads"
       ]
@@ -519,7 +519,7 @@
     {
       "id": "x-20261226-1530",
       "at": "2026-12-26T15:30+00:00",
-      "text": "5 agent tasks ranked by how easy they are to check\n\n1) Sorting enquiries into categories\n2) Pulling invoice data into a sheet\n3) Drafting replies for approval\n4) Summarising weekly reports\n5) Approving refunds alone\n\nThe first three leave a clear record. The last is hard to undo.",
+      "text": "5 AI agent tasks ranked by ease of checking\n\n1) Sorting enquiries into categories\n2) Pulling invoice data into a sheet\n3) Drafting replies for approval\n4) Summarising weekly reports\n5) Approving refunds alone\n\nThe first three leave a clear record. The last is hard to undo.",
       "channels": [
         "x"
       ]
@@ -535,7 +535,7 @@
     {
       "id": "x-20261226-1900",
       "at": "2026-12-26T19:00+00:00",
-      "text": "My answer to this morning. I would check the hotel check in time first.\n\nMissing the last train is annoying, but arriving to a closed desk with nowhere to stay is the detail that could spoil the trip.",
+      "text": "My answer to this morning. When an AI agent plans a late arrival, I would check the hotel check in time first.\n\nMissing the last train is annoying, but arriving to a closed desk with nowhere to stay is the detail that could spoil the trip.",
       "channels": [
         "threads"
       ]
@@ -543,7 +543,7 @@
     {
       "id": "x-20261227-0830",
       "at": "2026-12-27T08:30+00:00",
-      "text": "You explain a problem to a chatbot, then a person joins the chat and asks you to explain it again.\n\nWhat is the most annoying thing you have had to repeat to support?",
+      "text": "You explain a problem to an AI support agent, then a person joins the chat and asks you to explain it again.\n\nWhat is the most annoying thing you have had to repeat to support?",
       "channels": [
         "threads"
       ]
@@ -551,7 +551,7 @@
     {
       "id": "x-20261227-0900",
       "at": "2026-12-27T09:00+00:00",
-      "text": "When a chatbot hands a chat to a person, some details should travel with it.\n\nThe order number, what the customer asked, what has already been tried and anything already promised. If one of those is missing, the customer may be asked for it again.",
+      "text": "When an AI support agent hands a chat to a person, some details should travel with it.\n\nThe order number, what the customer asked, what has already been tried and anything already promised. If one of those is missing, the customer may be asked for it again.",
       "channels": [
         "x"
       ]
@@ -567,7 +567,7 @@
     {
       "id": "x-20261227-1800",
       "at": "2026-12-27T18:00+00:00",
-      "text": "A handover test for any support automation. Start a chat, give the order number once, then ask for a person.\n\nIf the person asks for the number again, I would look at what the handover passes on before changing the chatbot.",
+      "text": "A handover test for any AI support automation. Start a chat, give the order number once, then ask for a person.\n\nIf the person asks for the number again, I would look at what the handover passes on before changing the AI agent.",
       "channels": [
         "x"
       ]
@@ -575,7 +575,7 @@
     {
       "id": "x-20261227-1900",
       "at": "2026-12-27T19:00+00:00",
-      "text": "My view on repeating yourself to support. I would not mind a chatbot asking for my order number once.\n\nBeing asked again by the next person is the part that feels like nobody passed the message on.",
+      "text": "My view on repeating yourself to support. I would not mind an AI support agent asking for my order number once.\n\nBeing asked again by the next person is the part that feels like nobody passed the message on.",
       "channels": [
         "threads"
       ]
@@ -591,7 +591,7 @@
     {
       "id": "x-20261228-0900",
       "at": "2026-12-28T09:00+00:00",
-      "text": "A buffer is only real once the transfer time is counted.\n\nA plan can show 100 minutes between landing and the last train. Take away the walk out of the airport and to the platform, and a delay has much less room than it first appears.",
+      "text": "A buffer in an AI agent travel plan is only real once the transfer time is counted.\n\nAn AI agent can show 100 minutes between landing and the last train. Take away the walk out of the airport and to the platform, and a delay has much less room than it first appears.",
       "channels": [
         "x"
       ]
@@ -623,7 +623,7 @@
     {
       "id": "x-20261228-1900",
       "at": "2026-12-28T19:00+00:00",
-      "text": "My answer to this morning. I would change the transport rather than risk the connection.\n\nA later coach or a taxi costs a little more, but missing the last train with luggage is the harder problem to fix late at night.",
+      "text": "My answer to this morning. If my AI agent still showed the original connection after a delay, I would change the transport rather than risk it.\n\nA later coach or a taxi costs a little more, but missing the last train with luggage is the harder problem to fix late at night.",
       "channels": [
         "threads"
       ]
@@ -639,7 +639,7 @@
     {
       "id": "x-20261229-0830",
       "at": "2026-12-29T08:30+00:00",
-      "text": "A returns form asks for your order number, and then the chat asks for it again.\n\nWhat question on a form annoys you most?",
+      "text": "A returns form asks for your order number, and then an AI support agent in the chat asks for it again.\n\nWhat question on a form annoys you most, and would you let an AI agent fill it in for you?",
       "channels": [
         "threads"
       ]
@@ -655,7 +655,7 @@
     {
       "id": "x-20261229-1530",
       "at": "2026-12-29T15:30+00:00",
-      "text": "5 automation platforms ranked by how well they suit a small business on a budget\n\n1) n8n self hosted\n2) Activepieces\n3) Make\n4) Zapier\n5) Pipedream\n\nSelf hosted n8n keeps costs low if someone handles updates. Zapier is simpler but costs grow with volume.",
+      "text": "5 AI automation platforms ranked by how well they suit a small business on a budget\n\n1) n8n self hosted\n2) Activepieces\n3) Make\n4) Zapier\n5) Pipedream\n\nSelf hosted n8n keeps costs low if someone handles updates. Zapier is simpler but costs grow with volume.",
       "channels": [
         "x"
       ]
@@ -719,7 +719,7 @@
     {
       "id": "x-20261230-1900",
       "at": "2026-12-30T19:00+00:00",
-      "text": "If a late connection went wrong, I would rather change the hotel than rush for the last train.\n\nA room near the airport costs a little more, but it removes the part of the plan that depends on perfect timing.",
+      "text": "If a late connection planned by an AI agent went wrong, I would rather it suggested a hotel near the airport than a rush for the last train.\n\nA room near the airport costs a little more, but it removes the part of the plan that depends on perfect timing.",
       "channels": [
         "threads"
       ]
@@ -743,7 +743,7 @@
     {
       "id": "x-20261231-0900",
       "at": "2026-12-31T09:00+00:00",
-      "text": "A useful reply from a chatbot has two parts. It says what it does not know, and then it says what happens next.\n\n\"I cannot find that detail, a colleague will reply by 5 pm\" gives the customer something to plan around.",
+      "text": "A useful reply from an AI support agent has two parts. It says what it does not know, and then it says what happens next.\n\n\"I cannot find that detail, a colleague will reply by 5 pm\" gives the customer something to plan around.",
       "channels": [
         "x"
       ]
@@ -751,7 +751,7 @@
     {
       "id": "x-20261231-1530",
       "at": "2026-12-31T15:30+00:00",
-      "text": "5 chatbot answers ranked by how useful they are when the answer is missing\n\n1) Names the gap and a reply time\n2) Names the gap and offers a person\n3) Names the gap only\n4) Suggests a related page\n5) Gives a confident guess\n\nI would rank the guess last, as it is hardest to spot.",
+      "text": "5 AI agent answers ranked by how useful they are when the answer is missing\n\n1) Names the gap and a reply time\n2) Names the gap and offers a person\n3) Names the gap only\n4) Suggests a related page\n5) Gives a confident guess\n\nI would rank the guess last, as it is hardest to spot.",
       "channels": [
         "x"
       ]
@@ -759,7 +759,7 @@
     {
       "id": "x-20261231-1800",
       "at": "2026-12-31T18:00+00:00",
-      "text": "An honest \"I do not know\" works best for questions with no clear answer on the page.\n\nFor a checkable detail, such as opening hours, I would prefer the chatbot to look it up and answer straight away.",
+      "text": "An honest \"I do not know\" from an AI support agent works best for questions with no clear answer on the page.\n\nFor a checkable detail, such as opening hours, I would prefer the AI agent to look it up and answer straight away.",
       "channels": [
         "x"
       ]
@@ -767,7 +767,7 @@
     {
       "id": "x-20261231-1900",
       "at": "2026-12-31T19:00+00:00",
-      "text": "My view on chatbots that admit a gap. I would rather read \"I am not sure, here is who can help\" than a confident answer I later find out was wrong.\n\nThe honest version takes a little longer, but it saves a second conversation.",
+      "text": "My view on AI support agents that admit a gap. I would rather read \"I am not sure, here is who can help\" than a confident answer I later find out was wrong.\n\nThe honest version takes a little longer, but it saves a second conversation.",
       "channels": [
         "threads"
       ]
@@ -775,7 +775,7 @@
     {
       "id": "x-20270101-0830",
       "at": "2027-01-01T08:30+00:00",
-      "text": "You are waiting for a refund and the latest message says \"Refund pending\".\n\nWould that reassure you, or would you contact support again to ask what is happening?",
+      "text": "You are waiting for a refund, and the latest update from an AI support agent says \"Refund pending\".\n\nWould that reassure you, or would you contact support again to ask what is happening?",
       "channels": [
         "threads"
       ]
@@ -799,7 +799,7 @@
     {
       "id": "x-20270101-1530",
       "at": "2027-01-01T15:30+00:00",
-      "text": "5 refund updates ranked by how clear the next step is\n\n1) Approved, with date and arrival\n2) Needs one document, and which\n3) Being checked, with a named owner\n4) Refund pending\n5) Your request is being processed\n\nThe top three give a next step. The last two leave you guessing.",
+      "text": "5 AI automation refund updates ranked by clarity\n\n1) Approved, with date and arrival\n2) Needs one document, and which\n3) Being checked, with a named owner\n4) Refund pending\n5) Your request is being processed\n\nThe top three give a next step. The last two leave you guessing.",
       "channels": [
         "x"
       ]
@@ -807,7 +807,7 @@
     {
       "id": "x-20270101-1800",
       "at": "2027-01-01T18:00+00:00",
-      "text": "A counterexample to fast support. An instant reply that only says the request is being processed can lead to a second message asking for news.\n\nA slightly slower update with a date and a next step may reduce the back and forth.",
+      "text": "A counterexample to fast support automation. An instant reply from an AI support agent that only says the request is being processed can lead to a second message asking for news.\n\nA slightly slower update with a date and a next step may reduce the back and forth.",
       "channels": [
         "x"
       ]
@@ -815,7 +815,7 @@
     {
       "id": "x-20270101-1900",
       "at": "2027-01-01T19:00+00:00",
-      "text": "When I am waiting for a refund, I would rather have one message with a date than three saying it is in progress.\n\nKnowing when to expect news makes the wait feel shorter.",
+      "text": "When I am waiting for a refund, I would rather an AI support agent sent one message with a date than three saying it is in progress.\n\nKnowing when to expect news makes the wait feel shorter.",
       "channels": [
         "threads"
       ]
@@ -911,7 +911,7 @@
     {
       "id": "x-20270103-1900",
       "at": "2027-01-03T19:00+00:00",
-      "text": "My answer to this morning. I would start with subscriptions.\n\nA missed renewal is easy to check against a receipt, so it is simple to see whether the assistant got it right.",
+      "text": "My answer to this morning. I would start by asking an AI agent to keep track of subscriptions.\n\nA missed renewal is easy to check against a receipt, so it is simple to see whether the AI agent got it right.",
       "channels": [
         "threads"
       ]
@@ -951,7 +951,7 @@
     {
       "id": "x-20270104-1800",
       "at": "2027-01-04T18:00+00:00",
-      "text": "A counterexample to automatic scheduling. An assistant that accepts every invite can fill a day with meetings nobody agreed to attend.\n\nI would let it suggest times and leave accepting to a person.",
+      "text": "A counterexample to automatic scheduling. An AI scheduling agent that accepts every invite can fill a day with meetings nobody agreed to attend.\n\nI would let the AI agent suggest times and leave accepting to a person.",
       "channels": [
         "x"
       ]
@@ -959,7 +959,7 @@
     {
       "id": "x-20270104-1900",
       "at": "2027-01-04T19:00+00:00",
-      "text": "My answer to this morning. I would let the assistant suggest the change and confirm it myself.\n\nA moved meeting affects other people, so a quick check feels worth it.",
+      "text": "My answer to this morning. I would let the AI scheduling agent suggest the change and confirm it myself.\n\nA moved meeting affects other people, so a quick check feels worth it.",
       "channels": [
         "threads"
       ]
@@ -975,7 +975,7 @@
     {
       "id": "x-20270105-0900",
       "at": "2027-01-05T09:00+00:00",
-      "text": "A test for any meeting assistant. Give it notes where someone says \"we could look at the report next week\" and nothing is agreed.\n\nIf the task list says \"Review report next week\", an idea has become a task.",
+      "text": "A test for any AI meeting agent. Give it notes where someone says \"we could look at the report next week\" and nothing is agreed.\n\nIf the task list says \"Review report next week\", an idea has become a task.",
       "channels": [
         "x"
       ]
@@ -983,7 +983,7 @@
     {
       "id": "x-20270105-1530",
       "at": "2027-01-05T15:30+00:00",
-      "text": "5 meeting note outputs ranked by how easy they are to check\n\n1) Actions with the sentence they came from\n2) Actions with the owner named\n3) A short summary\n4) A list of topics\n5) Actions with no source\n\nQuoting the source sentence makes each action easier to confirm.",
+      "text": "5 AI agent meeting note outputs ranked by how easy they are to check\n\n1) Actions with the sentence they came from\n2) Actions with the owner named\n3) A short summary\n4) A list of topics\n5) Actions with no source\n\nQuoting the source sentence makes each action easier to confirm.",
       "channels": [
         "x"
       ]
@@ -1031,7 +1031,7 @@
     {
       "id": "x-20270106-1800",
       "at": "2027-01-06T18:00+00:00",
-      "text": "A counterexample to a neat comparison. Two quotes can look similar until one leaves out delivery or setup.\n\nI would ask the assistant to list what each quote does not include, as well as what it does.",
+      "text": "A counterexample to a neat comparison from an AI agent. Two quotes can look similar until one leaves out delivery or setup.\n\nI would ask the AI agent to list what each quote does not include, as well as what it does.",
       "channels": [
         "x"
       ]
@@ -1039,7 +1039,7 @@
     {
       "id": "x-20270106-1900",
       "at": "2027-01-06T19:00+00:00",
-      "text": "My answer to this morning. I would want the table.\n\nA recommendation can hide the trade off, while a clear table lets me decide what matters most.",
+      "text": "My answer to this morning. I would want the AI agent to show me the table.\n\nA recommendation from an AI agent can hide the trade off, while a clear table lets me decide what matters most.",
       "channels": [
         "threads"
       ]
@@ -1079,7 +1079,7 @@
     {
       "id": "x-20270107-1900",
       "at": "2027-01-07T19:00+00:00",
-      "text": "My answer to this morning. I would let an agent answer the delivery question, as long as it uses the current delivery page.\n\nI would read its first answers myself before leaving it to run.",
+      "text": "My answer to this morning. I would let an AI agent answer the delivery question, as long as it uses the current delivery page.\n\nI would read its first answers myself before leaving it to run.",
       "channels": [
         "threads"
       ]
@@ -1111,7 +1111,7 @@
     {
       "id": "x-20270108-1800",
       "at": "2027-01-08T18:00+00:00",
-      "text": "A counterexample to full automation. An agent that fills a form perfectly can still submit it to the wrong place if the link was copied from an old email.\n\nChecking the destination is as useful as checking the fields.",
+      "text": "A counterexample to full automation. An AI agent that fills a form perfectly can still submit it to the wrong place if the link was copied from an old email.\n\nChecking the destination is as useful as checking the fields.",
       "channels": [
         "x"
       ]
@@ -1119,7 +1119,7 @@
     {
       "id": "x-20270108-1900",
       "at": "2027-01-08T19:00+00:00",
-      "text": "My answer to this morning. I would let the agent fill in the form and check it before it is submitted.\n\nMost of the time saved comes from the filling in, and the final check takes a moment.",
+      "text": "My answer to this morning. I would let the AI agent fill in the form and check it before it is submitted.\n\nMost of the time saved comes from the filling in, and the final check takes a moment.",
       "channels": [
         "threads"
       ]
@@ -1159,7 +1159,7 @@
     {
       "id": "x-20270109-1900",
       "at": "2027-01-09T19:00+00:00",
-      "text": "My answer to this morning. I would start with reminders.\n\nA reminder that arrives a few days before a renewal is easy to check, and a mistake is simple to fix.",
+      "text": "My answer to this morning. I would start by handing reminders to an AI agent.\n\nA reminder that arrives a few days before a renewal is easy to check, and a mistake from an AI agent is simple to fix.",
       "channels": [
         "threads"
       ]
@@ -1199,7 +1199,7 @@
     {
       "id": "x-20270110-1900",
       "at": "2027-01-10T19:00+00:00",
-      "text": "My answer to this morning. I would look at the original source myself.\n\nIf neither assistant can point to where its answer came from, I would treat both as suggestions.",
+      "text": "My answer to this morning. When two AI agents disagree, I would look at the original source myself.\n\nIf neither AI agent can point to where its answer came from, I would treat both as suggestions.",
       "channels": [
         "threads"
       ]
@@ -1207,7 +1207,7 @@
     {
       "id": "x-20270111-0830",
       "at": "2027-01-11T08:30+00:00",
-      "text": "An automation stops working after a form on a website changes.\n\nWho would you expect to notice first, the person who built it or the person who relies on it?",
+      "text": "An AI automation stops working after a form on a website changes.\n\nWho would you expect to notice first, the person who built it or the person who relies on it?",
       "channels": [
         "threads"
       ]
@@ -1215,7 +1215,7 @@
     {
       "id": "x-20270111-0900",
       "at": "2027-01-11T09:00+00:00",
-      "text": "Every automation needs someone who notices when it stops.\n\nA simple alert when a step fails, or when no results arrive for a day, can catch a problem before it builds up.",
+      "text": "Every AI automation needs someone who notices when it stops.\n\nA simple alert when a step fails, or when no results arrive for a day, can catch a problem before it builds up.",
       "channels": [
         "x"
       ]
@@ -1223,7 +1223,7 @@
     {
       "id": "x-20270111-1530",
       "at": "2027-01-11T15:30+00:00",
-      "text": "5 ways to spot a broken automation ranked by how quickly they catch it\n\n1) An alert when a step fails\n2) A daily summary of what ran\n3) A check that results arrived\n4) A weekly manual review\n5) Waiting for someone to complain\n\nThe earlier ones give you time to fix things quietly.",
+      "text": "5 ways to spot a broken AI automation ranked by how fast they catch it\n\n1) An alert when a step fails\n2) A daily summary of what ran\n3) A check that results arrived\n4) A weekly manual review\n5) Waiting for someone to complain\n\nThe earlier ones give you time to fix things quietly.",
       "channels": [
         "x"
       ]
@@ -1231,7 +1231,7 @@
     {
       "id": "x-20270111-1800",
       "at": "2027-01-11T18:00+00:00",
-      "text": "A quiet failure can be harder to spot than an error message.\n\nIf an automation keeps running but stops copying one field, the results can look normal until someone checks them.",
+      "text": "A quiet failure in an AI automation can be harder to spot than an error message.\n\nIf an AI automation keeps running but stops copying one field, the results can look normal until someone checks them.",
       "channels": [
         "x"
       ]
@@ -1239,7 +1239,7 @@
     {
       "id": "x-20270111-1900",
       "at": "2027-01-11T19:00+00:00",
-      "text": "My view on broken automations. I would rather get a short alert than find out from a missing result later.\n\nKnowing who looks at that alert matters as much as setting it up.",
+      "text": "My view on broken AI automations. I would rather get a short alert than find out from a missing result later.\n\nKnowing who looks at that alert matters as much as setting it up.",
       "channels": [
         "threads"
       ]
@@ -1271,7 +1271,7 @@
     {
       "id": "x-20270112-1800",
       "at": "2027-01-12T18:00+00:00",
-      "text": "A counterexample to connecting everything at once. An assistant with access to the whole inbox can read messages it does not need for the task.\n\nStarting with a smaller set makes it easier to see what it does.",
+      "text": "A counterexample to connecting an AI agent to everything at once. An AI agent with access to the whole inbox can read messages it does not need for the task.\n\nStarting with a smaller set makes it easier to see what it does.",
       "channels": [
         "x"
       ]
@@ -1279,7 +1279,7 @@
     {
       "id": "x-20270112-1900",
       "at": "2027-01-12T19:00+00:00",
-      "text": "My answer to this morning. I would start by pasting in a few emails.\n\nIt shows whether the summaries and drafts are useful, without opening the whole inbox.",
+      "text": "My answer to this morning. I would start by pasting a few emails into the AI agent.\n\nIt shows whether the summaries and drafts from the AI agent are useful, without opening the whole inbox.",
       "channels": [
         "threads"
       ]

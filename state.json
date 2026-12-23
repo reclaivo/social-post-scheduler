@@ -516,10 +516,18 @@
     "x-20261223-0830|threads": {
       "state": "created",
       "buffer_post_id": "6b2b4b8826d3a0dbe5649d8c",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-23T08:30:00+00:00",
       "source": "found_in_buffer",
       "recorded_at": "2026-12-23T04:23:02+00:00"
+    },
+    "x-20261223-1900|threads": {
+      "state": "created",
+      "buffer_post_id": "6b2b8be9bb9e79a598ddc4da",
+      "status": "scheduled",
+      "due_at": "2026-12-23T19:00:00+00:00",
+      "source": "found_in_buffer",
+      "recorded_at": "2026-12-23T11:33:02+00:00"
     }
   }
 }

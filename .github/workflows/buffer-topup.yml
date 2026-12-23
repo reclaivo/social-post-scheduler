@@ -3,6 +3,7 @@ name: Buffer top-up
 on:
   schedule:
     # Every 15 minutes (UTC). GitHub cron can start a few minutes late.
+    # A push also starts a run if the scheduled top-up has not fired.
     - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:

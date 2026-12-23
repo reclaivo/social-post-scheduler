@@ -357,12 +357,6 @@ def main():
     index = {name: ChannelIndex([b for b in buffer_posts if b["channelId"] == cid])
              for name, cid in channels.items()}
     now = now_utc()
-    x_idx = index.get("x")
-    if x_idx is not None:
-        for pid in ("x-20261223-0900", "x-20261223-1530", "x-20261223-1800"):
-            planned_text = next((p["text"] for p in planned if p.get("id") == pid), None)
-            hits = [p for p in x_idx.posts if planned_text and norm(p.get("text")) == norm(planned_text)]
-            log(f"MATCH-CHECK {pid}|x: hits={len(hits)} " + ", ".join(f"{p['id']}:{p['status']}" for p in hits))
     state_changed = False
 
     todo = {name: [] for name in channels}

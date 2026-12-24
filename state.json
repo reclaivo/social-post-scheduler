@@ -524,7 +524,7 @@
     "x-20261224-0830|threads": {
       "state": "created",
       "buffer_post_id": "6b2c1aeb071dcb71b37283c6",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-24T08:30:00+00:00",
       "recorded_at": "2026-12-23T19:03:07+00:00"
     },
@@ -539,7 +539,7 @@
     "x-20261224-0900|x": {
       "state": "created",
       "buffer_post_id": "6b2c414819ced2050a730458",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-24T09:00:00+00:00",
       "recorded_at": "2026-12-23T21:46:49+00:00"
     },
@@ -571,6 +571,20 @@
       "due_at": "2026-12-23T21:45:00+00:00",
       "source": "publish_now",
       "recorded_at": "2026-12-23T21:47:55+00:00"
+    },
+    "x-20261225-0900|x": {
+      "state": "created",
+      "buffer_post_id": "6b2cfa7ecf4001168b703a2c",
+      "status": "scheduled",
+      "due_at": "2026-12-25T09:00:00+00:00",
+      "recorded_at": "2026-12-24T10:57:02+00:00"
+    },
+    "x-20261225-1900|threads": {
+      "state": "created",
+      "buffer_post_id": "6b2cfa7fa67e7d5caa88ca1b",
+      "status": "scheduled",
+      "due_at": "2026-12-25T19:00:00+00:00",
+      "recorded_at": "2026-12-24T10:57:03+00:00"
     }
   }
 }

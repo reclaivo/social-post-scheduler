@@ -1283,6 +1283,286 @@
       "channels": [
         "threads"
       ]
+    },
+    {
+      "id": "x-20270113-0830",
+      "at": "2027-01-13T08:30+00:00",
+      "text": "An AI agent demo works well with a tidy example. Then a real customer writes in with three questions in one message and a typo in the order number.\n\nWhich would you test first, the messy message or the wrong order number?",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20270113-0900",
+      "at": "2027-01-13T09:00+00:00",
+      "text": "A simple test for any AI agent demo. Send it one message that asks two things at once.\n\nIf the AI agent answers only the first question, the second one can quietly go missing in real use.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270113-1530",
+      "at": "2027-01-13T15:30+00:00",
+      "text": "5 awkward inputs ranked by how useful they are for testing an AI agent\n\n1) Two questions in one message\n2) A wrong order number\n3) A date written as next Friday\n4) A reply in another language\n5) A blank message\n\nThe first two come up most often with real customers.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270113-1800",
+      "at": "2027-01-13T18:00+00:00",
+      "text": "A tidy demo can still be a fair start. I would just add a few real messages from the past month before trusting an AI agent with live customers.\n\nReal messages tend to be shorter, vaguer and more mixed than the examples.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270113-1900",
+      "at": "2027-01-13T19:00+00:00",
+      "text": "My answer to this morning. I would test the message with three questions first.\n\nA wrong order number usually gets a follow up question, but a missed question can go unnoticed until the customer writes again.",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20270114-0830",
+      "at": "2027-01-14T08:30+00:00",
+      "text": "You book a table for four through an AI booking agent, then two more friends say they can come.\n\nWould you change the booking with the AI agent, or call the restaurant yourself?",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20270114-0900",
+      "at": "2027-01-14T09:00+00:00",
+      "text": "A test for an AI booking agent. Change the party size from four to six after the booking is confirmed.\n\nA useful AI agent checks whether the table still fits rather than just editing the number.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270114-1530",
+      "at": "2027-01-14T15:30+00:00",
+      "text": "5 booking changes ranked by how safely an AI agent could handle them\n\n1) Adding a note about a birthday\n2) Moving the time\n3) Changing the date\n4) Increasing the party size\n5) Adding a dietary requirement\n\nI would think the last one is slightly better checked by a person.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270114-1800",
+      "at": "2027-01-14T18:00+00:00",
+      "text": "Some booking changes depend on things an AI agent cannot see, such as which tables can be joined or how busy the kitchen is.\n\nFor those, I would have the AI agent pass the request to the restaurant with the details already filled in.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270114-1900",
+      "at": "2027-01-14T19:00+00:00",
+      "text": "My answer to this morning. For a simple time change I would use the AI agent. For six people instead of four I would rather call.\n\nA bigger table often depends on the room layout, and the restaurant knows that better.",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20270115-0830",
+      "at": "2027-01-15T08:30+00:00",
+      "text": "You order something online and get three emails within a minute. One from the shop, one from the payment provider and one from an AI assistant summarising both.\n\nWould you keep all three, or only one?",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20270115-0900",
+      "at": "2027-01-15T09:00+00:00",
+      "text": "Before adding an AI automation that sends a message, I would check what messages already go out.\n\nSometimes the useful change is removing a duplicate email rather than writing a new one.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270115-1530",
+      "at": "2027-01-15T15:30+00:00",
+      "text": "5 steps ranked by how often they can simply be removed before an AI automation goes in\n\n1) Messages that already go out\n2) Approvals nobody reads\n3) Data typed in twice\n4) Reports nobody opens\n5) Handovers between tools\n\nRemoving a step can save more time than automating it.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270115-1800",
+      "at": "2027-01-15T18:00+00:00",
+      "text": "A counterexample to removing steps. A second approval can feel slow, but for payments it may be the part that catches a mistake from an AI agent.\n\nI would keep those and remove the ones that only repeat information.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270115-1900",
+      "at": "2027-01-15T19:00+00:00",
+      "text": "My answer to this morning. I would keep the email from the shop and let the rest go.\n\nAn AI summary of two emails I already received feels slightly unnecessary to me, though it could help with a longer order.",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20270116-0830",
+      "at": "2027-01-16T08:30+00:00",
+      "text": "An AI assistant offers to plan your weekly food shop within a set budget.\n\nWould you let it pick the meals, or give it the meals and let it build the list?",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20270116-0900",
+      "at": "2027-01-16T09:00+00:00",
+      "text": "A weekend test for an AI assistant. Give it five meals and a budget, then ask for one shopping list with quantities.\n\nIt is easy to check against your cupboard, and the mistakes are cheap.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270116-1530",
+      "at": "2027-01-16T15:30+00:00",
+      "text": "5 food shop tasks ranked by how well an AI assistant can handle them\n\n1) Turning meals into a shopping list\n2) Grouping items by aisle\n3) Spotting items listed twice\n4) Keeping within a budget\n5) Choosing meals for the family\n\nThe last one depends on tastes it may not know.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270116-1800",
+      "at": "2027-01-16T18:00+00:00",
+      "text": "An AI assistant does not know what is already in your fridge unless you tell it.\n\nA quick list of what you have before asking for a food shop plan can stop it adding things you bought last week.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270116-1900",
+      "at": "2027-01-16T19:00+00:00",
+      "text": "My answer to this morning. I would give the AI assistant the meals myself.\n\nTurning meals into a tidy shopping list is the dull part, and choosing what to eat is the part I would rather keep.",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20270117-0830",
+      "at": "2027-01-17T08:30+00:00",
+      "text": "An AI agent has been sorting your emails for a week.\n\nWould you rather see a short daily summary of what it did, or only hear about the ones it was unsure of?",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20270117-0900",
+      "at": "2027-01-17T09:00+00:00",
+      "text": "Every AI agent I would trust keeps a record of what it did and why.\n\nA simple log with the input, the action and the reason makes it much easier to spot a pattern of small mistakes.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270117-1530",
+      "at": "2027-01-17T15:30+00:00",
+      "text": "5 things to log for every AI agent action, ranked by how useful they are later\n\n1) Why it decided that\n2) What it changed\n3) What it received\n4) Whether a person approved it\n5) How long it took\n\nThe reason is often the most useful line when something looks odd.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270117-1800",
+      "at": "2027-01-17T18:00+00:00",
+      "text": "A log only helps if someone reads it.\n\nI would think a short weekly look at ten random actions from an AI agent is slightly more realistic than reading every line.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270117-1900",
+      "at": "2027-01-17T19:00+00:00",
+      "text": "My answer to this morning. In the first week I would want the daily summary.\n\nOnce the AI agent has a steady record, hearing only about the unsure cases feels like enough.",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20270118-0830",
+      "at": "2027-01-18T08:30+00:00",
+      "text": "You ask an AI assistant to list deadlines from ten job adverts. One advert says interviews start on 8 May but never gives a closing date.\n\nWould you want the AI assistant to guess, or leave it blank?",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20270118-0900",
+      "at": "2027-01-18T09:00+00:00",
+      "text": "A test for an AI agent that tracks job applications. Give it an advert that mentions an interview date but no closing date.\n\nIf it lists the interview date as the deadline, the tracker is already off.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270118-1530",
+      "at": "2027-01-18T15:30+00:00",
+      "text": "5 job advert details ranked by how reliably an AI agent pulls them out\n\n1) Job title\n2) Company name\n3) Location\n4) Closing date\n5) Whether the role may close early\n\nThe last two are where I would still check the advert myself.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270118-1800",
+      "at": "2027-01-18T18:00+00:00",
+      "text": "Keeping the original sentence beside each date an AI agent extracts helps a lot.\n\n\"Applications reviewed on a rolling basis\" reads very differently from a fixed closing date, and a spreadsheet can hide that.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270118-1900",
+      "at": "2027-01-18T19:00+00:00",
+      "text": "My answer to this morning. I would want the AI assistant to leave it blank and show the sentence it found.\n\nA blank space reminds me to check, while a guessed date looks finished.",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20270119-0830",
+      "at": "2027-01-19T08:30+00:00",
+      "text": "You notice a typo in your delivery address an hour after ordering, and the shop chat is run by an AI support agent.\n\nWould you trust it to fix the address, or ask for a person?",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
+      "id": "x-20270119-0900",
+      "at": "2027-01-19T09:00+00:00",
+      "text": "A useful test for an AI support agent in ecommerce. Ask it to change a delivery address after the order is packed.\n\nThe right answer depends on the order status, so the AI agent needs to check that first.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270119-1530",
+      "at": "2027-01-19T15:30+00:00",
+      "text": "5 order changes ranked by how safely an AI support agent could make them\n\n1) Fixing a typo before packing\n2) Adding a delivery note\n3) Changing the delivery date\n4) Changing the address after dispatch\n5) Swapping the item\n\nThe later ones depend on the courier and stock.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270119-1800",
+      "at": "2027-01-19T18:00+00:00",
+      "text": "When an AI support agent cannot make a change, a clear next step helps more than an apology.\n\nTelling the customer what happens now and when they will hear back keeps the conversation moving.",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270119-1900",
+      "at": "2027-01-19T19:00+00:00",
+      "text": "My answer to this morning. Before packing, I would let the AI support agent fix it.\n\nOnce the parcel is with the courier, I would rather a person checked, as the fix often sits outside the shop.",
+      "channels": [
+        "threads"
+      ]
     }
   ]
 }

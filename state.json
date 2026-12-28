@@ -734,9 +734,9 @@
       "recorded_at": "2026-12-27T15:42:20+00:00"
     },
     "x-20261228-2100|x": {
-      "state": "created",
+      "state": "deleted",
       "buffer_post_id": "6b3131dc3e18cd5004bddffd",
-      "status": "scheduled",
+      "status": "deleted",
       "due_at": "2026-12-28T21:00:00+00:00",
       "recorded_at": "2026-12-27T15:42:20+00:00"
     },
@@ -755,9 +755,9 @@
       "recorded_at": "2026-12-27T15:42:21+00:00"
     },
     "x-20261229-1530|x": {
-      "state": "created",
+      "state": "deleted",
       "buffer_post_id": "6b316ebacd21efd262b6fa39",
-      "status": "scheduled",
+      "status": "deleted",
       "due_at": "2026-12-29T15:30:00+00:00",
       "recorded_at": "2026-12-27T20:02:02+00:00"
     },
@@ -790,16 +790,16 @@
       "recorded_at": "2026-12-28T11:24:19+00:00"
     },
     "x-20261230-1100|x": {
-      "state": "created",
+      "state": "deleted",
       "buffer_post_id": "6b32b63d61da62bb5d2901dd",
-      "status": "scheduled",
+      "status": "deleted",
       "due_at": "2026-12-30T11:00:00+00:00",
       "recorded_at": "2026-12-28T19:19:25+00:00"
     },
     "x-20261230-1530|x": {
-      "state": "created",
+      "state": "deleted",
       "buffer_post_id": "6b32b63d26472f34b87a007b",
-      "status": "scheduled",
+      "status": "deleted",
       "due_at": "2026-12-30T15:30:00+00:00",
       "recorded_at": "2026-12-28T19:19:25+00:00"
     },
@@ -823,6 +823,34 @@
       "status": "scheduled",
       "due_at": "2027-01-01T19:00:00+00:00",
       "recorded_at": "2026-12-28T19:19:26+00:00"
+    },
+    "x-20261231-0900|x": {
+      "state": "created",
+      "buffer_post_id": "6b32cbcf342c77b881528ae2",
+      "status": "scheduled",
+      "due_at": "2026-12-31T09:00:00+00:00",
+      "recorded_at": "2026-12-28T20:51:28+00:00"
+    },
+    "x-20261231-1800|x": {
+      "state": "created",
+      "buffer_post_id": "6b32cbd0342c77b881528ae3",
+      "status": "scheduled",
+      "due_at": "2026-12-31T18:00:00+00:00",
+      "recorded_at": "2026-12-28T20:51:28+00:00"
+    },
+    "x-20270101-0900|x": {
+      "state": "created",
+      "buffer_post_id": "6b32cbd0308dc3a0c645cd3e",
+      "status": "scheduled",
+      "due_at": "2027-01-01T09:00:00+00:00",
+      "recorded_at": "2026-12-28T20:51:28+00:00"
+    },
+    "x-20270101-1800|x": {
+      "state": "created",
+      "buffer_post_id": "6b32cbd0bea326270004d360",
+      "status": "scheduled",
+      "due_at": "2027-01-01T18:00:00+00:00",
+      "recorded_at": "2026-12-28T20:51:28+00:00"
     }
   }
 }

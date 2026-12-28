@@ -21,7 +21,10 @@ Duplicate safety:
     has no free slot, it is published immediately with shareNow,
   * the x channel is skipped when the post's Europe/London time is at or after
     x_cutoff_hour_london (default 16:00). Threads still gets every slot. Evening
-    posts stay in posts.json for Threads and the X Community workflow.
+    posts stay in posts.json for Threads and the X Community workflow,
+  * a future post is skipped if it is off niche. The niche is AI automation,
+    AI agents, AI agencies, AI itself and some general tech. A travel or life
+    example is allowed when the post is clearly about that niche.
 
 Usage:
   python3 scripts/topup.py            # real run (needs BUFFER_API_KEY)
@@ -32,6 +35,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -53,6 +57,21 @@ THREADS_TOPIC_MAX = 50
 LONDON = ZoneInfo("Europe/London")
 # First London clock hour that is NOT sent to the x channel. 16 keeps 15:30 and skips 16:00.
 DEFAULT_X_CUTOFF_HOUR_LONDON = 16
+# Niche: AI automation, AI agents, AI agencies, AI itself, and some general tech.
+NICHE_RE = re.compile(
+    r"\b(ai|agents?|automation|automations|n8n|zapier|pipedream|activepieces|"
+    r"chatbots?|workflows?|llms?|models?|crm)\b",
+    re.IGNORECASE,
+)
+MAKE_RE = re.compile(r"\bMake\b")
+# Primary off-niche frames. A passing travel or life example is still allowed
+# when the post is clearly about AI automation or agents.
+OFF_NICHE_RE = re.compile(
+    r"\b(travel planning|travel planner|ai travel|itinerary|last train|"
+    r"evening trip|replans a trip|food shop|meal plan|weekly food|"
+    r"hotel check in|near the airport)\b",
+    re.IGNORECASE,
+)
 
 POSTS_Q = """
 query($org: OrganizationId!, $ch: [ChannelId!], $after: String) {
@@ -138,6 +157,16 @@ def first_line(text):
         if ln.strip():
             return " ".join(ln.split())
     return ""
+
+
+def niche_ok(text):
+    """True when the post stays inside the AI automation / agents / tech niche."""
+    raw = text or ""
+    if not (NICHE_RE.search(raw) or MAKE_RE.search(raw)):
+        return False
+    if OFF_NICHE_RE.search(raw):
+        return False
+    return True
 
 
 def threads_topic(post_topic, default):
@@ -345,6 +374,9 @@ def main():
         x_skipped += skipped_here
         for ch in unknown:
             problems.append(f"{pid}: unknown channel {ch!r}, skipped")
+        if due > now_utc() and not niche_ok(p.get("text")):
+            problems.append(f"{pid}: off niche, skipped")
+            continue
         for ch in selected:
             lim = limits.get(ch)
             if lim and len(p["text"]) > lim:

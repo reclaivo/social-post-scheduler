@@ -37,6 +37,7 @@ Rules:
 - `id` must be unique. Use `x-YYYYMMDD-HHMM` in UK time.
 - `at` is UK time with an explicit offset: `+00:00` from late October to late March, `+01:00` from late March to late October.
 - Keep both `"x"` and `"threads"` on every post. Threads is scheduled for all six daily slots. X is scheduled only before 16:00 Europe/London (`x_cutoff_hour_london` in `config.json`). Set that value to `24` or `null` to send every slot to X again. Evening posts stay in this file for Threads and the X Community workflow.
+- Keep every post on niche: AI automation, AI agents, AI agencies, AI itself, and some general tech. A travel or life example is fine when the post is clearly about that niche. The top-up script skips a future post that is off niche.
 - Keep text within 280 characters for X and 500 for Threads. Longer posts are skipped and logged.
 - Add posts at least a few hours before their time. A post is never scheduled if its time has passed or is under 10 minutes away.
 - Posts already scheduled in Buffer by hand (for example the 1:00 PM main posts) are left alone. If the same text is already in Buffer, it is not added again.

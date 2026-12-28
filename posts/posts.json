@@ -631,7 +631,7 @@
     {
       "id": "x-20261228-2100",
       "at": "2026-12-28T21:00+00:00",
-      "text": "A different question for travel planning. If an AI agent replans a trip after a delay, should it tell you what it changed?\n\nI would want a short list of the old step, the new step and the reason, so I can check it before agreeing.",
+      "text": "A different question for AI agents. If an agent rebuilds a workflow after a failed step, should it tell you what it changed?\n\nI would want a short list of the old step, the new step and the reason, so I can check it before agreeing.",
       "channels": [
         "x"
       ]
@@ -687,7 +687,7 @@
     {
       "id": "x-20261230-0830",
       "at": "2026-12-30T08:30+00:00",
-      "text": "An AI agent plans your evening trip home and picks the last train.\n\nWould you trust the plan as it is, or check the timetable yourself before leaving?",
+      "text": "An AI agent drafts the follow up after a sales call and marks it ready to send.\n\nWould you let it send as it is, or read the draft yourself first?",
       "channels": [
         "threads"
       ]
@@ -695,7 +695,7 @@
     {
       "id": "x-20261230-0900",
       "at": "2026-12-30T09:00+00:00",
-      "text": "A late arrival is a useful test for any AI travel planner.\n\nAsk it to show when you would actually reach the platform, not just when the flight lands. The gap between those two times is where a tight connection can disappear.",
+      "text": "A missing field is a useful test for any AI automation.\n\nAsk it to copy a row into a sheet, then leave one required column empty. The gap between a finished looking row and a complete one is where silent errors hide.",
       "channels": [
         "x"
       ]
@@ -703,7 +703,7 @@
     {
       "id": "x-20261230-1100",
       "at": "2026-12-30T11:00+00:00",
-      "text": "A specific application for AI agents. Give a planner a trip with a fixed hotel check in time and ask it to list every step between landing and the front desk.\n\nIf one step has no time beside it, that is the step worth checking first.",
+      "text": "A specific application for AI agents. Give an agent a lead form and ask it to list every step from the first reply to the CRM row.\n\nIf one step has no owner beside it, that is the step worth checking first.",
       "channels": [
         "x"
       ]
@@ -711,7 +711,7 @@
     {
       "id": "x-20261230-1800",
       "at": "2026-12-30T18:00+00:00",
-      "text": "A counterexample to a complete looking itinerary. Every booking is confirmed, yet nobody checked whether the last train still runs on that evening.\n\nI would ask an AI planner to mark any timetable it has not checked as unconfirmed.",
+      "text": "A counterexample to a tidy looking workflow. Every step is connected, yet nobody checked whether the CRM still accepts that field name.\n\nI would ask an AI agent to mark any mapping it has not checked as unconfirmed.",
       "channels": [
         "x"
       ]
@@ -719,7 +719,7 @@
     {
       "id": "x-20261230-1900",
       "at": "2026-12-30T19:00+00:00",
-      "text": "If a late connection planned by an AI agent went wrong, I would rather it suggested a hotel near the airport than a rush for the last train.\n\nA room near the airport costs a little more, but it removes the part of the plan that depends on perfect timing.",
+      "text": "If a live update from an AI agent went wrong, I would rather it paused and left a draft than pushed the change through.\n\nA draft costs a little more attention, but it removes the part of the job that depends on the agent being right first time.",
       "channels": [
         "threads"
       ]
@@ -727,7 +727,7 @@
     {
       "id": "x-20261230-2100",
       "at": "2026-12-30T21:00+00:00",
-      "text": "A different question for AI planners. When a plan depends on the last train of the day, should the agent suggest an earlier connection by default?\n\nI would prefer the earlier option with a note on why, so the choice stays with me.",
+      "text": "A different question for AI agents. When a step depends on a live system being free, should the agent suggest a draft by default?\n\nI would prefer the draft with a note on why, so the choice stays with me.",
       "channels": [
         "x"
       ]
@@ -1319,7 +1319,7 @@
     {
       "id": "x-20270113-1900",
       "at": "2027-01-13T19:00+00:00",
-      "text": "My answer to this morning. I would test the message with three questions first.\n\nA wrong order number usually gets a follow up question, but a missed question can go unnoticed until the customer writes again.",
+      "text": "My answer to this morning. I would test the AI agent with the message that asks three questions first.\n\nA wrong order number usually gets a follow up question, but a missed question can go unnoticed until the customer writes again.",
       "channels": [
         "threads"
       ]
@@ -1407,7 +1407,7 @@
     {
       "id": "x-20270116-0830",
       "at": "2027-01-16T08:30+00:00",
-      "text": "An AI assistant offers to plan your weekly food shop within a set budget.\n\nWould you let it pick the meals, or give it the meals and let it build the list?",
+      "text": "An AI assistant offers to clear your inbox by drafting replies to every unread email.\n\nWould you let it send those drafts, or keep them waiting for you to check?",
       "channels": [
         "threads"
       ]
@@ -1415,7 +1415,7 @@
     {
       "id": "x-20270116-0900",
       "at": "2027-01-16T09:00+00:00",
-      "text": "A weekend test for an AI assistant. Give it five meals and a budget, then ask for one shopping list with quantities.\n\nIt is easy to check against your cupboard, and the mistakes are cheap.",
+      "text": "A weekend test for an AI assistant. Give it five old support emails and ask for one reply draft for each.\n\nIt is easy to check against what you actually sent, and the mistakes are cheap.",
       "channels": [
         "x"
       ]
@@ -1423,7 +1423,7 @@
     {
       "id": "x-20270116-1530",
       "at": "2027-01-16T15:30+00:00",
-      "text": "5 food shop tasks ranked by how well an AI assistant can handle them\n\n1) Turning meals into a shopping list\n2) Grouping items by aisle\n3) Spotting items listed twice\n4) Keeping within a budget\n5) Choosing meals for the family\n\nThe last one depends on tastes it may not know.",
+      "text": "5 inbox tasks ranked by how well an AI assistant can handle them\n\n1) Labelling messages by topic\n2) Drafting a reply for review\n3) Pulling order numbers into a sheet\n4) Flagging anything urgent\n5) Sending replies on its own\n\nThe last one is hard to undo if it gets the tone wrong.",
       "channels": [
         "x"
       ]
@@ -1431,7 +1431,7 @@
     {
       "id": "x-20270116-1800",
       "at": "2027-01-16T18:00+00:00",
-      "text": "An AI assistant does not know what is already in your fridge unless you tell it.\n\nA quick list of what you have before asking for a food shop plan can stop it adding things you bought last week.",
+      "text": "An AI assistant does not know your current prices unless you give it the latest sheet.\n\nA quick paste of this week's price list before asking for reply drafts can stop it quoting last month's numbers.",
       "channels": [
         "x"
       ]
@@ -1439,7 +1439,7 @@
     {
       "id": "x-20270116-1900",
       "at": "2027-01-16T19:00+00:00",
-      "text": "My answer to this morning. I would give the AI assistant the meals myself.\n\nTurning meals into a tidy shopping list is the dull part, and choosing what to eat is the part I would rather keep.",
+      "text": "My answer to this morning. I would let the AI assistant draft the replies and check them myself.\n\nTurning a pile of emails into tidy drafts is the dull part, and deciding what to send is the part I would rather keep.",
       "channels": [
         "threads"
       ]

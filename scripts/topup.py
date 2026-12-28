@@ -13,6 +13,9 @@ Duplicate safety:
     then by the same text, or at the same minute with the same first line,
   * if that queued Buffer post's text differs from posts.json, the text is edited
     in place; 13:00 posts and posts not defined in posts.json are never edited,
+  * every post text is lowercased just before it is sent or used to edit a queued
+    Buffer post. http(s) URLs are left exactly as written. Matching against Buffer
+    is case-insensitive so a mixed-case queued post is still recognised and edited,
   * the state entry is written as "pending" BEFORE the create call, so if a run dies
     mid-way the next run checks Buffer rather than blindly creating again,
   * posts whose time has passed, or is less than min_lead_minutes away, are never scheduled,
@@ -32,6 +35,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -53,6 +57,8 @@ THREADS_TOPIC_MAX = 50
 LONDON = ZoneInfo("Europe/London")
 # First London clock hour that is NOT sent to the x channel. 16 keeps 15:30 and skips 16:00.
 DEFAULT_X_CUTOFF_HOUR_LONDON = 16
+# Keep http(s) URLs exactly as written; everything else in a post is lowercased.
+URL_RE = re.compile(r"https?://[^\s]+", re.IGNORECASE)
 
 POSTS_Q = """
 query($org: OrganizationId!, $ch: [ChannelId!], $after: String) {
@@ -133,11 +139,30 @@ def norm(text):
     return " ".join((text or "").split())
 
 
+def match_key(text):
+    """Whitespace-normalised, case-insensitive key so mixed-case Buffer text still matches."""
+    return norm(text).casefold()
+
+
 def first_line(text):
     for ln in (text or "").strip().splitlines():
         if ln.strip():
             return " ".join(ln.split())
     return ""
+
+
+def lowercase_post_text(text):
+    """Lowercase post text, leaving any http(s) URL exactly as it is."""
+    if not text:
+        return text
+    parts = []
+    last = 0
+    for match in URL_RE.finditer(text):
+        parts.append(text[last:match.start()].lower())
+        parts.append(match.group(0))
+        last = match.end()
+    parts.append(text[last:].lower())
+    return "".join(parts)
 
 
 def threads_topic(post_topic, default):
@@ -216,12 +241,12 @@ class ChannelIndex:
             self.add(p)
 
     def add(self, p):
-        self.texts.setdefault(norm(p["text"]), p)
+        self.texts.setdefault(match_key(p["text"]), p)
         if p.get("dueAt"):
-            self.slots.setdefault((minute(parse_time(p["dueAt"])), first_line(p["text"])), p)
+            self.slots.setdefault((minute(parse_time(p["dueAt"])), match_key(first_line(p["text"]))), p)
 
     def find(self, text, due):
-        return self.texts.get(norm(text)) or self.slots.get((minute(due), first_line(text)))
+        return self.texts.get(match_key(text)) or self.slots.get((minute(due), match_key(first_line(text))))
 
     def find_recorded(self, ent, text, due):
         """Match a recorded post by its saved Buffer id first, then by text."""
@@ -237,7 +262,7 @@ class ChannelIndex:
         if buffer_id and buffer_id in self.by_id and self.by_id[buffer_id]["status"] in SENT_STATUSES:
             return self.by_id[buffer_id]
         for p in self.posts:
-            if p["status"] in SENT_STATUSES and norm(p["text"]) == norm(text):
+            if p["status"] in SENT_STATUSES and match_key(p["text"]) == match_key(text):
                 return p
         return None
 
@@ -345,12 +370,14 @@ def main():
         x_skipped += skipped_here
         for ch in unknown:
             problems.append(f"{pid}: unknown channel {ch!r}, skipped")
+        # Lowercase just before send/match. URLs stay exactly as written.
+        text = lowercase_post_text(p["text"])
         for ch in selected:
             lim = limits.get(ch)
-            if lim and len(p["text"]) > lim:
-                problems.append(f"{pid}: {len(p['text'])} chars is over the {ch} limit of {lim}, skipped")
+            if lim and len(text) > lim:
+                problems.append(f"{pid}: {len(text)} chars is over the {ch} limit of {lim}, skipped")
                 continue
-            items.append((due, pid, ch, p["text"]))
+            items.append((due, pid, ch, text))
     items.sort(key=lambda x: (x[0], x[1], x[2]))
 
     buffer_posts, reads = fetch_buffer_posts(key, org, list(channels.values()))

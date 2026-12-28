@@ -4,11 +4,15 @@ Keeps Buffer's X (@abyanhammad_) and Threads (@abyanhammad_) queues topped up fr
 so posts keep going out on schedule even when Grok Bot usage runs out.
 
 Buffer's free plan holds 10 scheduled posts per channel. The GitHub Action **Buffer top-up** runs every
-2 hours (cron `17 */2 * * *`, UTC), reads Buffer, and schedules the next due posts, earliest first,
-until each channel holds 10. Every post is scheduled on Threads. X is scheduled only when the
-post's Europe/London time is before `x_cutoff_hour_london` (16:00): the 08:30, 11:30, and 15:30
-slots. Posts at or after 16:00 (17:30, 19:30, 21:30) stay in `posts/posts.json` and still go to
-Threads; those evening X slots are posted to X Communities separately, so Buffer does not queue them.
+15 minutes, reads Buffer, and schedules the next due posts, earliest first, until each channel holds 10.
+
+The posting schedule is three posts a day per platform, including the owner's own 13:00 UK post.
+The scheduler keeps only these slots:
+- Threads: 08:30 and 19:00 UK
+- X: 09:00 and 18:00 UK
+
+The top-up script never pushes any other slot to Buffer. Queued scheduler posts in a removed slot
+are deleted. The 13:00 UK posts are left alone.
 
 ## Files
 
@@ -36,7 +40,7 @@ Append new entries to the `posts` array in `posts/posts.json` and commit. Leave 
 Rules:
 - `id` must be unique. Use `x-YYYYMMDD-HHMM` in UK time.
 - `at` is UK time with an explicit offset: `+00:00` from late October to late March, `+01:00` from late March to late October.
-- Keep both `"x"` and `"threads"` on every post. Threads is scheduled for all six daily slots. X is scheduled only before 16:00 Europe/London (`x_cutoff_hour_london` in `config.json`). Set that value to `24` or `null` to send every slot to X again. Evening posts stay in this file for Threads and the X Community workflow.
+- Use only the scheduler slots: Threads `08:30` and `19:00` UK, X `09:00` and `18:00` UK. Put `"threads"` on the Threads posts and `"x"` on the X posts. Any other slot is skipped and is not sent to Buffer.
 - Keep every post on niche: AI automation, AI agents, AI agencies, AI itself, and some general tech. A travel or life example is fine when the post is clearly about that niche. The top-up script skips a future post that is off niche.
 - Keep text within 280 characters for X and 500 for Threads. Longer posts are skipped and logged.
 - Add posts at least a few hours before their time. A post is never scheduled if its time has passed or is under 10 minutes away.

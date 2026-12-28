@@ -629,14 +629,6 @@
       ]
     },
     {
-      "id": "x-20261228-2100",
-      "at": "2026-12-28T21:00+00:00",
-      "text": "A different question for AI agents. If an agent rebuilds a workflow after a failed step, should it tell you what it changed?\n\nI would want a short list of the old step, the new step and the reason, so I can check it before agreeing.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20261229-0830",
       "at": "2026-12-29T08:30+00:00",
       "text": "A returns form asks for your order number, and then an AI support agent in the chat asks for it again.\n\nWhat question on a form annoys you most, and would you let an AI agent fill it in for you?",
@@ -648,14 +640,6 @@
       "id": "x-20261229-0900",
       "at": "2026-12-29T09:00+00:00",
       "text": "Before adding an AI assistant to a form, I would list every field and ask whether the customer has already given it.\n\nA repeated field is a step that could be removed, and a step that does not exist has nothing to go wrong.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
-      "id": "x-20261229-1530",
-      "at": "2026-12-29T15:30+00:00",
-      "text": "5 AI automation platforms ranked by how well they suit a small business on a budget\n\n1) n8n self hosted\n2) Activepieces\n3) Make\n4) Zapier\n5) Pipedream\n\nSelf hosted n8n keeps costs low if someone handles updates. Zapier is simpler but costs grow with volume.",
       "channels": [
         "x"
       ]
@@ -677,14 +661,6 @@
       ]
     },
     {
-      "id": "x-20261230-1530",
-      "at": "2026-12-30T15:30+00:00",
-      "text": "5 AI support setups ranked by how much control the owner keeps\n\n1) Chatbot using only your pages\n2) Agent drafting replies for approval\n3) Agent flagging exceptions\n4) Agent replying on its own\n5) Agent approving refunds on its own\n\nThe further down, the more each mistake costs.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20261230-0830",
       "at": "2026-12-30T08:30+00:00",
       "text": "An AI agent drafts the follow up after a sales call and marks it ready to send.\n\nWould you let it send as it is, or read the draft yourself first?",
@@ -696,14 +672,6 @@
       "id": "x-20261230-0900",
       "at": "2026-12-30T09:00+00:00",
       "text": "A missing field is a useful test for any AI automation.\n\nAsk it to copy a row into a sheet, then leave one required column empty. The gap between a finished looking row and a complete one is where silent errors hide.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
-      "id": "x-20261230-1100",
-      "at": "2026-12-30T11:00+00:00",
-      "text": "A specific application for AI agents. Give an agent a lead form and ask it to list every step from the first reply to the CRM row.\n\nIf one step has no owner beside it, that is the step worth checking first.",
       "channels": [
         "x"
       ]
@@ -725,14 +693,6 @@
       ]
     },
     {
-      "id": "x-20261230-2100",
-      "at": "2026-12-30T21:00+00:00",
-      "text": "A different question for AI agents. When a step depends on a live system being free, should the agent suggest a draft by default?\n\nI would prefer the draft with a note on why, so the choice stays with me.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20261231-0830",
       "at": "2026-12-31T08:30+00:00",
       "text": "You ask an AI assistant whether a product is suitable, and it says it does not know.\n\nDoes that make you trust it more, or would you rather it gave its best answer?",
@@ -744,14 +704,6 @@
       "id": "x-20261231-0900",
       "at": "2026-12-31T09:00+00:00",
       "text": "A useful reply from an AI support agent has two parts. It says what it does not know, and then it says what happens next.\n\n\"I cannot find that detail, a colleague will reply by 5 pm\" gives the customer something to plan around.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
-      "id": "x-20261231-1530",
-      "at": "2026-12-31T15:30+00:00",
-      "text": "5 AI agent answers ranked by how useful they are when the answer is missing\n\n1) Names the gap and a reply time\n2) Names the gap and offers a person\n3) Names the gap only\n4) Suggests a related page\n5) Gives a confident guess\n\nI would rank the guess last, as it is hardest to spot.",
       "channels": [
         "x"
       ]
@@ -789,22 +741,6 @@
       ]
     },
     {
-      "id": "x-20270101-1100",
-      "at": "2027-01-01T11:00+00:00",
-      "text": "A specific use for AI automation. When a refund changes status, the update could be drafted automatically with the date, the next step and a time.\n\nI would still have a person read it before it goes out, at least while the wording is new.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
-      "id": "x-20270101-1530",
-      "at": "2027-01-01T15:30+00:00",
-      "text": "5 AI automation refund updates ranked by clarity\n\n1) Approved, with date and arrival\n2) Needs one document, and which\n3) Being checked, with a named owner\n4) Refund pending\n5) Your request is being processed\n\nThe top three give a next step. The last two leave you guessing.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270101-1800",
       "at": "2027-01-01T18:00+00:00",
       "text": "A counterexample to fast support automation. An instant reply from an AI support agent that only says the request is being processed can lead to a second message asking for news.\n\nA slightly slower update with a date and a next step may reduce the back and forth.",
@@ -821,14 +757,6 @@
       ]
     },
     {
-      "id": "x-20270101-2100",
-      "at": "2027-01-01T21:00+00:00",
-      "text": "A different question for support automation. Should an AI assistant tell a customer when nothing has changed?\n\nI would think a short update on an agreed day is better than silence, as long as it says what is still being checked.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270102-0830",
       "at": "2027-01-02T08:30+00:00",
       "text": "A customer wants to return a gift without a receipt.\n\nShould an AI support agent decide this on its own, or pass it to a person?",
@@ -840,14 +768,6 @@
       "id": "x-20270102-0900",
       "at": "2027-01-02T09:00+00:00",
       "text": "Some requests fall outside the usual policy, such as a gift return without a receipt.\n\nAn AI agent can collect the details and explain the options. I would leave the decision itself to a person who can weigh the exception.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
-      "id": "x-20270102-1530",
-      "at": "2027-01-02T15:30+00:00",
-      "text": "5 customer requests ranked by how comfortable I would be letting an AI agent handle them alone\n\n1) Sharing opening hours\n2) Checking order status\n3) Explaining returns policy\n4) Gift return, no receipt\n5) Refund outside policy\n\nFurther down, I would want a person involved.",
       "channels": [
         "x"
       ]
@@ -885,22 +805,6 @@
       ]
     },
     {
-      "id": "x-20270103-1100",
-      "at": "2027-01-03T11:00+00:00",
-      "text": "A specific application for AI agents. Ask an assistant to list subscriptions from a set of sample receipts, with the renewal date and amount for each.\n\nCheck every line against the receipts before trusting the list.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
-      "id": "x-20270103-1530",
-      "at": "2027-01-03T15:30+00:00",
-      "text": "5 ways to check an AI assistant ranked by how easy they are to repeat\n\n1) Give it examples with known answers\n2) Ask it to quote the source\n3) Run the task twice and compare\n4) Ask a second tool\n5) Read the output once and decide\n\nThe first two leave a record to look back at.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270103-1800",
       "at": "2027-01-03T18:00+00:00",
       "text": "A comparison worth trying. Ask an AI assistant to sort twenty sample screenshots into three groups, then check the ones it found hard to place.\n\nThe unclear examples often tell you more than the easy ones.",
@@ -917,14 +821,6 @@
       ]
     },
     {
-      "id": "x-20270103-2100",
-      "at": "2027-01-03T21:00+00:00",
-      "text": "A different question to close the fortnight. Which everyday task would you most like an AI agent to handle, and how would you check that it did it well?\n\nI would pick the task where a mistake is easy to spot.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270104-0830",
       "at": "2027-01-04T08:30+00:00",
       "text": "Your calendar shows a meeting at 3 pm, but the email thread moved it to 4 pm.\n\nWould you let an AI assistant update the calendar, or would you want to confirm the change first?",
@@ -936,14 +832,6 @@
       "id": "x-20270104-0900",
       "at": "2027-01-04T09:00+00:00",
       "text": "A small test for an AI scheduling assistant. Give it an email that moves a meeting and ask what it would change.\n\nCheck whether it updates the existing event or creates a second one beside it.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
-      "id": "x-20270104-1530",
-      "at": "2027-01-04T15:30+00:00",
-      "text": "5 calendar tasks ranked by how safe they are to give an AI assistant\n\n1) Suggesting free times\n2) Drafting an invite for review\n3) Adding a reminder\n4) Moving an existing meeting\n5) Cancelling meetings on its own\n\nThe top two are easy to undo. The last one is harder to put right.",
       "channels": [
         "x"
       ]
@@ -981,14 +869,6 @@
       ]
     },
     {
-      "id": "x-20270105-1530",
-      "at": "2027-01-05T15:30+00:00",
-      "text": "5 AI agent meeting note outputs ranked by how easy they are to check\n\n1) Actions with the sentence they came from\n2) Actions with the owner named\n3) A short summary\n4) A list of topics\n5) Actions with no source\n\nQuoting the source sentence makes each action easier to confirm.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270105-1800",
       "at": "2027-01-05T18:00+00:00",
       "text": "A useful habit for AI meeting notes. Ask the assistant to separate decisions from suggestions.\n\nA suggestion that ends up in the task list can create work nobody agreed to do.",
@@ -1016,14 +896,6 @@
       "id": "x-20270106-0900",
       "at": "2027-01-06T09:00+00:00",
       "text": "When an AI assistant compares documents, ask it to show where each detail came from.\n\nA table with the source beside each price or date is easier to check than a single recommendation.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
-      "id": "x-20270106-1530",
-      "at": "2027-01-06T15:30+00:00",
-      "text": "5 document tasks ranked by how well they suit an AI assistant\n\n1) Pulling dates into a table\n2) Listing differences between versions\n3) Summarising a long report\n4) Comparing quotes with sources\n5) Choosing a supplier on its own\n\nFurther down, I would want a person to decide.",
       "channels": [
         "x"
       ]
@@ -1061,14 +933,6 @@
       ]
     },
     {
-      "id": "x-20270107-1530",
-      "at": "2027-01-07T15:30+00:00",
-      "text": "5 customer questions ranked by how safely an AI agent could answer them\n\n1) What are your opening hours?\n2) Where is my order?\n3) How do returns work?\n4) Will this fit my needs?\n5) Can you make an exception for me?\n\nThe top ones can be checked against your own information.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270107-1800",
       "at": "2027-01-07T18:00+00:00",
       "text": "Before automating answers, it helps to check the information behind them.\n\nIf the delivery page is out of date, an AI agent will repeat the old details quickly and politely.",
@@ -1096,14 +960,6 @@
       "id": "x-20270108-0900",
       "at": "2027-01-08T09:00+00:00",
       "text": "A simple rule for AI agents that fill in forms. Let the agent prepare the form, then pause before anything is submitted.\n\nThat pause gives a person a chance to spot a wrong date or a missing field.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
-      "id": "x-20270108-1530",
-      "at": "2027-01-08T15:30+00:00",
-      "text": "5 steps in an AI form filling task ranked by how easy a mistake is to undo\n\n1) Reading the form\n2) Suggesting answers\n3) Filling in the fields\n4) Saving a draft\n5) Submitting the form\n\nThe last step is the one I would keep behind a check.",
       "channels": [
         "x"
       ]
@@ -1141,14 +997,6 @@
       ]
     },
     {
-      "id": "x-20270109-1530",
-      "at": "2027-01-09T15:30+00:00",
-      "text": "5 admin tasks ranked by how easy they are to check after an AI assistant does them\n\n1) Sorting receipts by date\n2) Listing upcoming renewals\n3) Drafting reminder emails\n4) Summarising a week of messages\n5) Paying bills on its own\n\nThe first four leave a record you can look over.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270109-1800",
       "at": "2027-01-09T18:00+00:00",
       "text": "Some admin tasks need no AI at all.\n\nA calendar alert, a form that checks required fields and a simple inbox rule can handle repeat jobs quietly. I would try those before adding an AI step.",
@@ -1176,14 +1024,6 @@
       "id": "x-20270110-0900",
       "at": "2027-01-10T09:00+00:00",
       "text": "When two AI assistants disagree, give both the same source and ask each to quote the part it used.\n\nThe answer with a clear source is usually easier to check.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
-      "id": "x-20270110-1530",
-      "at": "2027-01-10T15:30+00:00",
-      "text": "5 ways to settle a disagreement between two AI assistants\n\n1) Check the original source\n2) Ask each for the quote it used\n3) Try a known example\n4) Ask a third assistant\n5) Pick the more confident answer\n\nI would leave confidence last, as a confident answer can still be wrong.",
       "channels": [
         "x"
       ]
@@ -1221,14 +1061,6 @@
       ]
     },
     {
-      "id": "x-20270111-1530",
-      "at": "2027-01-11T15:30+00:00",
-      "text": "5 ways to spot a broken AI automation ranked by how fast they catch it\n\n1) An alert when a step fails\n2) A daily summary of what ran\n3) A check that results arrived\n4) A weekly manual review\n5) Waiting for someone to complain\n\nThe earlier ones give you time to fix things quietly.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270111-1800",
       "at": "2027-01-11T18:00+00:00",
       "text": "A quiet failure in an AI automation can be harder to spot than an error message.\n\nIf an AI automation keeps running but stops copying one field, the results can look normal until someone checks them.",
@@ -1256,14 +1088,6 @@
       "id": "x-20270112-0900",
       "at": "2027-01-12T09:00+00:00",
       "text": "An AI assistant can help without access to your inbox.\n\nPasting in a few sample emails lets you see how it summarises and drafts, before deciding whether wider access is worth it.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
-      "id": "x-20270112-1530",
-      "at": "2027-01-12T15:30+00:00",
-      "text": "5 ways to give an AI assistant email access ranked by control kept\n\n1) Pasting in selected emails\n2) Read only access to one folder\n3) Drafts that wait for approval\n4) Access to the whole inbox\n5) Permission to send on its own\n\nI would start near the top and widen access slowly.",
       "channels": [
         "x"
       ]
@@ -1301,14 +1125,6 @@
       ]
     },
     {
-      "id": "x-20270113-1530",
-      "at": "2027-01-13T15:30+00:00",
-      "text": "5 awkward inputs ranked by how useful they are for testing an AI agent\n\n1) Two questions in one message\n2) A wrong order number\n3) A date written as next Friday\n4) A reply in another language\n5) A blank message\n\nThe first two come up most often with real customers.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270113-1800",
       "at": "2027-01-13T18:00+00:00",
       "text": "A tidy demo can still be a fair start. I would just add a few real messages from the past month before trusting an AI agent with live customers.\n\nReal messages tend to be shorter, vaguer and more mixed than the examples.",
@@ -1336,14 +1152,6 @@
       "id": "x-20270114-0900",
       "at": "2027-01-14T09:00+00:00",
       "text": "A test for an AI booking agent. Change the party size from four to six after the booking is confirmed.\n\nA useful AI agent checks whether the table still fits rather than just editing the number.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
-      "id": "x-20270114-1530",
-      "at": "2027-01-14T15:30+00:00",
-      "text": "5 booking changes ranked by how safely an AI agent could handle them\n\n1) Adding a note about a birthday\n2) Moving the time\n3) Changing the date\n4) Increasing the party size\n5) Adding a dietary requirement\n\nI would think the last one is slightly better checked by a person.",
       "channels": [
         "x"
       ]
@@ -1381,14 +1189,6 @@
       ]
     },
     {
-      "id": "x-20270115-1530",
-      "at": "2027-01-15T15:30+00:00",
-      "text": "5 steps ranked by how often they can simply be removed before an AI automation goes in\n\n1) Messages that already go out\n2) Approvals nobody reads\n3) Data typed in twice\n4) Reports nobody opens\n5) Handovers between tools\n\nRemoving a step can save more time than automating it.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270115-1800",
       "at": "2027-01-15T18:00+00:00",
       "text": "A counterexample to removing steps. A second approval can feel slow, but for payments it may be the part that catches a mistake from an AI agent.\n\nI would keep those and remove the ones that only repeat information.",
@@ -1416,14 +1216,6 @@
       "id": "x-20270116-0900",
       "at": "2027-01-16T09:00+00:00",
       "text": "A weekend test for an AI assistant. Give it five old support emails and ask for one reply draft for each.\n\nIt is easy to check against what you actually sent, and the mistakes are cheap.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
-      "id": "x-20270116-1530",
-      "at": "2027-01-16T15:30+00:00",
-      "text": "5 inbox tasks ranked by how well an AI assistant can handle them\n\n1) Labelling messages by topic\n2) Drafting a reply for review\n3) Pulling order numbers into a sheet\n4) Flagging anything urgent\n5) Sending replies on its own\n\nThe last one is hard to undo if it gets the tone wrong.",
       "channels": [
         "x"
       ]
@@ -1461,14 +1253,6 @@
       ]
     },
     {
-      "id": "x-20270117-1530",
-      "at": "2027-01-17T15:30+00:00",
-      "text": "5 things to log for every AI agent action, ranked by how useful they are later\n\n1) Why it decided that\n2) What it changed\n3) What it received\n4) Whether a person approved it\n5) How long it took\n\nThe reason is often the most useful line when something looks odd.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270117-1800",
       "at": "2027-01-17T18:00+00:00",
       "text": "A log only helps if someone reads it.\n\nI would think a short weekly look at ten random actions from an AI agent is slightly more realistic than reading every line.",
@@ -1501,14 +1285,6 @@
       ]
     },
     {
-      "id": "x-20270118-1530",
-      "at": "2027-01-18T15:30+00:00",
-      "text": "5 job advert details ranked by how reliably an AI agent pulls them out\n\n1) Job title\n2) Company name\n3) Location\n4) Closing date\n5) Whether the role may close early\n\nThe last two are where I would still check the advert myself.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270118-1800",
       "at": "2027-01-18T18:00+00:00",
       "text": "Keeping the original sentence beside each date an AI agent extracts helps a lot.\n\n\"Applications reviewed on a rolling basis\" reads very differently from a fixed closing date, and a spreadsheet can hide that.",
@@ -1536,14 +1312,6 @@
       "id": "x-20270119-0900",
       "at": "2027-01-19T09:00+00:00",
       "text": "A useful test for an AI support agent in ecommerce. Ask it to change a delivery address after the order is packed.\n\nThe right answer depends on the order status, so the AI agent needs to check that first.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
-      "id": "x-20270119-1530",
-      "at": "2027-01-19T15:30+00:00",
-      "text": "5 order changes ranked by how safely an AI support agent could make them\n\n1) Fixing a typo before packing\n2) Adding a delivery note\n3) Changing the delivery date\n4) Changing the address after dispatch\n5) Swapping the item\n\nThe later ones depend on the courier and stock.",
       "channels": [
         "x"
       ]

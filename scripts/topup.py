@@ -24,7 +24,10 @@ Duplicate safety:
     posts stay in posts.json for Threads and the X Community workflow,
   * a future post is skipped if it is off niche. The niche is AI automation,
     AI agents, AI agencies, AI itself and some general tech. A travel or life
-    example is allowed when the post is clearly about that niche.
+    example is allowed when the post is clearly about that niche,
+  * only four scheduler slots are ever pushed to Buffer: Threads 08:30 and 19:00
+    UK, X 09:00 and 18:00 UK. The owner's 13:00 UK posts are left alone. Queued
+    scheduler posts in any other slot are deleted.
 
 Usage:
   python3 scripts/topup.py            # real run (needs BUFFER_API_KEY)
@@ -72,6 +75,11 @@ OFF_NICHE_RE = re.compile(
     r"hotel check in|near the airport)\b",
     re.IGNORECASE,
 )
+# Scheduler slots only. The owner posts separately at 13:00 UK.
+ALLOWED_SLOTS = {
+    "threads": {(8, 30), (19, 0)},
+    "x": {(9, 0), (18, 0)},
+}
 
 POSTS_Q = """
 query($org: OrganizationId!, $ch: [ChannelId!], $after: String) {
@@ -95,6 +103,15 @@ mutation($input: EditPostInput!) {
   editPost(input: $input) {
     __typename
     ... on PostActionSuccess { post { id status dueAt channelId text } }
+    ... on MutationError { message }
+  }
+}"""
+
+DELETE_M = """
+mutation($input: DeletePostInput!) {
+  deletePost(input: $input) {
+    __typename
+    ... on DeletePostSuccess { id }
     ... on MutationError { message }
   }
 }"""
@@ -193,6 +210,15 @@ def x_cutoff_hour(raw):
     if raw == 24:
         return None
     return raw
+
+
+def allowed_slot(channel, due):
+    """True when this channel may receive a scheduler post at this London clock time."""
+    allowed = ALLOWED_SLOTS.get(channel)
+    if not allowed:
+        return False
+    local = due.astimezone(LONDON)
+    return (local.hour, local.minute) in allowed
 
 
 def schedules_on_x(due, cutoff_hour):
@@ -318,6 +344,63 @@ def sync_queued_text(key, found, text, skey, dry, errors):
     errors.append(f"{skey}: edit refused: {res.get('__typename')} {res.get('message')}")
 
 
+def delete_queued_off_slot(key, index, entries, planned_ids, dry, errors):
+    """Delete queued scheduler posts that are no longer in an allowed slot.
+
+    Only posts recorded in state.json are touched. 13:00 posts and any Buffer
+    post this scheduler did not create are left alone.
+    """
+    deleted = 0
+    state_changed = False
+    by_id = {}
+    for idx in index.values():
+        by_id.update(idx.by_id)
+    for skey, ent in list(entries.items()):
+        if "|" not in skey:
+            continue
+        pid, ch = skey.split("|", 1)
+        bid = (ent or {}).get("buffer_post_id")
+        if not bid or bid not in by_id:
+            continue
+        found = by_id[bid]
+        if is_thirteen_hundred(found):
+            log(f"NOTE {skey}: Buffer id={bid} is a 13:00 post. Not deleting.")
+            continue
+        if found.get("status") not in QUEUED_STATUSES:
+            continue
+        due = None
+        if found.get("dueAt"):
+            due = parse_time(found["dueAt"])
+        elif ent.get("due_at"):
+            due = parse_time(ent["due_at"])
+        off_slot = due is None or not allowed_slot(ch, due)
+        removed = pid not in planned_ids
+        if not off_slot and not removed:
+            continue
+        if dry:
+            log(f"DRY-RUN DELETE {skey}: would delete Buffer id={bid}")
+            deleted += 1
+            continue
+        try:
+            res = gql(key, DELETE_M, {"input": {"id": bid}})["deletePost"]
+        except Exception as e:
+            log(f"NOTE {skey}: delete failed for Buffer id={bid}: {e}")
+            errors.append(f"{skey}: delete failed: {e}")
+            continue
+        if res.get("__typename") == "DeletePostSuccess":
+            found["status"] = "deleted"
+            ent["status"] = "deleted"
+            ent["state"] = "deleted"
+            state_changed = True
+            deleted += 1
+            log(f"DELETE {skey}: deleted Buffer id={bid}")
+            continue
+        log(f"NOTE {skey}: delete refused for Buffer id={bid}: "
+            f"{res.get('__typename')} {res.get('message')}")
+        errors.append(f"{skey}: delete refused: {res.get('__typename')} {res.get('message')}")
+    return deleted, state_changed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="plan only, create and write nothing")
@@ -378,6 +461,9 @@ def main():
             problems.append(f"{pid}: off niche, skipped")
             continue
         for ch in selected:
+            if due > now_utc() and not allowed_slot(ch, due):
+                problems.append(f"{pid}: {ch} slot {london_clock(due).strftime('%H:%M')} UK is not an allowed scheduler slot, skipped")
+                continue
             lim = limits.get(ch)
             if lim and len(p["text"]) > lim:
                 problems.append(f"{pid}: {len(p['text'])} chars is over the {ch} limit of {lim}, skipped")
@@ -389,12 +475,19 @@ def main():
     index = {name: ChannelIndex([b for b in buffer_posts if b["channelId"] == cid])
              for name, cid in channels.items()}
     now = now_utc()
-    state_changed = False
+    planned_ids = {p.get("id") for p in planned if p.get("id")}
+    errors = []
+    deleted, deleted_state = delete_queued_off_slot(key, index, entries, planned_ids, dry, errors)
+    state_changed = deleted_state
+    if deleted and not dry:
+        buffer_posts, extra_reads = fetch_buffer_posts(key, org, list(channels.values()))
+        reads += extra_reads
+        index = {name: ChannelIndex([b for b in buffer_posts if b["channelId"] == cid])
+                 for name, cid in channels.items()}
 
     todo = {name: [] for name in channels}
     fallback = {name: [] for name in channels}
     stats = {name: {"already": 0, "past": 0, "attention": 0} for name in channels}
-    errors = []
     for due, pid, ch, text in items:
         skey = f"{pid}|{ch}"
         idx = index[ch]
@@ -573,7 +666,7 @@ def main():
         save_json(STATE_FILE, state)
 
     cutoff_note = "x_cutoff=off" if x_cutoff is None else f"x_cutoff={x_cutoff:02d}:00 Europe/London"
-    log(("DRY-RUN " if dry else "") + f"reads={reads} creates={creates} {cutoff_note}")
+    log(("DRY-RUN " if dry else "") + f"reads={reads} creates={creates} deleted={deleted} {cutoff_note}")
     for line in summary:
         log(line)
     for p in problems:

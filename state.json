@@ -751,7 +751,7 @@
     "x-20261230-1900|threads": {
       "state": "created",
       "buffer_post_id": "6b3131dd3e18cd5004bddfff",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-30T19:00:00+00:00",
       "recorded_at": "2026-12-27T15:42:21+00:00",
       "text": "57% of teams surveyed by LangChain have AI agents running in production, up from 51% a year earlier.\n\nThe State of Agent Engineering report, published in December 2025, drew on more than 1,300 respondents and named quality as the biggest barrier to launch.\n\nLesson learned, a short list of what counts as a good answer may help a team spot quality problems before launch.\n\nWhat would your agent need to get right every time?"
@@ -812,7 +812,7 @@
     "x-20261230-1800|x": {
       "state": "created",
       "buffer_post_id": "6b32b63dfc98c3714249cd0c",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-30T18:00:00+00:00",
       "recorded_at": "2026-12-28T19:19:25+00:00",
       "text": "Most people think a bigger context window gives the model a better memory.\nThe model still rereads every token that fits. A middle detail can get less attention than the latest lines.\nA longer window helps only if the needed fact is still inside it."
@@ -916,7 +916,7 @@
     "x-20261230-2130|threads": {
       "state": "created",
       "buffer_post_id": "6b34c3ac57756705bfad9c3a",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-30T21:30:00+00:00",
       "text": "Most people think the model is trained again each time a prompt arrives.\nTraining builds the weights over a huge pile of text, often across many GPUs. Answering is a later job called inference. The weights stay fixed while the model predicts the next token.\nA prompt does not rewrite the model. It only uses the weights that training already stored.\n\nIf a prompt never rewrites the weights, what actually changes when you ask again?",
       "recorded_at": "2026-12-30T08:41:16+00:00"

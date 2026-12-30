@@ -724,7 +724,8 @@
       "buffer_post_id": "6b30d0103b7750b7ea6121e4",
       "status": "scheduled",
       "due_at": "2026-12-30T08:30:00+00:00",
-      "recorded_at": "2026-12-27T08:45:04+00:00"
+      "recorded_at": "2026-12-27T08:45:04+00:00",
+      "text": "Ever thought about how many hours go into copying details from one app to another?\n\nAI automation can take that job.\n\nAn email arrives.\nAI pulls out the name and the request.\nIt lands in your CRM in seconds.\n\nWhich copy and paste task would you hand over first?"
     },
     "x-20261228-1800|x": {
       "state": "created",
@@ -752,7 +753,8 @@
       "buffer_post_id": "6b3131dd3e18cd5004bddfff",
       "status": "scheduled",
       "due_at": "2026-12-30T19:00:00+00:00",
-      "recorded_at": "2026-12-27T15:42:21+00:00"
+      "recorded_at": "2026-12-27T15:42:21+00:00",
+      "text": "An AI model never writes a full answer in one go.\n\nIt builds it one small piece at a time.\n\nLarge language models, such as those from @openai, split text into pieces called tokens. During training, the model learns patterns from huge amounts of text. When you send a prompt, it predicts the most likely next token, adds it, and repeats until the answer is complete.\n\nHow would you explain an LLM to someone new to AI?"
     },
     "x-20261229-1530|x": {
       "state": "deleted",
@@ -766,7 +768,8 @@
       "buffer_post_id": "6b316ebaff2c8162da868d63",
       "status": "scheduled",
       "due_at": "2026-12-31T08:30:00+00:00",
-      "recorded_at": "2026-12-27T20:02:02+00:00"
+      "recorded_at": "2026-12-27T20:02:02+00:00",
+      "text": "What happens when two emails ask for the same thing in different words?\n\nInbox sorting looks simple until that moment. An AI agent can group those messages, yet the labels still need a check. A sales enquiry filed as a newsletter is a quiet miss.\n\nWhich inbox label would you check first?"
     },
     "x-20261229-1800|x": {
       "state": "created",
@@ -780,14 +783,16 @@
       "buffer_post_id": "6b3246e2db0813d082ca0c62",
       "status": "scheduled",
       "due_at": "2026-12-30T09:00:00+00:00",
-      "recorded_at": "2026-12-28T11:24:19+00:00"
+      "recorded_at": "2026-12-28T11:24:19+00:00",
+      "text": "Where does your AI answer get made?\n\nInside a data centre.\n\nYour prompt reaches a server. GPUs from companies like @nvidia run the model. Cooling removes the heat. The answer comes back.\n\nWhich step surprised you?"
     },
     "x-20261231-1900|threads": {
       "state": "created",
       "buffer_post_id": "6b3246e35e47106afe66e565",
       "status": "scheduled",
       "due_at": "2026-12-31T19:00:00+00:00",
-      "recorded_at": "2026-12-28T11:24:19+00:00"
+      "recorded_at": "2026-12-28T11:24:19+00:00",
+      "text": "A chatbot answers. An AI agent takes a step.\n\nThe difference shows up after the reply. A chatbot can explain how to update a CRM record. An agent can open the record, write the new value, and leave a note of what changed.\n\nThat extra step is useful, and it is also where a wrong value can spread.\n\nWhere would you want an agent to stop and wait?"
     },
     "x-20261230-1100|x": {
       "state": "deleted",
@@ -808,91 +813,104 @@
       "buffer_post_id": "6b32b63dfc98c3714249cd0c",
       "status": "scheduled",
       "due_at": "2026-12-30T18:00:00+00:00",
-      "recorded_at": "2026-12-28T19:19:25+00:00"
+      "recorded_at": "2026-12-28T19:19:25+00:00",
+      "text": "An AI agent can draft the follow up after a sales call.\n\nThe useful pause sits just before send. A wrong name or a missing date is easier to catch in a draft.\n\nWould you keep that pause on every draft?"
     },
     "x-20270101-0830|threads": {
       "state": "created",
       "buffer_post_id": "6b32b63d308dc3a0c63d776f",
       "status": "scheduled",
       "due_at": "2027-01-01T08:30:00+00:00",
-      "recorded_at": "2026-12-28T19:19:26+00:00"
+      "recorded_at": "2026-12-28T19:19:26+00:00",
+      "text": "Have you ever seen a workflow break because an API field moved?\n\nAn API is a doorway between two pieces of software. One system asks. The other answers in a set shape.\n\nAI automation often sits on top of those doorways. If the doorway changes, the automation feels it first.\n\nWhich doorway in your tools feels most fragile?"
     },
     "x-20270101-1900|threads": {
       "state": "created",
       "buffer_post_id": "6b32b63e342c77b88149ce5e",
       "status": "scheduled",
       "due_at": "2027-01-01T19:00:00+00:00",
-      "recorded_at": "2026-12-28T19:19:26+00:00"
+      "recorded_at": "2026-12-28T19:19:26+00:00",
+      "text": "The safest AI automation often has a pause in it.\n\nThe agent gathers the details, drafts the change, and waits. A person reads the draft, then the change goes through.\n\nThat pause looks slow on a demo. In a live CRM or inbox, it is the step that stops a wrong value from spreading to the next system.\n\nWhere would a pause save you the most cleanup?"
     },
     "x-20261231-0900|x": {
       "state": "created",
       "buffer_post_id": "6b32cbcf342c77b881528ae2",
       "status": "scheduled",
       "due_at": "2026-12-31T09:00:00+00:00",
-      "recorded_at": "2026-12-28T20:51:28+00:00"
+      "recorded_at": "2026-12-28T20:51:28+00:00",
+      "text": "Why do tiny wording changes shift an AI answer?\n\nTokens are smaller than most people expect. A short word can be one token. A longer word can split.\n\nDid you know models read tokens, not whole sentences?"
     },
     "x-20261231-1800|x": {
       "state": "created",
       "buffer_post_id": "6b32cbd0342c77b881528ae3",
       "status": "scheduled",
       "due_at": "2026-12-31T18:00:00+00:00",
-      "recorded_at": "2026-12-28T20:51:28+00:00"
+      "recorded_at": "2026-12-28T20:51:28+00:00",
+      "text": "Meeting notes hide tasks in ordinary sentences.\n\nAn AI agent that turns every suggestion into a task invents work nobody agreed.\n\nAsk it to separate decisions from ideas.\n\nDo your notes mix decisions with loose ideas?"
     },
     "x-20270101-0900|x": {
       "state": "created",
       "buffer_post_id": "6b32cbd0308dc3a0c645cd3e",
       "status": "scheduled",
       "due_at": "2027-01-01T09:00:00+00:00",
-      "recorded_at": "2026-12-28T20:51:28+00:00"
+      "recorded_at": "2026-12-28T20:51:28+00:00",
+      "text": "Updating a CRM record is a small job with a long tail.\n\nAn AI agent can write the new number in seconds. The check is whether it updated the right contact.\n\nWhich CRM field causes the most duplicate trouble?"
     },
     "x-20270101-1800|x": {
       "state": "created",
       "buffer_post_id": "6b32cbd0bea326270004d360",
       "status": "scheduled",
       "due_at": "2027-01-01T18:00:00+00:00",
-      "recorded_at": "2026-12-28T20:51:28+00:00"
+      "recorded_at": "2026-12-28T20:51:28+00:00",
+      "text": "Caching keeps a copy closer to the person who asked.\n\nThe first request may go a long way. The next one can use the stored copy.\n\nHave you noticed a second load arriving quicker?"
     },
     "x-20270102-0900|x": {
       "state": "created",
       "buffer_post_id": "6b33afbe816c717eb71a1c33",
       "status": "scheduled",
       "due_at": "2027-01-02T09:00:00+00:00",
-      "recorded_at": "2026-12-29T13:03:58+00:00"
+      "recorded_at": "2026-12-29T13:03:58+00:00",
+      "text": "A prompt is just the text you send in.\n\nThe model does not keep last week unless that text is still in view. Each chat starts from what you paste.\n\nWhat do you usually forget to put in a prompt?"
     },
     "x-20270102-0830|threads": {
       "state": "created",
       "buffer_post_id": "6b33afbff825697b223bd553",
       "status": "scheduled",
       "due_at": "2027-01-02T08:30:00+00:00",
-      "recorded_at": "2026-12-29T13:03:59+00:00"
+      "recorded_at": "2026-12-29T13:03:59+00:00",
+      "text": "A sales reply can look finished and still miss the question that was asked.\n\nAn AI agent can draft the reply from the thread. The check is simple. Read the last customer line, then read the draft. If the draft answers a different question, the polish does not matter.\n\nWould you rather see the draft beside the original email?"
     },
     "x-20270102-1800|x": {
       "state": "created",
       "buffer_post_id": "6b341bfa2a68e87cc6841efb",
       "status": "scheduled",
       "due_at": "2027-01-02T18:00:00+00:00",
-      "recorded_at": "2026-12-29T20:45:46+00:00"
+      "recorded_at": "2026-12-29T20:45:46+00:00",
+      "text": "An AI agent that extracts tasks needs a source line.\n\nWithout the original sentence, \"look at the pricing page\" can become \"rewrite the pricing page\".\n\nWould a source line change how you trust the list?"
     },
     "x-20270103-0900|x": {
       "state": "created",
       "buffer_post_id": "6b341bfa131484acae291bc3",
       "status": "scheduled",
       "due_at": "2027-01-03T09:00:00+00:00",
-      "recorded_at": "2026-12-29T20:45:46+00:00"
+      "recorded_at": "2026-12-29T20:45:46+00:00",
+      "text": "An AI agent needs a stop rule.\n\nWithout one, it can draft, revise, and draft again, and still not ask whether the job is done.\n\nWhat stop rule would you give an inbox agent?"
     },
     "x-20270102-1900|threads": {
       "state": "created",
       "buffer_post_id": "6b341bfaf825697b226d81da",
       "status": "scheduled",
       "due_at": "2027-01-02T19:00:00+00:00",
-      "recorded_at": "2026-12-29T20:45:46+00:00"
+      "recorded_at": "2026-12-29T20:45:46+00:00",
+      "text": "How long should an AI agent wait before it asks for help?\n\nSome jobs stall because a field is missing. Some stall because two records share a name. A useful agent stops and says why, rather than guessing and moving on.\n\nThe wait is not wasted if the stop note is clear.\n\nWhen an agent pauses, do you want a reason or just a retry?"
     },
     "x-20270103-0830|threads": {
       "state": "created",
       "buffer_post_id": "6b341bfa2a68e87cc6841efd",
       "status": "scheduled",
       "due_at": "2027-01-03T08:30:00+00:00",
-      "recorded_at": "2026-12-29T20:45:46+00:00"
+      "recorded_at": "2026-12-29T20:45:46+00:00",
+      "text": "Which is the heavier job, training a model or answering a prompt?\n\nTraining happens first, over huge amounts of text, and it can take a long time on many GPUs. Answering happens later, one prompt at a time.\n\nThe model you chat with is using patterns learned earlier. It is not retraining itself on your sentence in that moment.\n\nWhich of those two jobs did you picture first?"
     }
   }
 }

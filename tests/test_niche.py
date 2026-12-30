@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Future posts must stay inside the AI automation niche.
+"""Future posts must stay inside the AI automation and general tech niche.
 
 Run: python3 tests/test_niche.py
 """
@@ -25,13 +25,39 @@ class NicheGuardTests(unittest.TestCase):
             "Zapier is simpler but costs grow with volume. Make sits in between."
         ))
 
-    def test_life_example_is_fine_when_the_post_is_about_an_ai_agent(self):
+    def test_general_tech_posts_are_kept(self):
         self.assertTrue(topup.niche_ok(
-            "A test for an AI booking agent. Change the party size from four to six "
-            "after the booking is confirmed."
+            "A context window is the amount of text a model can see at once."
+        ))
+        self.assertTrue(topup.niche_ok(
+            "GPUs handle the heavy maths inside a data centre."
+        ))
+        self.assertTrue(topup.niche_ok(
+            "Caching keeps a copy of a file closer to the person who asked for it."
         ))
 
-    def test_travel_and_lifestyle_main_topics_are_rejected(self):
+    def test_off_topic_subjects_are_rejected_even_when_ai_is_mentioned(self):
+        self.assertFalse(topup.niche_ok(
+            "You are waiting for a refund, and an AI support agent says it is pending."
+        ))
+        self.assertFalse(topup.niche_ok(
+            "A customer wants to return a gift, and an AI agent explains the options."
+        ))
+        self.assertTrue(topup.niche_ok(
+            "The first request may travel a long way before a cached copy is used."
+        ))
+        self.assertFalse(topup.niche_ok(
+            "An AI agent can fill in forms for you."
+        ))
+        self.assertFalse(topup.niche_ok(
+            "Would you trust an AI receptionist to take a message?"
+        ))
+        self.assertFalse(topup.niche_ok(
+            "A test for an AI booking agent. Change the party size from four to six."
+        ))
+        self.assertFalse(topup.niche_ok(
+            "An online shop gets the same delivery question twenty times a week from an AI agent."
+        ))
         self.assertFalse(topup.niche_ok(
             "A different question for travel planning. If an AI agent replans a trip "
             "after a delay, should it tell you what it changed?"

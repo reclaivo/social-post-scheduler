@@ -11,8 +11,11 @@ Runs on a GitHub Actions schedule. Each run:
 Duplicate safety:
   * a planned post/channel is matched first by the Buffer id saved in state.json,
     then by the same text, or at the same minute with the same first line,
-  * if that queued Buffer post's text differs from posts.json, the text is edited
-    in place; 13:00 posts and posts not defined in posts.json are never edited,
+  * if a queued Buffer post was edited outside the scheduler, the Buffer text wins
+    and is written back to posts.json; 13:00 posts and posts not defined in
+    posts.json are never edited,
+  * if posts.json was rewritten by the scheduler and Buffer still holds the last
+    text this scheduler wrote, Buffer is updated to the new posts.json text,
   * the state entry is written as "pending" BEFORE the create call, so if a run dies
     mid-way the next run checks Buffer rather than blindly creating again,
   * posts whose time has passed, or is less than min_lead_minutes away, are never scheduled,
@@ -23,11 +26,13 @@ Duplicate safety:
     x_cutoff_hour_london (default 16:00). Threads still gets every slot. Evening
     posts stay in posts.json for Threads and the X Community workflow,
   * a future post is skipped if it is off niche. The niche is AI automation,
-    AI agents, AI agencies, AI itself and some general tech. A travel or life
-    example is allowed when the post is clearly about that niche,
-  * only four scheduler slots are ever pushed to Buffer: Threads 08:30 and 19:00
-    UK, X 09:00 and 18:00 UK. The owner's 13:00 UK posts are left alone. Queued
-    scheduler posts in any other slot are deleted.
+    AI agents, AI agencies, AI itself and general tech such as LLMs, tokens,
+    context windows, data centres, GPUs, caching, APIs, cloud and chips.
+    Refund, return, form, receptionist, booking, delivery and travel topics
+    are blocked even when AI is mentioned,
+  * only six scheduler slots are ever pushed to Buffer: Threads 08:30, 19:00
+    and 21:30 UK, X 09:00, 15:30 and 18:00 UK. The owner's 13:00 UK posts are
+    left alone. Queued scheduler posts in any other slot are deleted.
 
 Usage:
   python3 scripts/topup.py            # real run (needs BUFFER_API_KEY)
@@ -60,25 +65,31 @@ THREADS_TOPIC_MAX = 50
 LONDON = ZoneInfo("Europe/London")
 # First London clock hour that is NOT sent to the x channel. 16 keeps 15:30 and skips 16:00.
 DEFAULT_X_CUTOFF_HOUR_LONDON = 16
-# Niche: AI automation, AI agents, AI agencies, AI itself, and some general tech.
+# Niche: AI automation, AI agents, AI agencies, AI itself, and general tech.
 NICHE_RE = re.compile(
     r"\b(ai|agents?|automation|automations|n8n|zapier|pipedream|activepieces|"
-    r"chatbots?|workflows?|llms?|models?|crm)\b",
+    r"chatbots?|workflows?|llms?|models?|crm|tokens?|prompts?|"
+    r"gpus?|cpus?|chips?|caches?|caching|cached|apis?|cloud|"
+    r"data centres?|data centers?|servers?|context windows?|"
+    r"neural|inference|datasets?|embeddings?|latency)\b",
     re.IGNORECASE,
 )
 MAKE_RE = re.compile(r"\bMake\b")
-# Primary off-niche frames. A passing travel or life example is still allowed
-# when the post is clearly about AI automation or agents.
+# Off-niche topics stay blocked even when the post also mentions AI.
 OFF_NICHE_RE = re.compile(
-    r"\b(travel planning|travel planner|ai travel|itinerary|last train|"
-    r"evening trip|replans a trip|food shop|meal plan|weekly food|"
-    r"hotel check in|near the airport)\b",
+    r"\b(refunds?|returns policy|product returns?|gift returns?|"
+    r"return a |returning a |returns form|forms?|receptionists?|"
+    r"bookings?|booked|deliver(?:y|ies)|"
+    r"travel planning|travel planner|ai travel|business travel|"
+    r"holiday travel|itinerary|last train|evening trip|replans a trip|"
+    r"food shop|meal plan|weekly food|hotel check in|near the airport|"
+    r"restaurants?|household admin)\b",
     re.IGNORECASE,
 )
 # Scheduler slots only. The owner posts separately at 13:00 UK.
 ALLOWED_SLOTS = {
-    "threads": {(8, 30), (19, 0)},
-    "x": {(9, 0), (18, 0)},
+    "threads": {(8, 30), (19, 0), (21, 30)},
+    "x": {(9, 0), (15, 30), (18, 0)},
 }
 
 POSTS_Q = """
@@ -316,32 +327,97 @@ def fallback_eligible(due, now):
     return (due - FALLBACK_WINDOW) <= now <= (due + FALLBACK_WINDOW)
 
 
-def sync_queued_text(key, found, text, skey, dry, errors):
-    """If a queued posts.json post has different Buffer text, edit it in place."""
-    if found is None or norm(found.get("text")) == norm(text):
-        return
+def recorded_scheduler_text(ent):
+    """Last text this scheduler wrote to Buffer, if it was stored."""
+    raw = (ent or {}).get("text")
+    return raw if isinstance(raw, str) else None
+
+
+def buffer_edit_is_manual(found, planned_text, ent):
+    """True when Buffer text differs from posts.json and from the last scheduler write."""
+    if found is None:
+        return False
+    buffer_text = found.get("text") or ""
+    if norm(buffer_text) == norm(planned_text):
+        return False
+    recorded = recorded_scheduler_text(ent)
+    if recorded is None:
+        # No stored scheduler text yet. A mismatch is treated as a scheduler rewrite
+        # unless Buffer still holds text that posts.json no longer has AND the
+        # post was never created by this scheduler. Callers pass the state entry.
+        return False
+    return norm(buffer_text) != norm(recorded)
+
+
+def apply_buffer_text_to_posts(planned, pid, buffer_text):
+    """Copy Buffer text into the matching posts.json entry. Returns True if changed."""
+    for post in planned:
+        if post.get("id") == pid:
+            if post.get("text") != buffer_text:
+                post["text"] = buffer_text
+                return True
+            return False
+    return False
+
+
+def sync_queued_text(key, found, text, skey, dry, errors, ent=None, planned=None, pid=None):
+    """Keep Buffer and posts.json aligned without overwriting a manual Buffer edit.
+
+    If Buffer still has the last text this scheduler wrote, a posts.json rewrite
+    is pushed to Buffer. If Buffer was edited outside the scheduler, Buffer wins
+    and posts.json is updated. 13:00 posts are never edited.
+    Returns (posts_changed, state_changed, planned_text_after_sync).
+    """
+    posts_changed = False
+    state_changed = False
+    if found is None:
+        return posts_changed, state_changed, text
+    buffer_text = found.get("text") or ""
+    if norm(buffer_text) == norm(text):
+        if ent is not None and recorded_scheduler_text(ent) != buffer_text and not dry:
+            ent["text"] = buffer_text
+            state_changed = True
+        return posts_changed, state_changed, text
     if is_thirteen_hundred(found):
         log(f"NOTE {skey}: repo text differs from Buffer id={found['id']}, but that post is a 13:00 post. Not editing.")
-        return
+        return posts_changed, state_changed, text
     if found.get("status") not in QUEUED_STATUSES:
         log(f"NOTE {skey}: repo text differs from Buffer id={found['id']} status={found.get('status')}. Not editing a post that is not queued.")
-        return
+        return posts_changed, state_changed, text
+
+    if buffer_edit_is_manual(found, text, ent):
+        log(f"KEEP {skey}: Buffer id={found['id']} was edited outside the scheduler. Buffer text wins.")
+        if dry:
+            log(f"DRY-RUN KEEP {skey}: would write Buffer text back to posts.json")
+            return posts_changed, state_changed, buffer_text
+        if planned is not None and pid and apply_buffer_text_to_posts(planned, pid, buffer_text):
+            posts_changed = True
+        if ent is not None:
+            ent["text"] = buffer_text
+            state_changed = True
+        found["text"] = buffer_text
+        return posts_changed, state_changed, buffer_text
+
     if dry:
         log(f"DRY-RUN EDIT {skey}: would update Buffer id={found['id']} text in place")
-        return
+        return posts_changed, state_changed, text
     try:
         res = gql(key, EDIT_M, {"input": {"id": found["id"], "text": text}})["editPost"]
     except Exception as e:
         log(f"NOTE {skey}: repo text differs from Buffer id={found['id']}; edit failed: {e}")
         errors.append(f"{skey}: edit failed: {e}")
-        return
+        return posts_changed, state_changed, text
     if res.get("__typename") == "PostActionSuccess":
         found["text"] = text
+        if ent is not None:
+            ent["text"] = text
+            state_changed = True
         log(f"EDIT {skey}: updated Buffer id={found['id']} text in place")
-        return
+        return posts_changed, state_changed, text
     log(f"NOTE {skey}: repo text differs from Buffer id={found['id']}; edit refused: "
         f"{res.get('__typename')} {res.get('message')}")
     errors.append(f"{skey}: edit refused: {res.get('__typename')} {res.get('message')}")
+    return posts_changed, state_changed, text
 
 
 def delete_queued_off_slot(key, index, entries, planned_ids, dry, errors):
@@ -477,6 +553,7 @@ def main():
     now = now_utc()
     planned_ids = {p.get("id") for p in planned if p.get("id")}
     errors = []
+    posts_changed = False
     deleted, deleted_state = delete_queued_off_slot(key, index, entries, planned_ids, dry, errors)
     state_changed = deleted_state
     if deleted and not dry:
@@ -503,7 +580,10 @@ def main():
                     state_changed = True
             continue
         if found is not None:
-            sync_queued_text(key, found, text, skey, dry, errors)
+            kept_posts, kept_state, text = sync_queued_text(
+                key, found, text, skey, dry, errors, ent=ent, planned=planned, pid=pid)
+            posts_changed = posts_changed or kept_posts
+            state_changed = state_changed or kept_state
         if ent is not None:
             # Recorded earlier. Match by saved Buffer id first so a text edit is not treated as a deletion.
             if found is not None and ent.get("buffer_post_id") != found["id"]:
@@ -524,6 +604,12 @@ def main():
                 else:
                     stats[ch]["past"] += 1
                 continue
+            if found is None and ent.get("state") == "deleted" and due > now + lead:
+                # The scheduler itself removed this post when the slot was dropped.
+                # If the slot is planned again, queue it. A hand deletion stays
+                # unrecreated because that path leaves state as "created".
+                todo[ch].append((due, pid, ch, text))
+                continue
             if found is None and ent.get("state") == "created" and due > now:
                 stats[ch]["attention"] += 1
                 log(f"NOTE {skey}: recorded as scheduled but not found in Buffer (deleted there?). Not recreating.")
@@ -537,6 +623,7 @@ def main():
             if not dry:
                 entries[skey] = {"state": "created", "buffer_post_id": found["id"], "status": found["status"],
                                  "due_at": due.isoformat(), "source": "found_in_buffer",
+                                 "text": found.get("text") or text,
                                  "recorded_at": now.isoformat(timespec="seconds")}
                 state_changed = True
             continue
@@ -563,6 +650,7 @@ def main():
                 continue
             skey = f"{pid}|{ch}"
             entries[skey] = {"state": "pending", "due_at": due.isoformat(),
+                             "text": text,
                              "recorded_at": now_utc().isoformat(timespec="seconds")}
             save_json(STATE_FILE, state)
             state_changed = True
@@ -580,7 +668,8 @@ def main():
             if res.get("__typename") == "PostActionSuccess" and res["post"]["channelId"] == cid:
                 post = res["post"]
                 entries[skey] = {"state": "created", "buffer_post_id": post["id"], "status": post["status"],
-                                 "due_at": due.isoformat(), "recorded_at": now_utc().isoformat(timespec="seconds")}
+                                 "due_at": due.isoformat(), "text": text,
+                                 "recorded_at": now_utc().isoformat(timespec="seconds")}
                 save_json(STATE_FILE, state)
                 idx.add({"id": post["id"], "status": post["status"], "dueAt": post["dueAt"],
                          "channelId": cid, "text": text})
@@ -662,8 +751,36 @@ def main():
                        + (" | " + "; ".join(scheduled) if scheduled else "")
                        + (" | publish_now " + "; ".join(published) if published else ""))
 
+    if posts_changed and not dry:
+        save_json(POSTS_FILE, data)
     if state_changed and not dry:
         save_json(STATE_FILE, state)
+
+    horizon = now + dt.timedelta(days=3)
+    for ch, idx in index.items():
+        for buffered in idx.posts:
+            if buffered.get("status") not in QUEUED_STATUSES or not buffered.get("dueAt"):
+                continue
+            due = parse_time(buffered["dueAt"])
+            if due > horizon:
+                continue
+            match = None
+            for planned_post in planned:
+                try:
+                    planned_due = parse_time(planned_post["at"])
+                except Exception:
+                    continue
+                channels_for_post = planned_post.get("channels") or DEFAULT_CHANNELS
+                if ch in channels_for_post and minute(planned_due) == minute(due):
+                    match = planned_post
+                    break
+            if match is None:
+                log(f"QUEUE {ch} {london_clock(due).strftime('%Y-%m-%d %H:%M')} UK "
+                    f"id={buffered['id']} not in posts.json (left alone)")
+                continue
+            same = norm(buffered.get("text")) == norm(match.get("text"))
+            log(f"QUEUE {ch} {london_clock(due).strftime('%Y-%m-%d %H:%M')} UK "
+                f"{match.get('id')} match={'yes' if same else 'no'}")
 
     cutoff_note = "x_cutoff=off" if x_cutoff is None else f"x_cutoff={x_cutoff:02d}:00 Europe/London"
     log(("DRY-RUN " if dry else "") + f"reads={reads} creates={creates} deleted={deleted} {cutoff_note}")
@@ -676,7 +793,7 @@ def main():
     gh_out = os.environ.get("GITHUB_OUTPUT")
     if gh_out:
         with open(gh_out, "a", encoding="utf-8") as f:
-            f.write(f"state_changed={'true' if state_changed and not dry else 'false'}\n")
+            f.write(f"state_changed={'true' if (state_changed or posts_changed) and not dry else 'false'}\n")
     return 1 if errors else 0
 
 

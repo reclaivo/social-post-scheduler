@@ -89,41 +89,30 @@ class XCutoffTests(unittest.TestCase):
         with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as f:
             cfg = json.load(f)
         cutoff = topup.x_cutoff_hour(cfg["x_cutoff_hour_london"])
-        self.assertEqual(cutoff, 16)
+        self.assertIsNone(cutoff)
 
-        by_clock = {}
-        both = threads_only = 0
+        x_posts = threads_posts = 0
+        now = dt.datetime.now(dt.timezone.utc)
         for post in planned:
             due = at(post["at"])
-            local = due.astimezone(topup.LONDON)
-            # The file itself still lists both channels, including the evening slots.
-            self.assertEqual(post["channels"], ["x", "threads"], post["id"])
             selected, unknown, skipped = topup.select_channels(
                 post["channels"], due, KNOWN, cutoff)
             self.assertEqual(unknown, [], post["id"])
-            clock = local.strftime("%H:%M")
-            by_clock.setdefault(clock, set()).add(tuple(selected))
-            if local.timetz().replace(tzinfo=None) < dt.time(cutoff, 0):
-                self.assertEqual(selected, ["x", "threads"], post["id"])
-                self.assertEqual(skipped, 0, post["id"])
-                both += 1
+            self.assertEqual(selected, post["channels"], post["id"])
+            self.assertEqual(skipped, 0, post["id"])
+            if due <= now:
+                continue
+            if post["channels"] == ["x"]:
+                x_posts += 1
+            elif post["channels"] == ["threads"]:
+                threads_posts += 1
             else:
-                self.assertEqual(selected, ["threads"], post["id"])
-                self.assertEqual(skipped, 1, post["id"])
-                threads_only += 1
-
-        self.assertEqual(by_clock["08:30"], {("x", "threads")})
-        self.assertEqual(by_clock["11:30"], {("x", "threads")})
-        self.assertEqual(by_clock["15:30"], {("x", "threads")})
-        self.assertEqual(by_clock["17:30"], {("threads",)})
-        self.assertEqual(by_clock["19:30"], {("threads",)})
-        self.assertEqual(by_clock["21:30"], {("threads",)})
-        self.assertGreater(both, 0)
-        self.assertGreater(threads_only, 0)
-        self.assertEqual(both + threads_only, len(planned))
+                self.fail(f"{post['id']} should list one scheduler channel")
+        self.assertGreater(x_posts, 0)
+        self.assertGreater(threads_posts, 0)
         print(
-            f"dry-check posts={len(planned)} before_16:00_london_on=x+threads ({both}) "
-            f"at_or_after_16:00_london_on=threads ({threads_only})"
+            f"dry-check posts={len(planned)} x_only={x_posts} threads_only={threads_posts} "
+            f"x_cutoff=off"
         )
 
 

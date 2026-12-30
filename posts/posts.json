@@ -389,6 +389,14 @@
       ]
     },
     {
+      "id": "x-20261223-1900",
+      "at": "2026-12-23T19:00+00:00",
+      "text": "My answer to this morning. If an AI booking agent has to choose, I would rather it said no straight away.\n\nA quick yes feels good for a moment, but turning up to find the slot gone is the part people remember. A waiting list or a callback at least gives the second person a next step.",
+      "channels": [
+        "threads"
+      ]
+    },
+    {
       "id": "x-20261223-0900",
       "at": "2026-12-23T19:45+00:00",
       "text": "A test for any AI booking assistant. Ask it for the last free slot, then have a second request arrive a minute later.\n\nIf both get a yes, the confirmation is a little faster than the truth. Checking availability again before saying yes may be the safer design.",
@@ -410,14 +418,6 @@
       "text": "A counterexample to instant booking. When a slot is cancelled, who is offered it first, and who confirms it?\n\nI would let an AI assistant suggest the next person on the waiting list. I would want a person, or a clear rule agreed in advance, to decide when two people are waiting.",
       "channels": [
         "x"
-      ]
-    },
-    {
-      "id": "x-20261223-1900",
-      "at": "2026-12-23T19:00+00:00",
-      "text": "My answer to this morning. If an AI booking agent has to choose, I would rather it said no straight away.\n\nA quick yes feels good for a moment, but turning up to find the slot gone is the part people remember. A waiting list or a callback at least gives the second person a next step.",
-      "channels": [
-        "threads"
       ]
     },
     {
@@ -663,15 +663,24 @@
     {
       "id": "x-20261230-0830",
       "at": "2026-12-30T08:30+00:00",
-      "text": "An AI agent drafts the follow up after a sales call and marks it ready to send.\n\nWould you let it send as it is, or read the draft yourself first?",
+      "text": "Ever thought about how many hours go into copying details from one app to another?\n\nAI automation can take that job.\n\nAn email arrives.\nAI pulls out the name and the request.\nIt lands in your CRM in seconds.\n\nWhich copy and paste task would you hand over first?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20261230-0900",
       "at": "2026-12-30T09:00+00:00",
-      "text": "A missing field is a useful test for any AI automation.\n\nAsk it to copy a row into a sheet, then leave one required column empty. The gap between a finished looking row and a complete one is where silent errors hide.",
+      "text": "Where does your AI answer get made?\n\nInside a data centre.\n\nYour prompt reaches a server. GPUs from companies like @nvidia run the model. Cooling removes the heat. The answer comes back.\n\nWhich step surprised you?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261230-1530",
+      "at": "2026-12-30T15:30+00:00",
+      "text": "Which AI agent jobs are easiest to check?\n\n1. Sort emails into folders\n2. Extract tasks from meeting notes\n3. Draft a sales reply\n4. Update a CRM record\n\nEasiest first. Which would you start with?",
       "channels": [
         "x"
       ]
@@ -679,7 +688,7 @@
     {
       "id": "x-20261230-1800",
       "at": "2026-12-30T18:00+00:00",
-      "text": "A counterexample to a tidy looking workflow. Every step is connected, yet nobody checked whether the CRM still accepts that field name.\n\nI would ask an AI agent to mark any mapping it has not checked as unconfirmed.",
+      "text": "An AI agent can draft the follow up after a sales call.\n\nThe useful pause sits just before send. A wrong name or a missing date is easier to catch in a draft.\n\nWould you keep that pause on every draft?",
       "channels": [
         "x"
       ]
@@ -687,23 +696,42 @@
     {
       "id": "x-20261230-1900",
       "at": "2026-12-30T19:00+00:00",
-      "text": "If a live update from an AI agent went wrong, I would rather it paused and left a draft than pushed the change through.\n\nA draft costs a little more attention, but it removes the part of the job that depends on the agent being right first time.",
+      "text": "An AI model never writes a full answer in one go.\n\nIt builds it one small piece at a time.\n\nLarge language models, such as those from @openai, split text into pieces called tokens. During training, the model learns patterns from huge amounts of text. When you send a prompt, it predicts the most likely next token, adds it, and repeats until the answer is complete.\n\nHow would you explain an LLM to someone new to AI?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20261230-2130",
+      "at": "2026-12-30T21:30+00:00",
+      "text": "A context window is easy to miss until a long document gets cut short.\n\nThe model can only see a limited stretch of text at once. Anything outside that window is simply not in view, even if it sat in the file that was uploaded.\n\nIf a detail from the first page vanishes by page twenty, the window is often the reason.\n\nHave you watched an AI answer lose the start of a long prompt?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20261231-0830",
       "at": "2026-12-31T08:30+00:00",
-      "text": "You ask an AI assistant whether a product is suitable, and it says it does not know.\n\nDoes that make you trust it more, or would you rather it gave its best answer?",
+      "text": "What happens when two emails ask for the same thing in different words?\n\nInbox sorting looks simple until that moment. An AI agent can group those messages, yet the labels still need a check. A sales enquiry filed as a newsletter is a quiet miss.\n\nWhich inbox label would you check first?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20261231-0900",
       "at": "2026-12-31T09:00+00:00",
-      "text": "A useful reply from an AI support agent has two parts. It says what it does not know, and then it says what happens next.\n\n\"I cannot find that detail, a colleague will reply by 5 pm\" gives the customer something to plan around.",
+      "text": "Why do tiny wording changes shift an AI answer?\n\nTokens are smaller than most people expect. A short word can be one token. A longer word can split.\n\nDid you know models read tokens, not whole sentences?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20261231-1530",
+      "at": "2026-12-31T15:30+00:00",
+      "text": "Where an AI answer is made, from the prompt outwards\n\n1. Your device sends the prompt\n2. A server receives it\n3. GPUs run the model\n4. Cooling takes the heat away\n\nWhich step is easiest to picture?",
       "channels": [
         "x"
       ]
@@ -711,7 +739,7 @@
     {
       "id": "x-20261231-1800",
       "at": "2026-12-31T18:00+00:00",
-      "text": "An honest \"I do not know\" from an AI support agent works best for questions with no clear answer on the page.\n\nFor a checkable detail, such as opening hours, I would prefer the AI agent to look it up and answer straight away.",
+      "text": "Meeting notes hide tasks in ordinary sentences.\n\nAn AI agent that turns every suggestion into a task invents work nobody agreed.\n\nAsk it to separate decisions from ideas.\n\nDo your notes mix decisions with loose ideas?",
       "channels": [
         "x"
       ]
@@ -719,23 +747,42 @@
     {
       "id": "x-20261231-1900",
       "at": "2026-12-31T19:00+00:00",
-      "text": "My view on AI support agents that admit a gap. I would rather read \"I am not sure, here is who can help\" than a confident answer I later find out was wrong.\n\nThe honest version takes a little longer, but it saves a second conversation.",
+      "text": "A chatbot answers. An AI agent takes a step.\n\nThe difference shows up after the reply. A chatbot can explain how to update a CRM record. An agent can open the record, write the new value, and leave a note of what changed.\n\nThat extra step is useful, and it is also where a wrong value can spread.\n\nWhere would you want an agent to stop and wait?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20261231-2130",
+      "at": "2026-12-31T21:30+00:00",
+      "text": "GPUs were built to draw graphics, then they found a second job.\n\nTraining and running AI models needs the same kind of repeated maths, done in parallel. That is why companies such as @nvidia sit so close to modern AI systems.\n\nA single chip is only part of the picture. The racks, the power and the cooling decide how many of those chips can run at once.\n\nWhich part of that setup is new to you?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270101-0830",
       "at": "2027-01-01T08:30+00:00",
-      "text": "You are waiting for a refund, and the latest update from an AI support agent says \"Refund pending\".\n\nWould that reassure you, or would you contact support again to ask what is happening?",
+      "text": "Have you ever seen a workflow break because an API field moved?\n\nAn API is a doorway between two pieces of software. One system asks. The other answers in a set shape.\n\nAI automation often sits on top of those doorways. If the doorway changes, the automation feels it first.\n\nWhich doorway in your tools feels most fragile?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270101-0900",
       "at": "2027-01-01T09:00+00:00",
-      "text": "A quick check for any refund update, whether a person or an AI assistant writes it.\n\nDoes it say who has the request, what happens next and when you will hear? If one of those is missing, the customer may write again.",
+      "text": "Updating a CRM record is a small job with a long tail.\n\nAn AI agent can write the new number in seconds. The check is whether it updated the right contact.\n\nWhich CRM field causes the most duplicate trouble?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270101-1530",
+      "at": "2027-01-01T15:30+00:00",
+      "text": "AI automation jobs ranked by how easy they are to check\n\n1. File emails into folders\n2. Pull dates out of a document\n3. Draft a reply for review\n4. Update a CRM field\n\nWhich of these already runs in your week?",
       "channels": [
         "x"
       ]
@@ -743,7 +790,7 @@
     {
       "id": "x-20270101-1800",
       "at": "2027-01-01T18:00+00:00",
-      "text": "A counterexample to fast support automation. An instant reply from an AI support agent that only says the request is being processed can lead to a second message asking for news.\n\nA slightly slower update with a date and a next step may reduce the back and forth.",
+      "text": "Caching keeps a copy closer to the person who asked.\n\nThe first request may go a long way. The next one can use the stored copy.\n\nHave you noticed a second load arriving quicker?",
       "channels": [
         "x"
       ]
@@ -751,23 +798,42 @@
     {
       "id": "x-20270101-1900",
       "at": "2027-01-01T19:00+00:00",
-      "text": "When I am waiting for a refund, I would rather an AI support agent sent one message with a date than three saying it is in progress.\n\nKnowing when to expect news makes the wait feel shorter.",
+      "text": "The safest AI automation often has a pause in it.\n\nThe agent gathers the details, drafts the change, and waits. A person reads the draft, then the change goes through.\n\nThat pause looks slow on a demo. In a live CRM or inbox, it is the step that stops a wrong value from spreading to the next system.\n\nWhere would a pause save you the most cleanup?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270101-2130",
+      "at": "2027-01-01T21:30+00:00",
+      "text": "The cloud is still a building full of computers.\n\nThe name sounds weightless. The work is not. Servers sit in racks, power arrives through heavy cables, and cooling keeps the chips from cooking themselves.\n\nWhen an AI model answers from the cloud, that answer was made on hardware in a real place, often far from the person who typed the prompt.\n\nDoes knowing that change how you picture the cloud?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270102-0830",
       "at": "2027-01-02T08:30+00:00",
-      "text": "A customer wants to return a gift without a receipt.\n\nShould an AI support agent decide this on its own, or pass it to a person?",
+      "text": "A sales reply can look finished and still miss the question that was asked.\n\nAn AI agent can draft the reply from the thread. The check is simple. Read the last customer line, then read the draft. If the draft answers a different question, the polish does not matter.\n\nWould you rather see the draft beside the original email?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270102-0900",
       "at": "2027-01-02T09:00+00:00",
-      "text": "Some requests fall outside the usual policy, such as a gift return without a receipt.\n\nAn AI agent can collect the details and explain the options. I would leave the decision itself to a person who can weigh the exception.",
+      "text": "A prompt is just the text you send in.\n\nThe model does not keep last week unless that text is still in view. Each chat starts from what you paste.\n\nWhat do you usually forget to put in a prompt?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270102-1530",
+      "at": "2027-01-02T15:30+00:00",
+      "text": "Pieces of an LLM answer, ranked by when they appear\n\n1. The prompt is split into tokens\n2. The model scores likely next tokens\n3. One token is added\n4. The step repeats\n\nWhich step feels least obvious?",
       "channels": [
         "x"
       ]
@@ -775,7 +841,7 @@
     {
       "id": "x-20270102-1800",
       "at": "2027-01-02T18:00+00:00",
-      "text": "When an AI agent passes an exception to a colleague, the handover matters.\n\nI would want it to include what the customer asked, what was bought, what proof they have and what the policy says, so the colleague does not start from zero.",
+      "text": "An AI agent that extracts tasks needs a source line.\n\nWithout the original sentence, \"look at the pricing page\" can become \"rewrite the pricing page\".\n\nWould a source line change how you trust the list?",
       "channels": [
         "x"
       ]
@@ -783,23 +849,42 @@
     {
       "id": "x-20270102-1900",
       "at": "2027-01-02T19:00+00:00",
-      "text": "My view on exceptions. I would be happy for an AI agent to explain the policy and gather the details.\n\nFor a gift without a receipt, I would still want a person to decide, because the fair answer depends on the situation.",
+      "text": "How long should an AI agent wait before it asks for help?\n\nSome jobs stall because a field is missing. Some stall because two records share a name. A useful agent stops and says why, rather than guessing and moving on.\n\nThe wait is not wasted if the stop note is clear.\n\nWhen an agent pauses, do you want a reason or just a retry?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270102-2130",
+      "at": "2027-01-02T21:30+00:00",
+      "text": "Automation earns trust on the boring days.\n\nThe flashy demo is one clean email and one clean CRM update. The real test is the messy Tuesday, when two contacts share a name and the email has no subject line.\n\nAn AI agent that flags those messy cases is more useful than one that guesses and moves on.\n\nWhat messy case would you use as a test?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270103-0830",
       "at": "2027-01-03T08:30+00:00",
-      "text": "Which would you rather hand to an AI assistant first?\n\nKeeping track of subscriptions, or sorting a folder of lost screenshots?",
+      "text": "Which is the heavier job, training a model or answering a prompt?\n\nTraining happens first, over huge amounts of text, and it can take a long time on many GPUs. Answering happens later, one prompt at a time.\n\nThe model you chat with is using patterns learned earlier. It is not retraining itself on your sentence in that moment.\n\nWhich of those two jobs did you picture first?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270103-0900",
       "at": "2027-01-03T09:00+00:00",
-      "text": "The best question to ask an AI tool is one you can check.\n\nInstead of asking whether it is good, give it ten screenshots you have already sorted yourself. Then compare its groups with yours and see where it differs.",
+      "text": "An AI agent needs a stop rule.\n\nWithout one, it can draft, revise, and draft again, and still not ask whether the job is done.\n\nWhat stop rule would you give an inbox agent?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270103-1530",
+      "at": "2027-01-03T15:30+00:00",
+      "text": "Checks worth running on a new AI agent\n\n1. Give it a missing field\n2. Give it two similar names\n3. Give it a message with two requests\n4. Ask it to stop after one action\n\nWhich check would you run first?",
       "channels": [
         "x"
       ]
@@ -807,7 +892,7 @@
     {
       "id": "x-20270103-1800",
       "at": "2027-01-03T18:00+00:00",
-      "text": "A comparison worth trying. Ask an AI assistant to sort twenty sample screenshots into three groups, then check the ones it found hard to place.\n\nThe unclear examples often tell you more than the easy ones.",
+      "text": "A chip packs a huge amount of work into a small piece of silicon.\n\nFor AI, the useful chips do many maths steps at once. That is the GPU story in one line.\n\nHad you pictured AI as mostly software before this?",
       "channels": [
         "x"
       ]
@@ -815,23 +900,42 @@
     {
       "id": "x-20270103-1900",
       "at": "2027-01-03T19:00+00:00",
-      "text": "My answer to this morning. I would start by asking an AI agent to keep track of subscriptions.\n\nA missed renewal is easy to check against a receipt, so it is simple to see whether the AI agent got it right.",
+      "text": "Handing an AI agent one job is usually kinder than handing it a department.\n\nOne job has a clear start, a clear finish, and a clear check. A department has exceptions, side quests and silent assumptions.\n\nStart with the job that already has a written path. Then watch where the agent hesitates.\n\nWhich single job in your week already has a written path?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270103-2130",
+      "at": "2027-01-03T21:30+00:00",
+      "text": "Memory sits beside the GPU, and AI models are hungry for it.\n\nThe model weights have to live somewhere while the answer is being made. If memory is tight, the system has to shuffle pieces in and out, and the reply slows down.\n\nThis is one reason larger models need heavier machines, even when the prompt itself is short.\n\nDid you know a short prompt can still need a large amount of memory?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270104-0830",
       "at": "2027-01-04T08:30+00:00",
-      "text": "Your calendar shows a meeting at 3 pm, but the email thread moved it to 4 pm.\n\nWould you let an AI assistant update the calendar, or would you want to confirm the change first?",
+      "text": "Two contacts with the same name are a quiet trap for an AI agent.\n\nThe agent sees \"Alex Chen\" and updates the first match. The other Alex still has last year's details, and the next email goes to the wrong person.\n\nA good check is to ask the agent to show the record it chose, not just the field it changed.\n\nHow would you want that match confirmed?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270104-0900",
       "at": "2027-01-04T09:00+00:00",
-      "text": "A small test for an AI scheduling assistant. Give it an email that moves a meeting and ask what it would change.\n\nCheck whether it updates the existing event or creates a second one beside it.",
+      "text": "Why does an unused server still cost money?\n\nA machine that sits ready still uses power, cooling and space in a data centre. GPUs are expensive to leave waiting.\n\nHave you seen idle capacity on a cloud bill?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270104-1530",
+      "at": "2027-01-04T15:30+00:00",
+      "text": "Reasons a cached answer can be faster\n\n1. The copy sits closer to the reader\n2. The original server is skipped\n3. Less network distance is needed\n4. The request is not rebuilt\n\nWhich of these had you already noticed?",
       "channels": [
         "x"
       ]
@@ -839,7 +943,7 @@
     {
       "id": "x-20270104-1800",
       "at": "2027-01-04T18:00+00:00",
-      "text": "A counterexample to automatic scheduling. An AI scheduling agent that accepts every invite can fill a day with meetings nobody agreed to attend.\n\nI would let the AI agent suggest times and leave accepting to a person.",
+      "text": "A CRM update from an AI agent should leave a trail.\n\nThe new value matters. So does the old value, and the message that caused the change.\n\nWould you want the old value kept beside the new one?",
       "channels": [
         "x"
       ]
@@ -847,23 +951,42 @@
     {
       "id": "x-20270104-1900",
       "at": "2027-01-04T19:00+00:00",
-      "text": "My answer to this morning. I would let the AI scheduling agent suggest the change and confirm it myself.\n\nA moved meeting affects other people, so a quick check feels worth it.",
+      "text": "Could an AI agent find the right note even when the wording is different?\n\nSearch that looks for nearby meaning can surface a support note that shares few of the same words as the question. That helps when customers describe the same problem in different ways.\n\nThe agent still needs to show which note it used.\n\nWould you trust a match that does not share the original keywords?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270104-2130",
+      "at": "2027-01-04T21:30+00:00",
+      "text": "An AI agent that drafts ten replies can still save time if a person only edits two of them.\n\nThe win is not a perfect first draft. The win is a shorter path from blank page to sendable message.\n\nThe check stays with the person. The blank page does not.\n\nWhich draft job would you hand over even if you still edited the result?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270105-0830",
       "at": "2027-01-05T08:30+00:00",
-      "text": "An AI assistant turns your meeting notes into a task list.\n\nWould you trust the list as it is, or read it against the notes first?",
+      "text": "Where does an AI answer actually get made?\n\nA data centre is a factory for computation. Rows of racks hold servers. Power comes in at a scale most offices never see. Cooling runs all day.\n\nWhen people say a model lives in the cloud, this is the physical place they are pointing at.\n\nWhich part of a data centre would you want to see first?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270105-0900",
       "at": "2027-01-05T09:00+00:00",
-      "text": "A test for any AI meeting agent. Give it notes where someone says \"we could look at the report next week\" and nothing is agreed.\n\nIf the task list says \"Review report next week\", an idea has become a task.",
+      "text": "Give an AI agent a message that asks two things.\n\nA useful agent answers both, or says which one it will handle first.\n\nDo the messages you get often hide a second request?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270105-1530",
+      "at": "2027-01-05T15:30+00:00",
+      "text": "AI agent tasks ranked by how costly a silent error is\n\n1. Filing a newsletter\n2. Drafting an internal note\n3. Updating a CRM phone number\n4. Sending a customer reply\n\nWhere would you draw the line for a human check?",
       "channels": [
         "x"
       ]
@@ -871,7 +994,7 @@
     {
       "id": "x-20270105-1800",
       "at": "2027-01-05T18:00+00:00",
-      "text": "A useful habit for AI meeting notes. Ask the assistant to separate decisions from suggestions.\n\nA suggestion that ends up in the task list can create work nobody agreed to do.",
+      "text": "Inference is the moment the trained model answers.\n\nTraining built the patterns. Inference uses them. Most people only ever see inference.\n\nWas inference a new word for you?",
       "channels": [
         "x"
       ]
@@ -879,23 +1002,42 @@
     {
       "id": "x-20270105-1900",
       "at": "2027-01-05T19:00+00:00",
-      "text": "My view on AI task lists from meetings. I would read them against the notes, at least at first.\n\nThe useful part is seeing which lines came from a real decision.",
+      "text": "Automation fails in public when nobody owns the alert.\n\nThe workflow stops. The inbox stays quiet. A day later someone notices the CRM was never updated.\n\nA short alert to a named person is dull infrastructure. It is also the difference between a pause and a silent gap.\n\nWho would you want that alert to reach?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270105-2130",
+      "at": "2027-01-05T21:30+00:00",
+      "text": "Not every AI answer needs the largest model.\n\nA small model can sort labels, extract a date, or clean a short field. A larger model can handle a messy thread with several requests.\n\nMatching the model to the job keeps cost and wait time in proportion. Research groups such as @AnthropicAI often talk about this trade off in public notes.\n\nWould you rather a faster small model or a slower large one for inbox labels?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270106-0830",
       "at": "2027-01-06T08:30+00:00",
-      "text": "You ask an AI assistant to compare three quotes from suppliers.\n\nWould you want one recommended choice, or a table that shows the differences?",
+      "text": "An AI agent should show its working when the job is more than a label.\n\nFor a CRM update, that means the record it chose, the field it changed, and the sentence that justified the change.\n\nA bare \"done\" is hard to trust. A short trail is easy to scan.\n\nWhat would you want to see after an agent updates a record?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270106-0900",
       "at": "2027-01-06T09:00+00:00",
-      "text": "When an AI assistant compares documents, ask it to show where each detail came from.\n\nA table with the source beside each price or date is easier to check than a single recommendation.",
+      "text": "Context is the text the model can still see.\n\nIf the window is full, older lines drop out. The model simply no longer has those tokens in view.\n\nHave you seen a long chat lose an earlier instruction?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270106-1530",
+      "at": "2027-01-06T15:30+00:00",
+      "text": "Layers between you and an AI model\n\n1. The app on your screen\n2. The API that carries the prompt\n3. The cloud region that receives it\n4. The server and GPU that run it\n\nWhich layer do you usually forget is there?",
       "channels": [
         "x"
       ]
@@ -903,7 +1045,7 @@
     {
       "id": "x-20270106-1800",
       "at": "2027-01-06T18:00+00:00",
-      "text": "A counterexample to a neat comparison from an AI agent. Two quotes can look similar until one leaves out delivery or setup.\n\nI would ask the AI agent to list what each quote does not include, as well as what it does.",
+      "text": "A workflow with no owner becomes a rumour.\n\nPeople say the AI automation usually files the email. Nobody can say who checks it on Friday.\n\nDoes your team have a named owner for each live automation?",
       "channels": [
         "x"
       ]
@@ -911,23 +1053,42 @@
     {
       "id": "x-20270106-1900",
       "at": "2027-01-06T19:00+00:00",
-      "text": "My answer to this morning. I would want the AI agent to show me the table.\n\nA recommendation from an AI agent can hide the trade off, while a clear table lets me decide what matters most.",
+      "text": "Open models and hosted models solve different constraints.\n\nA hosted model is reached through an API. An open model can run on hardware you control. The trade is convenience against control, plus the skill needed to keep the machine healthy.\n\nGroups such as @AIatMeta publish model weights that teams can inspect. Hosting is still not free. The GPUs need power and care.\n\nWhich constraint matters more to you, convenience or control?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270106-2130",
+      "at": "2027-01-06T21:30+00:00",
+      "text": "Can you describe your first automation in one sentence?\n\nThe first automation should be boring enough to explain that way. \"When a sales email arrives, copy the company name into the CRM.\"\n\nIf the sentence needs three commas and a shrug, the job is probably still too wide for a first agent.\n\nWhat would your one sentence be?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270107-0830",
       "at": "2027-01-07T08:30+00:00",
-      "text": "An online shop gets the same delivery question twenty times a week.\n\nWould you let an AI agent answer it automatically, or keep a saved reply that a person sends?",
+      "text": "Have you pictured a server as something other than a computer?\n\nA server is a computer that waits for requests. A data centre stacks thousands of those waiting machines, then shares them across many users.\n\nAI made this more visible, because a single prompt can wake a GPU that costs more than the laptop that sent it.\n\nDid that picture of a server feel familiar?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270107-0900",
       "at": "2027-01-07T09:00+00:00",
-      "text": "Repeat questions are a good place to start with AI automation.\n\nWrite down the questions customers ask most, then check which ones have a clear answer on your own pages. Those are the easiest to answer consistently.",
+      "text": "Ask an AI agent to quote the line it used.\n\nIf it extracted a date, the source sentence should sit beside it. If it cannot find the line, the field should stay empty.\n\nWould you rather see a blank than a guess?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270107-1530",
+      "at": "2027-01-07T15:30+00:00",
+      "text": "Signals that an AI automation needs a person\n\n1. Two records share a name\n2. A required field is empty\n3. The source text contradicts itself\n4. The agent cannot quote its source\n\nWhich signal shows up most in your tools?",
       "channels": [
         "x"
       ]
@@ -935,7 +1096,7 @@
     {
       "id": "x-20270107-1800",
       "at": "2027-01-07T18:00+00:00",
-      "text": "Before automating answers, it helps to check the information behind them.\n\nIf the delivery page is out of date, an AI agent will repeat the old details quickly and politely.",
+      "text": "Cooling is part of the computer when the computer is a GPU rack.\n\nThe chips draw a lot of power, and that power becomes heat.\n\nHad you counted cooling as part of AI infrastructure?",
       "channels": [
         "x"
       ]
@@ -943,23 +1104,42 @@
     {
       "id": "x-20270107-1900",
       "at": "2027-01-07T19:00+00:00",
-      "text": "My answer to this morning. I would let an AI agent answer the delivery question, as long as it uses the current delivery page.\n\nI would read its first answers myself before leaving it to run.",
+      "text": "A draft is a gift to the person who still has to send it.\n\nAn AI agent can write the first version of a sales reply, with the product name, the date and the next step already in place.\n\nThe person still reads it. That read is faster than starting from a blank screen, and it still catches the odd wrong detail.\n\nDo you edit drafts more lightly when the structure is already there?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270107-2130",
+      "at": "2027-01-07T21:30+00:00",
+      "text": "APIs have versions, and versions move.\n\nA field name changes. A date format shifts. An AI automation that copied yesterday's shape will fail in a tidy, confusing way.\n\nReading the API notes is dull work. It is also cheaper than debugging a silent mismatch a week later.\n\nHave you been caught by an API field that changed name?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270108-0830",
       "at": "2027-01-08T08:30+00:00",
-      "text": "An AI agent can fill in forms for you.\n\nWould you let it submit the form, or would you want to check it before it goes?",
+      "text": "Would you start an inbox agent with suggestions or with automatic filing?\n\nAn AI agent can watch a shared inbox and suggest a folder for each new message. Auto filing every message on day one is how a sales lead ends up under newsletters.\n\nA week of suggestions, checked by a person, teaches more than a week of silent moves.\n\nWhich start feels safer to you?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270108-0900",
       "at": "2027-01-08T09:00+00:00",
-      "text": "A simple rule for AI agents that fill in forms. Let the agent prepare the form, then pause before anything is submitted.\n\nThat pause gives a person a chance to spot a wrong date or a missing field.",
+      "text": "Parameters are the learned numbers inside a model.\n\nTraining adjusts those numbers. A larger model has more of them, so it needs more memory and more GPU time.\n\nDid that make models feel more mechanical to you?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270108-1530",
+      "at": "2027-01-08T15:30+00:00",
+      "text": "What a GPU is doing during an AI reply, ranked\n\n1. Load the model into memory\n2. Read the prompt tokens\n3. Score the next token\n4. Repeat until the answer ends\n\nWhich of these steps is new information?",
       "channels": [
         "x"
       ]
@@ -967,7 +1147,7 @@
     {
       "id": "x-20270108-1800",
       "at": "2027-01-08T18:00+00:00",
-      "text": "A counterexample to full automation. An AI agent that fills a form perfectly can still submit it to the wrong place if the link was copied from an old email.\n\nChecking the destination is as useful as checking the fields.",
+      "text": "Keep a sample of real messages before you trust an AI agent.\n\nTen tidy demo examples will not show missing names or an email that asks two questions.\n\nHow many real messages would you test with first?",
       "channels": [
         "x"
       ]
@@ -975,23 +1155,42 @@
     {
       "id": "x-20270108-1900",
       "at": "2027-01-08T19:00+00:00",
-      "text": "My answer to this morning. I would let the AI agent fill in the form and check it before it is submitted.\n\nMost of the time saved comes from the filling in, and the final check takes a moment.",
+      "text": "When should an AI agent refuse to reuse a cached answer?\n\nA stored reply can make the next similar request faster. The risk is a stale copy. If the source notes changed, the cache can serve yesterday's fact with today's confidence.\n\nA date beside the cached answer makes that risk visible.\n\nWhen would you rather wait than use a cached answer?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270108-2130",
+      "at": "2027-01-08T21:30+00:00",
+      "text": "An AI agent that updates a spreadsheet should say which row it touched.\n\nRow 18 looks like row 19 until the wrong customer gets the new status. A short log with the row number, the old value and the new value turns a mystery into a two minute check.\n\nWould a row number in the log be enough for you?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270109-0830",
       "at": "2027-01-09T08:30+00:00",
-      "text": "Weekend admin is coming up. Bills, reminders and a few emails to answer.\n\nWhich one would you hand to an AI assistant first?",
+      "text": "Do you know which cloud region usually answers your AI prompts?\n\nCloud regions are physical places with names that sound abstract. A prompt can be answered in one region while the person who typed it sits in another.\n\nDistance adds wait. Rules about where data may sit can also decide which region is allowed.\n\nHad you pictured the cloud as a map of buildings?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270109-0900",
       "at": "2027-01-09T09:00+00:00",
-      "text": "A weekend idea for anyone trying AI automation. Pick one small admin task and write down each step before you automate it.\n\nThe list often shows a step that could be removed rather than automated.",
+      "text": "Let the AI agent propose the CRM change, then apply it after a yes.\n\nThe proposal can include the contact, the field and the source email.\n\nWhich CRM fields would you mark as low risk?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270109-1530",
+      "at": "2027-01-09T15:30+00:00",
+      "text": "Good first jobs for an AI agent, ranked by clarity\n\n1. Label incoming email\n2. Extract a date and a name\n3. Draft a reply for review\n4. Prepare a CRM update\n\nWhich of these is already written down in your team?",
       "channels": [
         "x"
       ]
@@ -999,7 +1198,7 @@
     {
       "id": "x-20270109-1800",
       "at": "2027-01-09T18:00+00:00",
-      "text": "Some admin tasks need no AI at all.\n\nA calendar alert, a form that checks required fields and a simple inbox rule can handle repeat jobs quietly. I would try those before adding an AI step.",
+      "text": "A model card is a short note about what a model is for.\n\nIt can say where the model is weak, and which jobs it should not be asked to do.\n\nHave you ever read a model card before using a model?",
       "channels": [
         "x"
       ]
@@ -1007,23 +1206,42 @@
     {
       "id": "x-20270109-1900",
       "at": "2027-01-09T19:00+00:00",
-      "text": "My answer to this morning. I would start by handing reminders to an AI agent.\n\nA reminder that arrives a few days before a renewal is easy to check, and a mistake from an AI agent is simple to fix.",
+      "text": "Weekend catch up is a fair time to read what the automation did.\n\nNot to rebuild it. Just to scan a handful of actions. Which emails were filed. Which CRM fields changed. Which drafts were edited before send.\n\nA short scan catches drift before Monday fills the inbox again.\n\nWould a Friday scan be enough, or would you want a daily one?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270109-2130",
+      "at": "2027-01-09T21:30+00:00",
+      "text": "Chips have a supply chain that starts far from the chat window.\n\nDesign, fabrication, packaging and shipping all sit behind a GPU. Firms such as @AMD and @intel work on processors in that wider hardware world, while @nvidia is closely tied to the GPUs used for AI.\n\nA shortage at any step can slow how many models a data centre can run.\n\nWhich step in that chain had you never pictured?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270110-0830",
       "at": "2027-01-10T08:30+00:00",
-      "text": "Two AI assistants give different answers to the same question.\n\nHow would you decide which one to trust?",
+      "text": "If two AI agents disagree, give both the same source text.\n\nAsk each one to quote the line that supports its answer. The disagreement then becomes a reading problem, not a vibe.\n\nSometimes both quotes are real, and the source itself is messy. That is useful to know before anyone updates a record.\n\nWhen two tools disagree, do you check the source or pick a favourite?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270110-0900",
       "at": "2027-01-10T09:00+00:00",
-      "text": "When two AI assistants disagree, give both the same source and ask each to quote the part it used.\n\nThe answer with a clear source is usually easier to check.",
+      "text": "Have you seen a model look sharp on samples and clumsy on live text?\n\nFine tuning starts from a model that already knows a lot. Extra training nudges it toward a narrower job.\n\nWould you test on live messages first?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270110-1530",
+      "at": "2027-01-10T15:30+00:00",
+      "text": "Reasons an AI reply can feel slow, ranked\n\n1. The model is large\n2. The server is busy\n3. The prompt is long\n4. The network path is distant\n\nWhich cause do you notice first?",
       "channels": [
         "x"
       ]
@@ -1031,7 +1249,7 @@
     {
       "id": "x-20270110-1800",
       "at": "2027-01-10T18:00+00:00",
-      "text": "A disagreement between AI tools is not always a problem.\n\nIt can point to a question that was unclear, or a source that says two different things. Looking at why they differ can be more useful than choosing one.",
+      "text": "Name the fields an AI agent may change, and the fields it may only suggest.\n\nA label on an internal note can be low risk. A live price is not.\n\nWhich field would you keep on the suggest only list?",
       "channels": [
         "x"
       ]
@@ -1039,23 +1257,42 @@
     {
       "id": "x-20270110-1900",
       "at": "2027-01-10T19:00+00:00",
-      "text": "My answer to this morning. When two AI agents disagree, I would look at the original source myself.\n\nIf neither AI agent can point to where its answer came from, I would treat both as suggestions.",
+      "text": "Would you rather an AI agent quote the document it used?\n\nRetrieval means the agent looks something up before it answers. It fetches a note, a policy line or a CRM field, then writes with that text in view.\n\nThis helps when the fact is recent, private, or too specific to live inside the model.\n\nDo your current drafts show the source they used?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270110-2130",
+      "at": "2027-01-10T21:30+00:00",
+      "text": "An AI automation should fail loudly when the input is incomplete.\n\nIf the email has no company name, the CRM row should not be invented. The agent can stop, flag the gap, and wait.\n\nA guessed company name is harder to spot than an empty field.\n\nWould you rather see a stopped job or a guessed value?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270111-0830",
       "at": "2027-01-11T08:30+00:00",
-      "text": "An AI automation stops working after a form on a website changes.\n\nWho would you expect to notice first, the person who built it or the person who relies on it?",
+      "text": "Tokens also explain why length limits feel odd.\n\nA limit of a few thousand tokens is not the same as a few thousand words. Punctuation, spaces and rare words all take room.\n\nWhen a long policy note is pasted into a prompt, some of it may never enter the context window.\n\nHave you hit a length limit that seemed to arrive too soon?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270111-0900",
       "at": "2027-01-11T09:00+00:00",
-      "text": "Every AI automation needs someone who notices when it stops.\n\nA simple alert when a step fails, or when no results arrive for a day, can catch a problem before it builds up.",
+      "text": "Should every support email be forced into a folder?\n\nAn AI agent that sorts mail still needs a leftover pile. Not every message fits a neat label.\n\nDo you keep that pile?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270111-1530",
+      "at": "2027-01-11T15:30+00:00",
+      "text": "Parts of a trustworthy AI agent log, ranked\n\n1. What it was asked to do\n2. Which record it touched\n3. The source line it used\n4. What it changed\n\nWhich of these is missing from the tools you use?",
       "channels": [
         "x"
       ]
@@ -1063,7 +1300,7 @@
     {
       "id": "x-20270111-1800",
       "at": "2027-01-11T18:00+00:00",
-      "text": "A quiet failure in an AI automation can be harder to spot than an error message.\n\nIf an AI automation keeps running but stops copying one field, the results can look normal until someone checks them.",
+      "text": "Power is a hard limit on AI capacity.\n\nGPUs need electricity, and data centres have a fixed supply. More chips only help if power and cooling can carry them.\n\nHad you heard data centres described in megawatts?",
       "channels": [
         "x"
       ]
@@ -1071,23 +1308,42 @@
     {
       "id": "x-20270111-1900",
       "at": "2027-01-11T19:00+00:00",
-      "text": "My view on broken AI automations. I would rather get a short alert than find out from a missing result later.\n\nKnowing who looks at that alert matters as much as setting it up.",
+      "text": "A useful test for meeting notes is the sentence that sounds like a task and is not.\n\n\"We could look at the report next week\" is an idea. \"Sam will send the report on Tuesday\" is a task.\n\nAn AI agent that treats both as tasks will fill a list with work nobody owned.\n\nCan your notes tell those two sentences apart?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270111-2130",
+      "at": "2027-01-11T21:30+00:00",
+      "text": "Where do your automation secrets live today?\n\nAn API key is a password for software. If an AI automation stores that key in a shared document, anyone with the document can call the API.\n\nThe agent does not need to see the key in the prompt. The system around it should hold the secret.\n\nIs that secret kept out of the prompt in your setup?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270112-0830",
       "at": "2027-01-12T08:30+00:00",
-      "text": "You want an AI assistant to help with your inbox, but you would rather not give it full access.\n\nWould you paste in a few emails instead, or allow access to the whole inbox?",
+      "text": "Would you start an AI agent with read access before write access?\n\nLet it suggest the folder, the task list, or the CRM change. Watch a week of suggestions. Then allow writes on the fields that stayed accurate.\n\nThis order feels slow. It also keeps the first mistakes in a draft, not in the live record.\n\nWould that delay feel worth it?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270112-0900",
       "at": "2027-01-12T09:00+00:00",
-      "text": "An AI assistant can help without access to your inbox.\n\nPasting in a few sample emails lets you see how it summarises and drafts, before deciding whether wider access is worth it.",
+      "text": "A dataset is the pile of examples a model learns from.\n\nIf the pile is narrow, the model looks confident outside its experience.\n\nWhen you hear about a new model, do you ask what it was trained on?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270112-1530",
+      "at": "2027-01-12T15:30+00:00",
+      "text": "Places a cache can sit, ranked from close to far\n\n1. The browser on the device\n2. A nearby network edge\n3. The application server\n4. The original database\n\nWhich of these have you heard named before?",
       "channels": [
         "x"
       ]
@@ -1095,7 +1351,7 @@
     {
       "id": "x-20270112-1800",
       "at": "2027-01-12T18:00+00:00",
-      "text": "A counterexample to connecting an AI agent to everything at once. An AI agent with access to the whole inbox can read messages it does not need for the task.\n\nStarting with a smaller set makes it easier to see what it does.",
+      "text": "Write the happy path and one broken path before building the automation.\n\nHappy path: the email has a name and a clear request. Broken path: the name is missing.\n\nDo you write the broken path down, or only the happy one?",
       "channels": [
         "x"
       ]
@@ -1103,23 +1359,42 @@
     {
       "id": "x-20270112-1900",
       "at": "2027-01-12T19:00+00:00",
-      "text": "My answer to this morning. I would start by pasting a few emails into the AI agent.\n\nIt shows whether the summaries and drafts from the AI agent are useful, without opening the whole inbox.",
+      "text": "Quantisation shrinks a model so it can run on smaller hardware.\n\nThe numbers inside the model are stored with less precision. The answers can stay close to the original, and the memory bill drops.\n\nThere is a trade. Push the shrink too far and quality slips, especially on harder prompts.\n\nWould you accept a slightly weaker answer if the model ran on a smaller machine?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270112-2130",
+      "at": "2027-01-12T21:30+00:00",
+      "text": "An AI agent can prepare a weekly summary of what it did.\n\nHow many emails it labelled. How many drafts a person edited. How many jobs it stopped because a field was missing.\n\nThat summary is more useful than a vague sense that the automation is \"fine\".\n\nWhat number would you want in that weekly summary?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270113-0830",
       "at": "2027-01-13T08:30+00:00",
-      "text": "An AI agent demo works well with a tidy example. Then a real customer writes in with three questions in one message and a typo in the order number.\n\nWhich would you test first, the messy message or the wrong order number?",
+      "text": "The prompt and the system instruction are not the same thing.\n\nThe system instruction is the standing brief, such as the tone or the job. The prompt is the request of the moment.\n\nIf those two conflict, the answer can wobble. A clear standing brief keeps the model from guessing the role each time.\n\nHave you ever pasted a standing brief into every prompt by hand?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270113-0900",
       "at": "2027-01-13T09:00+00:00",
-      "text": "A simple test for any AI agent demo. Send it one message that asks two things at once.\n\nIf the AI agent answers only the first question, the second one can quietly go missing in real use.",
+      "text": "Should an AI agent invent a missing email address?\n\nIf the source message has no address, the draft can wait. A guessed address can send the reply to the wrong person.\n\nWould you rather the draft wait than go to a guess?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270113-1530",
+      "at": "2027-01-13T15:30+00:00",
+      "text": "AI automation mistakes ranked by how hard they are to unwind\n\n1. A wrong folder label\n2. A draft with a wrong date\n3. A CRM field overwritten\n4. A message already sent\n\nWhich of these would you refuse to automate first?",
       "channels": [
         "x"
       ]
@@ -1127,7 +1402,7 @@
     {
       "id": "x-20270113-1800",
       "at": "2027-01-13T18:00+00:00",
-      "text": "A tidy demo can still be a fair start. I would just add a few real messages from the past month before trusting an AI agent with live customers.\n\nReal messages tend to be shorter, vaguer and more mixed than the examples.",
+      "text": "Batching means the server answers several prompts together.\n\nGPUs like parallel work. Grouping requests can help when many people ask at once.\n\nWould you trade a short extra wait for a system that handles more people?",
       "channels": [
         "x"
       ]
@@ -1135,23 +1410,42 @@
     {
       "id": "x-20270113-1900",
       "at": "2027-01-13T19:00+00:00",
-      "text": "My answer to this morning. I would test the AI agent with the message that asks three questions first.\n\nA wrong order number usually gets a follow up question, but a missed question can go unnoticed until the customer writes again.",
+      "text": "Give the AI agent examples of good output, not only a list of rules.\n\nA rule can say \"keep the reply short\". An example shows what short looks like for this team, with the greeting, the answer and the next step.\n\nRules plus examples beat rules alone, especially for drafts.\n\nDo your current instructions include a sample reply?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270113-2130",
+      "at": "2027-01-13T21:30+00:00",
+      "text": "Have you noticed some apps answering faster because the work stayed nearby?\n\nAn AI agent that files email does not always need a distant data centre for every small step. A nearby cache, or a small local model, can handle part of the job.\n\nThe large training clusters still sit in bigger buildings. Nearby work is about the wait.\n\nWould a faster local step matter for your inbox agent?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270114-0830",
       "at": "2027-01-14T08:30+00:00",
-      "text": "You book a table for four through an AI booking agent, then two more friends say they can come.\n\nWould you change the booking with the AI agent, or call the restaurant yourself?",
+      "text": "Have you seen a thread where the latest decision was not the latest message?\n\nAn AI agent that reads a long thread should say which message it treated as the latest. Threads fork. Someone replies to an older note.\n\nIf the agent quotes the message it used, a person can spot the fork.\n\nWould that quote be enough for you to check?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270114-0900",
       "at": "2027-01-14T09:00+00:00",
-      "text": "A test for an AI booking agent. Change the party size from four to six after the booking is confirmed.\n\nA useful AI agent checks whether the table still fits rather than just editing the number.",
+      "text": "Hallucination is a confident answer with no solid source.\n\nThe model continues text in a likely way. Likely is not the same as checked.\n\nDo you check surprising details, or trust a fluent tone?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270114-1530",
+      "at": "2027-01-14T15:30+00:00",
+      "text": "Checks for a surprising AI answer, ranked\n\n1. Ask for the source line\n2. Ask what it is unsure about\n3. Compare with the original document\n4. Try a shorter prompt\n\nWhich check do you already use?",
       "channels": [
         "x"
       ]
@@ -1159,7 +1453,7 @@
     {
       "id": "x-20270114-1800",
       "at": "2027-01-14T18:00+00:00",
-      "text": "Some booking changes depend on things an AI agent cannot see, such as which tables can be joined or how busy the kitchen is.\n\nFor those, I would have the AI agent pass the request to the restaurant with the details already filled in.",
+      "text": "A live automation needs a way to switch it off.\n\nIf the CRM mapping breaks, someone should be able to pause the agent without hunting through five tools.\n\nIs there a clear off switch for the automations you rely on?",
       "channels": [
         "x"
       ]
@@ -1167,23 +1461,42 @@
     {
       "id": "x-20270114-1900",
       "at": "2027-01-14T19:00+00:00",
-      "text": "My answer to this morning. For a simple time change I would use the AI agent. For six people instead of four I would rather call.\n\nA bigger table often depends on the room layout, and the restaurant knows that better.",
+      "text": "Research models and product models are not always the same release.\n\nA lab may publish a paper, a demo, or a set of weights. A product then wraps a model with safety rules, tools and a chat screen.\n\nNews from @GoogleAI or @openai can refer to either layer. Reading which layer changed saves a lot of confusion.\n\nWhen you see model news, do you check whether it is research or a product?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270114-2130",
+      "at": "2027-01-14T21:30+00:00",
+      "text": "Let the AI agent collect the facts, then let a person choose the action.\n\nThe agent can list the contact, the last email, the open tasks and the missing fields. The person picks the next step.\n\nThis split uses the agent for gathering, which is slow by hand, and keeps the decision where the context lives.\n\nWould that split work for the jobs you still do manually?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270115-0830",
       "at": "2027-01-15T08:30+00:00",
-      "text": "You order something online and get three emails within a minute. One from the shop, one from the payment provider and one from an AI assistant summarising both.\n\nWould you keep all three, or only one?",
+      "text": "Did you know a typical AI server uses both a CPU and a GPU?\n\nA GPU has thousands of small cores that like the same kind of work. A CPU is better at mixed, branching tasks. AI maths is repetitive, so the GPU shape fits.\n\nThe two chips often sit in the same server.\n\nHad you pictured those two chips sharing the work?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270115-0900",
       "at": "2027-01-15T09:00+00:00",
-      "text": "Before adding an AI automation that sends a message, I would check what messages already go out.\n\nSometimes the useful change is removing a duplicate email rather than writing a new one.",
+      "text": "Count how often a person edits the AI draft.\n\nIf almost every draft is rewritten, the agent is not saving the time it appears to save.\n\nHave you ever counted edits on AI drafts for a week?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270115-1530",
+      "at": "2027-01-15T15:30+00:00",
+      "text": "Questions to ask before an AI agent writes to a live system\n\n1. Which fields can it change\n2. What happens if a field is missing\n3. Who sees the log\n4. How is the job paused\n\nWhich question is usually skipped?",
       "channels": [
         "x"
       ]
@@ -1191,7 +1504,7 @@
     {
       "id": "x-20270115-1800",
       "at": "2027-01-15T18:00+00:00",
-      "text": "A counterexample to removing steps. A second approval can feel slow, but for payments it may be the part that catches a mistake from an AI agent.\n\nI would keep those and remove the ones that only repeat information.",
+      "text": "Throughput is how many requests a system can finish in a given time.\n\nA model can be fast for one person and still struggle when a hundred people ask together.\n\nWhich do you notice more, your own wait or the crowd?",
       "channels": [
         "x"
       ]
@@ -1199,23 +1512,42 @@
     {
       "id": "x-20270115-1900",
       "at": "2027-01-15T19:00+00:00",
-      "text": "My answer to this morning. I would keep the email from the shop and let the rest go.\n\nAn AI summary of two emails I already received feels slightly unnecessary to me, though it could help with a longer order.",
+      "text": "An AI agent can turn a messy call note into three lines: decision, owner, date.\n\nThat is a small job. It is also a job people skip when the day is full.\n\nThe check is quick. Read the three lines against the note. If the owner is missing, the line stays incomplete rather than guessed.\n\nWould a three line summary be enough after most calls?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270115-2130",
+      "at": "2027-01-15T21:30+00:00",
+      "text": "Which bill surprises people more, storage or compute?\n\nAn AI automation creates both. Storage holds the logs, the drafts and the source notes. Compute is the running work, including GPU time while a model answers.\n\nA quiet archive can be cheap to keep. An idle GPU is expensive to keep ready.\n\nDo you know which of those two your agent uses more?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270116-0830",
       "at": "2027-01-16T08:30+00:00",
-      "text": "An AI assistant offers to clear your inbox by drafting replies to every unread email.\n\nWould you let it send those drafts, or keep them waiting for you to check?",
+      "text": "Does your team share prompts, or keep them in private notes?\n\nA shared prompt library beats a dozen private notes. When each person keeps a secret wording, the AI agent behaves differently depending on who asked.\n\nFive prompts that the team actually uses are better than fifty nobody trusts.\n\nHow many shared prompts would be enough to start?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270116-0900",
       "at": "2027-01-16T09:00+00:00",
-      "text": "A weekend test for an AI assistant. Give it five old support emails and ask for one reply draft for each.\n\nIt is easy to check against what you actually sent, and the mistakes are cheap.",
+      "text": "Temperature changes how adventurous the next token is.\n\nA low setting stays close to the most likely wording. A higher setting lets less likely tokens through.\n\nHave you ever changed temperature, or left the default?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270116-1530",
+      "at": "2027-01-16T15:30+00:00",
+      "text": "Settings that change an LLM reply, ranked by how visible they are\n\n1. The prompt itself\n2. The context window contents\n3. Temperature\n4. The model size\n\nWhich setting have you actually adjusted?",
       "channels": [
         "x"
       ]
@@ -1223,7 +1555,7 @@
     {
       "id": "x-20270116-1800",
       "at": "2027-01-16T18:00+00:00",
-      "text": "An AI assistant does not know your current prices unless you give it the latest sheet.\n\nA quick paste of this week's price list before asking for reply drafts can stop it quoting last month's numbers.",
+      "text": "Keep the AI agent away from fields it does not need.\n\nIf the job is to file an email, the agent does not need permission to edit prices.\n\nDoes your agent have more access than the job requires?",
       "channels": [
         "x"
       ]
@@ -1231,23 +1563,42 @@
     {
       "id": "x-20270116-1900",
       "at": "2027-01-16T19:00+00:00",
-      "text": "My answer to this morning. I would let the AI assistant draft the replies and check them myself.\n\nTurning a pile of emails into tidy drafts is the dull part, and deciding what to send is the part I would rather keep.",
+      "text": "Have you used search that felt based on meaning rather than exact words?\n\nAn AI agent can store notes as embeddings, then find similar items even when the wording changed. That helps with inbox search and with pulling the right CRM note.\n\nThe agent should still show which note it picked.\n\nWould you want that note shown beside the draft?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270116-2130",
+      "at": "2027-01-16T21:30+00:00",
+      "text": "When an AI automation stops, the first question is whether it stopped safely.\n\nDid it leave a half written CRM record? Did it send a partial message? Did it only pause before the write?\n\nA safe stop leaves the old state intact and a note of where it halted.\n\nIf an automation failed tonight, would you know whether it wrote anything?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270117-0830",
       "at": "2027-01-17T08:30+00:00",
-      "text": "An AI agent has been sorting your emails for a week.\n\nWould you rather see a short daily summary of what it did, or only hear about the ones it was unsure of?",
+      "text": "Model weights are the saved result of training.\n\nThey are files, often very large ones. Loading them into GPU memory is part of starting a model. Serving a prompt then uses those weights without rewriting them.\n\nThis is why a model can be copied, hosted in more than one region, and still answer in the same style.\n\nHad you pictured weights as files you could point at?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270117-0900",
       "at": "2027-01-17T09:00+00:00",
-      "text": "Every AI agent I would trust keeps a record of what it did and why.\n\nA simple log with the input, the action and the reason makes it much easier to spot a pattern of small mistakes.",
+      "text": "Should an AI agent quote the customer, not paraphrase the request away?\n\n\"Only if the invoice is already paid\" can vanish in a paraphrase.\n\nDo drafts in your tools keep the original condition?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270117-1530",
+      "at": "2027-01-17T15:30+00:00",
+      "text": "Weekly checks for a live AI agent, ranked by payoff\n\n1. Read five random actions\n2. Count stopped jobs\n3. Count drafts that were rewritten\n4. Confirm the off switch still works\n\nWhich check would you actually keep doing?",
       "channels": [
         "x"
       ]
@@ -1255,7 +1606,7 @@
     {
       "id": "x-20270117-1800",
       "at": "2027-01-17T18:00+00:00",
-      "text": "A log only helps if someone reads it.\n\nI would think a short weekly look at ten random actions from an AI agent is slightly more realistic than reading every line.",
+      "text": "Did you know two models can count one sentence differently?\n\nA tokenizer splits text into tokens. Different models can split the same sentence in different ways.\n\nHave you compared token counts across two tools?",
       "channels": [
         "x"
       ]
@@ -1263,23 +1614,42 @@
     {
       "id": "x-20270117-1900",
       "at": "2027-01-17T19:00+00:00",
-      "text": "My answer to this morning. In the first week I would want the daily summary.\n\nOnce the AI agent has a steady record, hearing only about the unsure cases feels like enough.",
+      "text": "The best automation notes are written for the person who was not in the room.\n\nWhat starts the job. What the agent may change. What it must never change. Who to call when it stops.\n\nIf those four lines exist, a new colleague can look after the workflow. If they do not, the workflow lives in one person's head.\n\nCould someone else run your automation from the notes alone?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270117-2130",
+      "at": "2027-01-17T21:30+00:00",
+      "text": "Would you rather a smaller local model or a larger cloud model for private notes?\n\nSome AI agent work can stay on a laptop, which keeps the prompt local and cuts the network wait. The trade is size. A device cannot hold the largest models that a data centre can.\n\nPrivate notes make that trade feel sharper.\n\nWhich placement would you pick for internal drafts?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270118-0830",
       "at": "2027-01-18T08:30+00:00",
-      "text": "You ask an AI assistant to list deadlines from ten job adverts. One advert says interviews start on 8 May but never gives a closing date.\n\nWould you want the AI assistant to guess, or leave it blank?",
+      "text": "An AI agent can watch for duplicate CRM contacts and suggest a merge.\n\nSuggest is the key word. A merge is hard to unwind if two real people were collapsed into one record.\n\nShow the two records side by side. Let a person confirm. Then merge.\n\nWould you allow automatic merges, or only suggested ones?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270118-0900",
       "at": "2027-01-18T09:00+00:00",
-      "text": "A test for an AI agent that tracks job applications. Give it an advert that mentions an interview date but no closing date.\n\nIf it lists the interview date as the deadline, the tracker is already off.",
+      "text": "Overfitting means the model learned the examples too tightly.\n\nIt can repeat the training cases and still stumble on a new sentence that says the same thing.\n\nHave you seen a demo that only worked on the demo inputs?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270118-1530",
+      "at": "2027-01-18T15:30+00:00",
+      "text": "Hardware limits on AI answers, ranked\n\n1. GPU memory\n2. Power and cooling\n3. Network distance\n4. Storage speed for the weights\n\nWhich limit had you not considered?",
       "channels": [
         "x"
       ]
@@ -1287,7 +1657,7 @@
     {
       "id": "x-20270118-1800",
       "at": "2027-01-18T18:00+00:00",
-      "text": "Keeping the original sentence beside each date an AI agent extracts helps a lot.\n\n\"Applications reviewed on a rolling basis\" reads very differently from a fixed closing date, and a spreadsheet can hide that.",
+      "text": "If the source document changes, the AI agent should notice.\n\nA cached extract from last month can keep feeding old names into drafts.\n\nDo your automations know how old their source notes are?",
       "channels": [
         "x"
       ]
@@ -1295,23 +1665,42 @@
     {
       "id": "x-20270118-1900",
       "at": "2027-01-18T19:00+00:00",
-      "text": "My answer to this morning. I would want the AI assistant to leave it blank and show the sentence it found.\n\nA blank space reminds me to check, while a guessed date looks finished.",
+      "text": "Have you seen two apps give different limits on similar prompts?\n\nSafety filters sit around a model, not inside the chat bubble. A product can block some requests, rewrite some answers, or refuse a tool action by an AI agent.\n\nThat is why two products using similar models can behave differently.\n\nDo you check the product rules, or only the model name?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270118-2130",
+      "at": "2027-01-18T21:30+00:00",
+      "text": "A small pilot beats a wide launch for an AI agent.\n\nPick one inbox, one CRM field, one team. Run it for two weeks. Count stops, edits and surprises.\n\nIf the pilot is messy, a wider launch will be messier. If the pilot is dull and reliable, widening is a smaller step.\n\nWhich single inbox would you use for a two week pilot?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270119-0830",
       "at": "2027-01-19T08:30+00:00",
-      "text": "You notice a typo in your delivery address an hour after ordering, and the shop chat is run by an AI support agent.\n\nWould you trust it to fix the address, or ask for a person?",
+      "text": "Does calling a neural network a stack of maths make the model feel clearer or colder?\n\nEach step transforms numbers. Training adjusts the steps so the final output matches the examples more often. Modern LLMs are very large versions of that idea.\n\nThe chat window hides the stack. The stack is still there, running on chips.\n\nWhich description would you use with someone new to AI?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
     },
     {
       "id": "x-20270119-0900",
       "at": "2027-01-19T09:00+00:00",
-      "text": "A useful test for an AI support agent in ecommerce. Ask it to change a delivery address after the order is packed.\n\nThe right answer depends on the order status, so the AI agent needs to check that first.",
+      "text": "Ask the AI agent what it did not do.\n\nA log of skipped actions shows missing fields, blocked writes and jobs that waited for a person.\n\nWould a skipped list change how you review an automation?",
+      "channels": [
+        "x"
+      ]
+    },
+    {
+      "id": "x-20270119-1530",
+      "at": "2027-01-19T15:30+00:00",
+      "text": "Signs an AI agent is ready for a wider pilot\n\n1. Stops are rare and explained\n2. Draft edits are small\n3. Logs name the record touched\n4. A person can pause it quickly\n\nWhich sign would you wait for first?",
       "channels": [
         "x"
       ]
@@ -1319,7 +1708,7 @@
     {
       "id": "x-20270119-1800",
       "at": "2027-01-19T18:00+00:00",
-      "text": "When an AI support agent cannot make a change, a clear next step helps more than an apology.\n\nTelling the customer what happens now and when they will hear back keeps the conversation moving.",
+      "text": "A context window is measured in tokens, not pages.\n\nA page of dense text can eat more tokens than a page of short lines.\n\nHave you had a document that looked short and still overflowed?",
       "channels": [
         "x"
       ]
@@ -1327,10 +1716,20 @@
     {
       "id": "x-20270119-1900",
       "at": "2027-01-19T19:00+00:00",
-      "text": "My answer to this morning. Before packing, I would let the AI support agent fix it.\n\nOnce the parcel is with the courier, I would rather a person checked, as the fix often sits outside the shop.",
+      "text": "Close the loop after the AI agent acts.\n\nIf it filed an email, the folder should show the message. If it prepared a CRM update, the record should show the new value after approval.\n\nA job that reports success without a visible change is not finished.\n\nDo you check the destination, or only the agent's success note?",
       "channels": [
         "threads"
-      ]
+      ],
+      "topic": "AI Threads"
+    },
+    {
+      "id": "x-20270119-2130",
+      "at": "2027-01-19T21:30+00:00",
+      "text": "The last mile of an AI answer is ordinary software.\n\nAfter the GPU finishes, an API carries the text back. The app draws it on the screen. A cache may store it. A log may record the request.\n\nWhen something fails, the model is only one suspect. The doorway, the network and the app can fail too.\n\nWhen a reply never arrives, where do you look first?",
+      "channels": [
+        "threads"
+      ],
+      "topic": "AI Threads"
     }
   ]
 }

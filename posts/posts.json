@@ -672,7 +672,7 @@
     {
       "id": "x-20261230-0900",
       "at": "2026-12-30T09:00+00:00",
-      "text": "Where does your AI answer get made?\n\nInside a data centre.\n\nYour prompt reaches a server. GPUs from companies like @nvidia run the model. Cooling removes the heat. The answer comes back.\n\nWhich step surprised you?",
+      "text": "84% of developers use or plan to use AI tools, yet 46% do not trust the accuracy.\n\nThe Stack Overflow 2025 Developer Survey, reported in July 2025, showed distrust rising from 31% the year before, even as use grew.\n\nLesson learned, a quick check of each AI answer may be a habit worth building early.\n\nHow do you check an AI answer before you use it?",
       "channels": [
         "x"
       ]
@@ -696,7 +696,7 @@
     {
       "id": "x-20261230-1900",
       "at": "2026-12-30T19:00+00:00",
-      "text": "How a tool reply should steer an AI agent.\nThe agent picks a tool, sends the inputs, and waits for the reply. It then reads that reply before it chooses the next step.\nIf the tool sends back an empty field, a careful agent stops and asks. A guessed value can look tidy and still be wrong.\nShow the tool reply in the log. The next step should rest on that reply, not on a hope.\n\nWould you trust the next step if that tool reply stayed hidden?",
+      "text": "57% of teams surveyed by LangChain have AI agents running in production, up from 51% a year earlier.\n\nThe State of Agent Engineering report, published in December 2025, drew on more than 1,300 respondents and named quality as the biggest barrier to launch.\n\nLesson learned, a short list of what counts as a good answer may help a team spot quality problems before launch.\n\nWhat would your agent need to get right every time?",
       "channels": [
         "threads"
       ],
@@ -723,7 +723,7 @@
     {
       "id": "x-20261231-0900",
       "at": "2026-12-31T09:00+00:00",
-      "text": "How a token limit shapes an AI reply.\nThe model sees a fixed token budget. Prompt, notes, and answer share it.\nIf the notes fill the window, older lines drop out. The reply can miss a fact from an hour ago.",
+      "text": "55% of departmental AI spend went on coding in 2025, about $4 billion of $7.3 billion.\n\nMenlo Ventures reported the figure in its State of Generative AI in the Enterprise report, published on 9 December 2025, based on a survey of about 500 US enterprise decision makers.\n\nLesson learned, looking at where the money goes may show which AI uses have reached daily work.\n\nWhich AI use in your own work would you count as daily?",
       "channels": [
         "x"
       ]

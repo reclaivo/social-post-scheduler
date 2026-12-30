@@ -804,7 +804,7 @@
     "x-20261230-1530|x": {
       "state": "deleted",
       "buffer_post_id": "6b34d04a816c717eb7922180",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-30T15:30:00+00:00",
       "recorded_at": "2026-12-28T19:19:25+00:00",
       "text": "Four checks before an AI agent sends anything on its own.\n1. Can a person read the draft in ten seconds?\n2. Does it stop when data is missing?\n3. Is every action logged?\n4. Can you undo the last ten actions at once?\nOne \"no\" means it is not ready yet."

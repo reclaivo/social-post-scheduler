@@ -754,7 +754,7 @@
       "status": "scheduled",
       "due_at": "2026-12-30T19:00:00+00:00",
       "recorded_at": "2026-12-27T15:42:21+00:00",
-      "text": "A short checklist for the first live week of an AI agent.\n1. Read five actions at random each day.\n2. Count the jobs it stopped, and read why.\n3. Count the drafts a person rewrote.\n4. Confirm the pause switch still works.\nIf those four stay dull and clear, the agent is earning trust. If any one of them is a mystery, the agent is not ready to run wider.\n\nWhich of these checks is missing today?"
+      "text": "How a language model writes, one token at a time.\nThe prompt is split into pieces called tokens. Models such as those from @openai then score the likely next token, add it, and repeat until the answer ends.\nThere is no separate moment where the full paragraph appears at once. The fluent reply is a long chain of small predictions, which is why a tiny change in wording can send the chain down a different path."
     },
     "x-20261229-1530|x": {
       "state": "deleted",
@@ -769,7 +769,7 @@
       "status": "scheduled",
       "due_at": "2026-12-31T08:30:00+00:00",
       "recorded_at": "2026-12-27T20:02:02+00:00",
-      "text": "A short how it works list for tokens.\n1. The prompt is split into pieces.\n2. The model scores likely next pieces.\n3. One piece is added.\n4. The loop repeats until the answer ends.\nThat is the whole writing process. There is no separate moment where the full paragraph appears at once.\n\nWhat would the stop message need to name?"
+      "text": "How retrieval changes an answer before the model writes.\nInstead of relying only on patterns from training, the system fetches a document, a note or a row, then drafts with that text in view.\nThis helps when the fact is recent, private, or too specific to live inside the weights. The useful extra is a quote from the fetched text, so a reader can see what the answer stood on.\n\nCan a reader see which document the answer used?"
     },
     "x-20261229-1800|x": {
       "state": "created",
@@ -792,7 +792,7 @@
       "status": "scheduled",
       "due_at": "2026-12-31T19:00:00+00:00",
       "recorded_at": "2026-12-28T11:24:19+00:00",
-      "text": "How an AI agent differs from a chatbot.\nA chatbot answers. An agent takes a step after the reply. It can open a CRM record, write a new value, and leave a note of what changed.\nThat extra step is useful, and it is also where a wrong value can spread. The stop before the write is part of the design, not a delay for its own sake.\n\nWhere would this step fail first?"
+      "text": "Storage and compute are different bills in the cloud.\nStorage holds the files, the logs and the model weights. Compute is the running work, including GPU time while a model answers.\nA quiet archive can be cheap to keep and expensive to process. An idle GPU is the reverse, expensive to keep ready.\n\nWhich bill grows first when the agent sits idle?"
     },
     "x-20261230-1100|x": {
       "state": "deleted",
@@ -814,7 +814,7 @@
       "status": "scheduled",
       "due_at": "2026-12-30T18:00:00+00:00",
       "recorded_at": "2026-12-28T19:19:25+00:00",
-      "text": "Most people think an AI agent is ready once the demo looks clean. Not really.\nLive mail has missing names and contacts that already exist twice.\nThe demo proves the happy path. It does not prove the stop path."
+      "text": "Most people think a bigger context window means a better memory. Not really.\nThe model still rereads the whole window on every reply, and details in the middle often get less attention than the start and the end.\nLong chats drift for that reason."
     },
     "x-20270101-0830|threads": {
       "state": "created",
@@ -822,7 +822,7 @@
       "status": "scheduled",
       "due_at": "2027-01-01T08:30:00+00:00",
       "recorded_at": "2026-12-28T19:19:26+00:00",
-      "text": "An AI agent that drafts a sales reply still needs the last customer line in view.\nIf the draft answers a different question, the polish does not matter.\nThe useful check is to read the request, then read the draft, then decide.\n\nWhere does this show up in a live inbox?"
+      "text": "Where an answer is made, ranked from the prompt outwards.\n1. The device sends the prompt\n2. A server receives it\n3. GPUs run the model\n4. Cooling takes the heat away\n5. The answer travels back\nEach step is ordinary infrastructure. The chat window hides all five.\n\nIs the cache copy dated beside the source?"
     },
     "x-20270101-1900|threads": {
       "state": "created",
@@ -830,7 +830,7 @@
       "status": "scheduled",
       "due_at": "2027-01-01T19:00:00+00:00",
       "recorded_at": "2026-12-28T19:19:26+00:00",
-      "text": "First jobs for an AI agent, ranked by clarity.\n1. Label incoming email\n2. Extract a date and a name\n3. Draft a reply for review\n4. Prepare a CRM update\n5. Send only after a check\nA job with a written path is a kinder first job than a whole department.\n\nWhich item on this list is hardest to check?"
+      "text": "Hallucination is often described as a random glitch. The model is built to continue text in a likely way.\nA fluent paragraph can still contain a made up date. Asking for a quote from a provided document narrows that gap.\nThe failure is confidence without a source, not a sudden crash."
     },
     "x-20261231-0900|x": {
       "state": "created",
@@ -838,7 +838,7 @@
       "status": "scheduled",
       "due_at": "2026-12-31T09:00:00+00:00",
       "recorded_at": "2026-12-28T20:51:28+00:00",
-      "text": "Checks before an AI agent trusts its own answer.\n1. Ask for the source line.\n2. Ask what it is unsure about.\n3. Compare with the original document.\n4. Try a shorter prompt.\nA fluent tone is not a source. The document is."
+      "text": "How token limits affect an AI agent.\nA limit counted in tokens is not the same as a limit counted in words. Rare words, punctuation and spaces all take room.\nA note can look short on the page and still overflow the model.\n\nWould this note still fit if the rare words were counted?"
     },
     "x-20261231-1800|x": {
       "state": "created",
@@ -846,7 +846,7 @@
       "status": "scheduled",
       "due_at": "2026-12-31T18:00:00+00:00",
       "recorded_at": "2026-12-28T20:51:28+00:00",
-      "text": "Most people think a faster AI agent is always the better agent. Not really.\nA fast wrong CRM update spreads. A draft a person can read in ten seconds often saves more time than it costs."
+      "text": "Five checks before an agent is allowed to write.\n1. Did a week of suggestions stay accurate?\n2. Are the writable fields named?\n3. Is every write logged?\n4. Can a person pause the job?\n5. Can the last actions be undone?\nRead first. Write later."
     },
     "x-20270101-0900|x": {
       "state": "created",
@@ -854,7 +854,7 @@
       "status": "scheduled",
       "due_at": "2027-01-01T09:00:00+00:00",
       "recorded_at": "2026-12-28T20:51:28+00:00",
-      "text": "Every chatbot answer uses electricity in a building you will never see. Data centres now pick their sites around power first and land second. The part of AI you see is the cheap part."
+      "text": "Hardware limits on an AI agent, ranked.\n1. GPU memory\n2. Power and cooling\n3. Network distance\n4. Storage speed for the weights\nA short prompt can still need a large amount of memory.\n\nWhich hardware limit would stop this agent first?"
     },
     "x-20270101-1800|x": {
       "state": "created",
@@ -862,7 +862,7 @@
       "status": "scheduled",
       "due_at": "2027-01-01T18:00:00+00:00",
       "recorded_at": "2026-12-28T20:51:28+00:00",
-      "text": "How an AI agent should handle a missing field.\nIt stops. It names the gap. It leaves the record unchanged.\nA guessed company name is harder to spot than an empty field.\n\nHow old is the source note behind this?"
+      "text": "An AI agent answers during inference, not during training.\nTraining already adjusted the weights. The reply uses those weights and does not rewrite them.\nThat split is why a short agent reply can feel cheap even when the model was costly to build."
     },
     "x-20270102-0900|x": {
       "state": "created",
@@ -870,7 +870,7 @@
       "status": "scheduled",
       "due_at": "2027-01-02T09:00:00+00:00",
       "recorded_at": "2026-12-29T13:03:58+00:00",
-      "text": "Checks for meeting notes an AI agent turns into tasks.\n1. Is the owner named?\n2. Is the date a real commitment?\n3. Is the source sentence kept?\n4. Did a suggestion become a task?\nAn idea is not yet a task."
+      "text": "How RAG lets an agent fetch first.\nThe system fetches a document, a note or a row, then drafts with that text in view.\nThis helps when the fact is recent or too specific to live inside the model weights.\n\nCan the fetched document be shown beside the draft?"
     },
     "x-20270102-0830|threads": {
       "state": "created",
@@ -878,7 +878,7 @@
       "status": "scheduled",
       "due_at": "2027-01-02T08:30:00+00:00",
       "recorded_at": "2026-12-29T13:03:59+00:00",
-      "text": "Before an AI agent merges two CRM contacts, check these.\n1. The emails differ or match.\n2. The companies differ or match.\n3. A person can see both rows.\n4. The merge is a suggestion, not a silent write.\nSuggest is the key word. A bad merge is hard to unwind.\n\nWhere would a missing field show up first?"
+      "text": "Quantisation is more than a compression trick.\nNot really.\nThe numbers inside the model are stored with fewer bits. Memory use drops, and a smaller device can run the model.\nPush the shrink too far and quality slips, especially on harder prompts. The trade is size against fidelity, and it is a hardware choice as much as a model choice.\n\nDoes the evaluation set include a hard case?"
     },
     "x-20270102-1800|x": {
       "state": "created",
@@ -886,7 +886,7 @@
       "status": "scheduled",
       "due_at": "2027-01-02T18:00:00+00:00",
       "recorded_at": "2026-12-29T20:45:46+00:00",
-      "text": "Most people think a short prompt means an AI agent uses little compute. Not really.\nThe model weights still have to sit in memory. A one line question can wake a large model on a heavy GPU."
+      "text": "Surprising answers need a source check.\n1. Ask for the source line.\n2. Ask what is uncertain.\n3. Compare with the original document.\n4. Try a shorter prompt.\nA fluent tone is not a source."
     },
     "x-20270103-0900|x": {
       "state": "created",
@@ -894,7 +894,7 @@
       "status": "scheduled",
       "due_at": "2027-01-03T09:00:00+00:00",
       "recorded_at": "2026-12-29T20:45:46+00:00",
-      "text": "An AI agent that never stops is not being helpful. It is guessing past the point where the input ran out. The empty field was the signal.\n\nWhere does this show up in a live inbox?"
+      "text": "Places an AI agent cache can sit, ranked from close to far.\n1. The browser on the device\n2. A nearby network edge\n3. The application server\n4. The original database\nCloser copies save a trip. They can also serve yesterday if nobody dates them."
     },
     "x-20270102-1900|threads": {
       "state": "created",
@@ -902,7 +902,7 @@
       "status": "scheduled",
       "due_at": "2027-01-02T19:00:00+00:00",
       "recorded_at": "2026-12-29T20:45:46+00:00",
-      "text": "How a pause before send protects a sales draft.\nThe AI agent can pull the name, the date and the next step from the thread. A person can still catch a wrong name or a promise the team cannot keep.\nThe pause looks slow on a demo. In a live inbox it is the step that stops a bad draft from leaving.\n\nWhere would this step fail first?"
+      "text": "Cloud regions are physical places with abstract names.\nA prompt can be answered in one region while the person who typed it sits in another. Distance adds wait.\nRules about where data may sit can also decide which region is allowed. The cloud is a map of buildings, not a single floating machine.\n\nDoes the answering region sit near the person who asked?"
     },
     "x-20270103-0830|threads": {
       "state": "created",
@@ -910,7 +910,7 @@
       "status": "scheduled",
       "due_at": "2027-01-03T08:30:00+00:00",
       "recorded_at": "2026-12-29T20:45:46+00:00",
-      "text": "An AI agent waiting on a slow reply should not guess the rest.\nSome of the wait is the model. Some of it is the network. Some of it is a busy server.\nA pause with a reason is better than a filled gap.\n\nWhere does this show up in a live inbox?"
+      "text": "Reasons a cached reply can be faster, ranked.\n1. The copy sits closer to the reader\n2. The original server is skipped\n3. Less network distance is needed\n4. The same request is not rebuilt\nSpeed is the gain. Staleness is the bill, unless the copy carries a date.\n\nIs the tool result visible before the next step?"
     }
   }
 }

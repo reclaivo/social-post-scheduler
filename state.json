@@ -803,10 +803,11 @@
     },
     "x-20261230-1530|x": {
       "state": "deleted",
-      "buffer_post_id": "6b32b63d26472f34b87a007b",
-      "status": "deleted",
+      "buffer_post_id": "6b34d04a816c717eb7922180",
+      "status": "scheduled",
       "due_at": "2026-12-30T15:30:00+00:00",
-      "recorded_at": "2026-12-28T19:19:25+00:00"
+      "recorded_at": "2026-12-28T19:19:25+00:00",
+      "text": "Four checks before an AI agent sends anything on its own.\n1. Can a person read the draft in ten seconds?\n2. Does it stop when data is missing?\n3. Is every action logged?\n4. Can you undo the last ten actions at once?\nOne \"no\" means it is not ready yet."
     },
     "x-20261230-1800|x": {
       "state": "created",
@@ -825,9 +826,9 @@
       "text": "How retrieval puts notes in front of an AI agent.\nThe system searches a store of documents, picks the passages that match the question, and pastes those passages into the prompt. The agent then writes from that packet, not from memory alone.\nIf the search misses the right page, the answer can still sound sure. Check that the quoted passage actually contains the claim.\n\nDoes the quoted passage actually contain the claim you plan to reuse?"
     },
     "x-20270101-1900|threads": {
-      "state": "created",
+      "state": "deleted",
       "buffer_post_id": "6b32b63e342c77b88149ce5e",
-      "status": "scheduled",
+      "status": "deleted",
       "due_at": "2027-01-01T19:00:00+00:00",
       "recorded_at": "2026-12-28T19:19:26+00:00",
       "text": "Most people think fluent prose is a checked fact.\nThe model continues text in a likely way. Likely is not the same as sourced. A date, a figure, or a name still needs a page behind it.\nPolish is a writing skill. Accuracy is a separate check."
@@ -857,57 +858,57 @@
       "text": "A failed tool call changes the next agent step.\n1. The runtime records the error or empty result.\n2. That result enters the agent state.\n3. The model sees the failure next turn.\n4. A retry runs only if the step is safe to repeat.\nA write that already landed must not go out twice."
     },
     "x-20270101-1800|x": {
-      "state": "created",
+      "state": "deleted",
       "buffer_post_id": "6b32cbd0bea326270004d360",
-      "status": "scheduled",
+      "status": "deleted",
       "due_at": "2027-01-01T18:00:00+00:00",
       "recorded_at": "2026-12-28T20:51:28+00:00",
       "text": "Inference is the moment the model answers.\nTraining already stored the weights. The prompt arrives, the model predicts tokens, and the reply comes back.\nA fact from this morning is unknown unless the prompt or a retrieved note carries it."
     },
     "x-20270102-0900|x": {
-      "state": "created",
+      "state": "deleted",
       "buffer_post_id": "6b33afbe816c717eb71a1c33",
-      "status": "scheduled",
+      "status": "deleted",
       "due_at": "2027-01-02T09:00:00+00:00",
       "recorded_at": "2026-12-29T13:03:58+00:00",
       "text": "How a retry differs from a second fresh run.\nA retry repeats the same step after a timeout or a temporary error. The input should be the same, and the step should be safe to run twice.\nIf the first attempt already wrote the record, a blind retry can write it again."
     },
     "x-20270102-0830|threads": {
-      "state": "created",
+      "state": "deleted",
       "buffer_post_id": "6b33afbff825697b223bd553",
-      "status": "scheduled",
+      "status": "deleted",
       "due_at": "2027-01-02T08:30:00+00:00",
       "recorded_at": "2026-12-29T13:03:59+00:00",
       "text": "Read a model card with these four looks.\n1. What job the model was built for.\n2. Which languages and data it saw.\n3. Where the authors say it fails.\n4. Which tests they actually ran.\nA card that skips the failures is a brochure, not a brief.\n\nWhich failure on that card would change whether you use the model?"
     },
     "x-20270102-1800|x": {
-      "state": "created",
+      "state": "deleted",
       "buffer_post_id": "6b341bfa2a68e87cc6841efb",
-      "status": "scheduled",
+      "status": "deleted",
       "due_at": "2027-01-02T18:00:00+00:00",
       "recorded_at": "2026-12-29T20:45:46+00:00",
       "text": "Use AI to mark a practice answer, then mark it yourself.\nAsk for the weak step in your working, not a polished rewrite. Open the textbook and see whether that weak step is real.\nIf you cannot defend your line against the source, you have found the gap."
     },
     "x-20270103-0900|x": {
-      "state": "created",
+      "state": "deleted",
       "buffer_post_id": "6b341bfa131484acae291bc3",
-      "status": "scheduled",
+      "status": "deleted",
       "due_at": "2027-01-03T09:00:00+00:00",
       "recorded_at": "2026-12-29T20:45:46+00:00",
       "text": "Reasons a cached reply can feel faster, ranked.\n1. The answer sits closer to the reader\n2. The model skips a repeat calculation\n3. The network hop is shorter\n4. The page reuses a stored fragment\nThe criterion is skipped work. Speed counts only while the copy still matches."
     },
     "x-20270102-1900|threads": {
-      "state": "created",
+      "state": "deleted",
       "buffer_post_id": "6b341bfaf825697b226d81da",
-      "status": "scheduled",
+      "status": "deleted",
       "due_at": "2027-01-02T19:00:00+00:00",
       "recorded_at": "2026-12-29T20:45:46+00:00",
       "text": "Places an automation can stall, ranked by where the wait sits.\n1. The trigger never arrived\n2. The queue held the job behind older work\n3. A tool call waited and then timed out\n4. The agent loop hit its step limit\nThe criterion is where the run stopped moving. The model is only one of those places.\n\nWhich of those four stalls would leave the least trace in the log?"
     },
     "x-20270103-0830|threads": {
-      "state": "created",
+      "state": "deleted",
       "buffer_post_id": "6b341bfa2a68e87cc6841efd",
-      "status": "scheduled",
+      "status": "deleted",
       "due_at": "2027-01-03T08:30:00+00:00",
       "recorded_at": "2026-12-29T20:45:46+00:00",
       "text": "Many people expect an AI agent to remember the last run.\nUsually each run starts blank. Memory appears only when the builder saves state and feeds it back in.\nWhat looks like memory is often a file the agent reads first."

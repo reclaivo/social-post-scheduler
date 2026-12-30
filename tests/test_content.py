@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import topup  # noqa: E402
 
-KEEP = {"x-20261230-0830", "x-20261230-0900", "x-20261230-1530"}
+KEEP = {"x-20261230-0830", "x-20261230-0900", "x-20261230-1530", "x-20261230-1800"}
 
 
 class ContentRuleTests(unittest.TestCase):
@@ -25,6 +25,8 @@ class ContentRuleTests(unittest.TestCase):
         self.assertFalse(topup.content_ok("See https://example.com for the AI agent notes."))
         self.assertFalse(topup.content_ok("I think an AI agent should send the draft."))
         self.assertFalse(topup.content_ok("Easiest first. Which would you start with?"))
+        self.assertFalse(topup.content_ok("An AI agent can save time on a repeated job."))
+        self.assertFalse(topup.content_ok("Automation raises productivity for a small team."))
 
     def test_plain_ai_post_passes(self):
         self.assertTrue(topup.content_ok(

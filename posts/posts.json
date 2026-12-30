@@ -714,7 +714,7 @@
     {
       "id": "x-20261231-0830",
       "at": "2026-12-31T08:30+00:00",
-      "text": "Give an AI agent a narrow job before you give it a wide one.\n1. Name the one record it may change.\n2. List the fields it must never invent.\n3. Say who reads the draft before anything is sent.\n4. Keep a way to undo the last write.\nA narrow job is easier to check, and the first mistakes stay small.\n\nWhich of those four limits would you set before the first live write?",
+      "text": "An AI agent picks one action, reads the result, then picks again.\n1. The goal and the notes so far go into the prompt.\n2. The model chooses a tool or a reply.\n3. The tool result is added to the state.\n4. The loop stops at a step limit if the job never finishes.\nWithout that limit, a useless tool result can keep the run going.\n\nWhich step in that loop would you log first?",
       "channels": [
         "threads"
       ],
@@ -739,7 +739,7 @@
     {
       "id": "x-20261231-1800",
       "at": "2026-12-31T18:00+00:00",
-      "text": "AI agent jobs ranked by how easy a person can check them.\n1. Sort emails into folders\n2. Pull dates from meeting notes\n3. Draft a reply for review\n4. Change a live CRM field\nThe criterion is check time. A folder takes seconds. A live write needs a before and after.",
+      "text": "Agent loop exits ranked by what ends the run.\n1. The model writes a final reply\n2. A usable tool result meets the goal\n3. A missing field stops the run\n4. The step limit is reached\nThe criterion is what the runtime can observe. A step limit stops a loop that cannot finish.",
       "channels": [
         "x"
       ]
@@ -774,7 +774,7 @@
     {
       "id": "x-20270101-0900",
       "at": "2027-01-01T09:00+00:00",
-      "text": "Stop an AI agent before it writes if any of these fail.\n1. The source record is present.\n2. Every required field has a value.\n3. The draft names the record it will change.\n4. A person can see the old value and the new one.\nA missing field is a reason to pause.",
+      "text": "A failed tool call changes the next agent step.\n1. The runtime records the error or empty result.\n2. That result enters the agent state.\n3. The model sees the failure next turn.\n4. A retry runs only if the step is safe to repeat.\nA write that already landed must not go out twice.",
       "channels": [
         "x"
       ]
@@ -782,7 +782,7 @@
     {
       "id": "x-20270101-1530",
       "at": "2027-01-01T15:30+00:00",
-      "text": "It is easy to assume an AI agent that never stops is the helpful one.\nA stop on a blank date keeps the error visible. A guessed value hides the gap.\nThe useful agent knows when the facts are not there.",
+      "text": "It is easy to assume an AI agent plans the whole job before it starts.\nMost agents react one step at a time. They read the goal, pick an action, look at the result, then pick again.\nA bad tool result early on can send the later steps down the wrong path.",
       "channels": [
         "x"
       ]
@@ -807,7 +807,7 @@
     {
       "id": "x-20270101-2130",
       "at": "2027-01-01T21:30+00:00",
-      "text": "Every AI agent needs a finish line before it starts.\nTell it which record should look different when the job is done. Then read that record, not only the success note.\nA green status can appear while the destination still holds the old value.",
+      "text": "An automation trigger is an event, not a decision.\nA webhook arrives, a queue message appears, or a clock fires. The automation then reads the payload and passes named fields to the next step.\nIf a field is missing from that payload, the later step has nothing real to work with.",
       "channels": [
         "threads"
       ],
@@ -825,7 +825,7 @@
     {
       "id": "x-20270102-0900",
       "at": "2027-01-02T09:00+00:00",
-      "text": "How a dry run protects a live automation.\nThe agent walks the same steps and writes nothing. A person reads the draft actions and the records they would touch.\nIf the dry run picks the wrong record, the live path is not ready.",
+      "text": "How a retry differs from a second fresh run.\nA retry repeats the same step after a timeout or a temporary error. The input should be the same, and the step should be safe to run twice.\nIf the first attempt already wrote the record, a blind retry can write it again.",
       "channels": [
         "x"
       ]
@@ -849,7 +849,7 @@
     {
       "id": "x-20270102-1900",
       "at": "2027-01-02T19:00+00:00",
-      "text": "Access for a new AI agent, ranked from safer to wider.\n1. Read one queue and suggest a label\n2. Draft a reply and wait\n3. Write one named field after a check\n4. Send messages with no review\nThe criterion is blast radius. A suggestion can be ignored. A sent message has already left.\n\nWhich of those four steps would still be safe if the agent were wrong today?",
+      "text": "Places an automation can stall, ranked by where the wait sits.\n1. The trigger never arrived\n2. The queue held the job behind older work\n3. A tool call waited and then timed out\n4. The agent loop hit its step limit\nThe criterion is where the run stopped moving. The model is only one of those places.\n\nWhich of those four stalls would leave the least trace in the log?",
       "channels": [
         "threads"
       ],
@@ -867,7 +867,7 @@
     {
       "id": "x-20270103-0830",
       "at": "2027-01-03T08:30+00:00",
-      "text": "Many people expect more access to make an AI agent more useful on day one.\nRead access plus a clear suggestion already saves time. Write access can wait until those suggestions stay accurate for a week.\nWider rights do not fix a vague job. They only make the first mistake larger.",
+      "text": "Many people expect an AI agent to remember the last run.\nUsually each run starts blank. Memory appears only when the builder saves state and feeds it back in.\nWhat looks like memory is often a file the agent reads first.",
       "channels": [
         "threads"
       ],
@@ -892,7 +892,7 @@
     {
       "id": "x-20270103-1800",
       "at": "2027-01-03T18:00+00:00",
-      "text": "How should an AI agent hand off unfinished work?\nIt stops, lists the facts it gathered, and names the missing piece. A person then picks up from that list.\nA silent stop forces the next person to rebuild the work from scratch.",
+      "text": "How agent state carries from one step to the next.\nThe runtime stores the goal, the tool results, and the notes from earlier turns. The next model call reads that state and chooses again.\nIf a tool result never enters the state, the next step cannot use it.",
       "channels": [
         "x"
       ]
@@ -960,7 +960,7 @@
     {
       "id": "x-20270104-2130",
       "at": "2027-01-04T21:30+00:00",
-      "text": "Give every live automation a named owner.\nSomeone checks the log on Friday. Someone knows how to pause the job. Someone answers when the path breaks at 18:00.\nA flow with no owner becomes a mystery the first time it fails.\n\nWho answers when that path breaks at 18:00?",
+      "text": "A webhook delivers a payload, then the automation starts.\nThe sender posts an event. The receiver checks the payload, acknowledges it, and queues the work. The model, if there is one, runs after that handoff.\nA webhook that is handled twice can start the same job twice unless the receiver records the event id.\n\nWhat happens if the same webhook event arrives a second time?",
       "channels": [
         "threads"
       ],
@@ -986,7 +986,7 @@
     {
       "id": "x-20270105-1530",
       "at": "2027-01-05T15:30+00:00",
-      "text": "Weekly checks for a live AI agent, ranked by payoff.\n1. Read five random drafts\n2. Count how often a person rewrote them\n3. Look at every stop and error\n4. Confirm the undo path still works\nThe criterion is how soon a silent miss would show up.",
+      "text": "Agent stop reasons ranked by how clearly the log can show them.\n1. The model wrote a final answer\n2. A guardrail blocked the next action\n3. A tool returned an error\n4. The step limit cut the loop\nThe criterion is how specific the reason is. A timeout says less than a named error.",
       "channels": [
         "x"
       ]
@@ -1002,7 +1002,7 @@
     {
       "id": "x-20270105-1900",
       "at": "2027-01-05T19:00+00:00",
-      "text": "Before an AI agent gets write access, it can already do these.\n1. Suggest the next label.\n2. Draft the reply.\n3. Flag the missing field.\n4. Show the record it would change.\nSuggestions teach the team where the agent is weak, while the live data stays still.",
+      "text": "A queue sits between the trigger and the worker.\n1. The trigger writes a job onto the queue.\n2. A worker takes one job at a time.\n3. The worker records success or failure.\n4. A failed job can return to the queue for a retry.\nIf two workers take the same job, the write can happen twice.",
       "channels": [
         "threads"
       ],
@@ -1020,7 +1020,7 @@
     {
       "id": "x-20270106-0830",
       "at": "2027-01-06T08:30+00:00",
-      "text": "Pilot scopes for an AI agent, ranked from narrow to wide.\n1. One inbox and one label\n2. One team and one draft type\n3. One department with a daily review\n4. Every queue with write access\nThe criterion is how far a mistake can spread. Start where a person can still read every draft.\n\nCould a person still read every draft at the widest scope on that list?",
+      "text": "Tool failures ranked by what the agent can do next.\n1. A timeout with no result\n2. An error message the model can read\n3. An empty field where a value was required\n4. A success reply that wrote the wrong record\nThe criterion is how clearly the result says what happened. A wrong success is harder to spot than a timeout.\n\nWhich of those four results would be hardest for the next loop to notice?",
       "channels": [
         "threads"
       ],
@@ -1037,7 +1037,7 @@
     {
       "id": "x-20270106-1530",
       "at": "2027-01-06T15:30+00:00",
-      "text": "Most people think prompt libraries prove a mature AI setup.\nFifty unused prompts do not make an agent more reliable. A short set the team uses is easier to keep consistent.\nRetire the prompts nobody opens.",
+      "text": "Many people expect standing briefs to match the latest prompt.\nThe brief holds the lasting rules. The prompt holds this turn. The model sees both, and a missing rule in the brief changes the next action.",
       "channels": [
         "x"
       ]
@@ -1053,7 +1053,7 @@
     {
       "id": "x-20270106-1900",
       "at": "2027-01-06T19:00+00:00",
-      "text": "A dry run is a rehearsal.\nThe agent reads the live records and writes a plan. Nothing in the destination changes. A person then accepts or rejects that plan.\nSkip the rehearsal and the first live write becomes the test.\n\nWould a skipped rehearsal make the first live write the real test?",
+      "text": "A dry run executes the agent loop and writes nothing to the destination.\nThe tools may still be called in read mode. The planned writes stay in the log. The live records stay as they were.\nThe difference is the write step, not the thinking step.\n\nDoes the dry run still call the read tools, or does it skip them?",
       "channels": [
         "threads"
       ],
@@ -1080,7 +1080,7 @@
     {
       "id": "x-20270107-0900",
       "at": "2027-01-07T09:00+00:00",
-      "text": "Pause a live automation when any of these is true.\n1. The error rate jumped today.\n2. A required field arrived blank.\n3. The destination record did not change.\n4. Nobody can name the owner this week.\nA pause is cheaper than a day of silent wrong writes.",
+      "text": "Idempotent writes let a retry land safely.\n1. Check if the record already has the new value.\n2. If it does, stop without writing again.\n3. If it does not, write once and record the id.\n4. A second arrival of that job changes nothing.\nWithout that check, a retry writes again.",
       "channels": [
         "x"
       ]
@@ -1096,7 +1096,7 @@
     {
       "id": "x-20270107-1800",
       "at": "2027-01-07T18:00+00:00",
-      "text": "Edit rate is a plain measure of an agent draft.\nIf a person rewrites most of the text, the agent is not saving the time it claims. Track rewrites for a week before you widen the job.\nThe awkward drafts matter more than the easy ones.",
+      "text": "An agent can stall when the tool result never answers the goal.\nThe model calls the tool, reads a vague reply, and calls again because the job still looks unfinished. The step limit is what ends that loop.\nThe repeated call is a symptom of a result the model could not use.",
       "channels": [
         "x"
       ]
@@ -1131,7 +1131,7 @@
     {
       "id": "x-20270108-0900",
       "at": "2027-01-08T09:00+00:00",
-      "text": "A common myth says every visible tool belongs in the agent kit.\nEach extra tool adds a new way to fail. Give the agent the tools the job needs.\nA smaller tool list is easier to log, test, and control.",
+      "text": "A common myth says the model itself runs the tool.\nThe model only chooses the tool name and the inputs. The runtime makes the call, waits, and puts the result back into the state.\nIf the runtime hides that result, the next choice is a guess.",
       "channels": [
         "x"
       ]
@@ -1147,7 +1147,7 @@
     {
       "id": "x-20270108-1800",
       "at": "2027-01-08T18:00+00:00",
-      "text": "Before you widen an agent pilot, confirm these four things.\n1. A person still reads sample drafts daily.\n2. The stop rules fired once and were right.\n3. The log shows inputs, results, and writes.\n4. Undo restored a test record cleanly.\nWiden only after the narrow job stays quiet.",
+      "text": "Guardrails as code sit outside the model.\n1. Check the tool name against an allow list.\n2. Check the inputs before the call.\n3. Block a write that breaks a stated rule.\n4. Record the block as the stop reason.\nThe model can propose the action. The code decides whether it runs.",
       "channels": [
         "x"
       ]
@@ -1182,7 +1182,7 @@
     {
       "id": "x-20270109-0900",
       "at": "2027-01-09T09:00+00:00",
-      "text": "Agent failures ranked by how hard they are to unwind.\n1. A wrong internal label\n2. A draft with a missing date\n3. A stored field overwritten\n4. A message already sent\nThe criterion is unwind time. A sent message has already left.",
+      "text": "Agent loop failures ranked by when they appear.\n1. The trigger payload is incomplete\n2. The first tool call returns an error\n3. A later step reads stale state\n4. The step limit ends an unfinished loop\nThe criterion is how early the run leaves the path.",
       "channels": [
         "x"
       ]
@@ -1224,7 +1224,7 @@
     {
       "id": "x-20270110-0830",
       "at": "2027-01-10T08:30+00:00",
-      "text": "Many people expect day one write access to be the real start of an AI agent.\nA week of suggestions, checked by a person, teaches more than a silent first write. The misses stay visible, and the live records stay still.\nStart with drafts. Earn the write.",
+      "text": "Many people expect planning and reacting to be the same agent mode.\nA planner writes a list of steps first, then follows it. A reacting agent chooses one step, reads the result, and chooses again.\nA plan goes stale as soon as a tool result differs from the expected one.",
       "channels": [
         "threads"
       ],
@@ -1257,7 +1257,7 @@
     {
       "id": "x-20270110-1900",
       "at": "2027-01-10T19:00+00:00",
-      "text": "Judge a batch of AI agent replies with these checks.\n1. Did each prompt get its own answer?\n2. Did a slow prompt hold up the rest?\n3. Did quality drop when the batch grew?\n4. Did the log keep each prompt separate?\nBatching saves GPU time. It should not mix two customers' facts.",
+      "text": "Judge a batch of AI agent replies with these checks.\n1. Did each prompt get its own answer?\n2. Did a slow prompt hold up the rest?\n3. Did quality drop when the batch grew?\n4. Did the log keep each prompt separate?\nBatching raises throughput. It should not mix two customers' facts.",
       "channels": [
         "threads"
       ],
@@ -1317,7 +1317,7 @@
     {
       "id": "x-20270111-2130",
       "at": "2027-01-11T21:30+00:00",
-      "text": "Most people think automations can run with no owner.\nSomeone has to read the Friday log, pause the job, and answer when the path breaks. Without that person, the first failure becomes a rumour.\nName the owner in the same place you name the job.",
+      "text": "Many people expect triggers and workers to be the same process.\nThe trigger only places the job. A worker later picks it up, runs the steps, and writes the result. If the worker dies mid job, the queue still holds the unfinished item.",
       "channels": [
         "threads"
       ],
@@ -1335,7 +1335,7 @@
     {
       "id": "x-20270112-0900",
       "at": "2027-01-12T09:00+00:00",
-      "text": "Checks before an AI agent calls a tool.\n1. Is this tool on the allowed list?\n2. Are the inputs complete?\n3. Will the result be shown before any write?\n4. Can a person undo the write?\nA tool call with hidden inputs is a guess with extra steps.",
+      "text": "A tool call has four parts the runtime can record.\n1. The tool name the model chose.\n2. The inputs it sent.\n3. The result or error that came back.\n4. The next action chosen after that result.\nThe model never sees a result the runtime failed to store.",
       "channels": [
         "x"
       ]
@@ -1359,7 +1359,7 @@
     {
       "id": "x-20270112-1900",
       "at": "2027-01-12T19:00+00:00",
-      "text": "How batching lets a server answer several prompts together.\nThe GPU works on a group of requests in one pass. Throughput rises. A single prompt may wait a little longer for the group to fill.\nWatch both numbers. A busy server can look efficient and still feel slow to one person.",
+      "text": "How batching lets a server answer several prompts together.\nThe GPU works on a group of requests in one pass. Throughput rises. A single prompt may wait a little longer for the group to fill.\nWatch both numbers. A busy server can still feel slow to one person.",
       "channels": [
         "threads"
       ],
@@ -1368,7 +1368,7 @@
     {
       "id": "x-20270112-2130",
       "at": "2027-01-12T21:30+00:00",
-      "text": "Undo belongs beside write access.\nIf an AI agent can change a live field, a person must be able to restore the last ten writes in one step. Practise that restore before the first real write.\nWrite access without undo is a one way door.\n\nHave you restored the last ten writes in one practice step?",
+      "text": "Idempotency means the same job can arrive twice and still change the record once.\nThe worker looks for a job id it has already finished. If that id is present, it returns the old result and writes nothing new.\nA retry is safe only when the step can recognise its own earlier success.\n\nHave you seen a retry write the same record a second time?",
       "channels": [
         "threads"
       ],
@@ -1377,7 +1377,7 @@
     {
       "id": "x-20270113-0830",
       "at": "2027-01-13T08:30+00:00",
-      "text": "Agent starts ranked from safer to bolder.\n1. Read and suggest\n2. Draft and wait\n3. Write after a person confirms\n4. Write and send alone\nThe criterion is how much a person still sees before the change lands. Bold can wait until the safer steps stay accurate.",
+      "text": "Automation triggers ranked by how the job starts.\n1. A clock fires on a schedule\n2. A webhook delivers an event\n3. A queue message becomes visible\n4. A person starts the run by hand\nThe criterion is what wakes the worker. The later steps still depend on the payload that arrived with the trigger.",
       "channels": [
         "threads"
       ],
@@ -1394,7 +1394,7 @@
     {
       "id": "x-20270113-1530",
       "at": "2027-01-13T15:30+00:00",
-      "text": "Access an AI agent should receive, ranked from safer to wider.\n1. Read one named queue\n2. Draft into a holding folder\n3. Write one field after review\n4. Send with no human step\nThe criterion is blast radius. Wider access should follow a week of clean drafts.",
+      "text": "Agent memory sources ranked by how long they last.\n1. The current turn in the prompt\n2. Tool results stored for this run\n3. A notes file read at the start\n4. A row from an earlier run\nThe criterion is how long the fact survives. A fact held only in this turn vanishes at the end.",
       "channels": [
         "x"
       ]
@@ -1419,7 +1419,7 @@
     {
       "id": "x-20270113-2130",
       "at": "2027-01-13T21:30+00:00",
-      "text": "A live automation needs a way to switch it off.\n1. Name the switch and who can use it.\n2. Test the switch on a quiet morning.\n3. Confirm queued jobs stop as well.\n4. Write down how to turn it back on.\nA pause that nobody has practised is a hope, not a control.\n\nHas anyone practised that off switch this month?",
+      "text": "A step limit ends an agent loop that cannot finish.\n1. The runtime counts each model turn.\n2. Each tool call adds to that count.\n3. At the limit, the loop stops even if the goal is unmet.\n4. The log records the limit as the stop reason.\nWithout the limit, a useless tool result can keep the same call repeating.\n\nWhat stop reason does the log show when that limit is hit?",
       "channels": [
         "threads"
       ],
@@ -1470,7 +1470,7 @@
     {
       "id": "x-20270114-2130",
       "at": "2027-01-14T21:30+00:00",
-      "text": "Failure costs for an AI agent, ranked by how public they become.\n1. A wrong draft nobody sent\n2. A wrong internal field\n3. A wrong note in a shared CRM\n4. A wrong message to a customer\nThe criterion is how many people see the miss. Keep the first pilots on the quiet end of that list.\n\nWhich miss on that list would the customer see first?",
+      "text": "Retry delays ranked by how long the worker waits.\n1. Retry at once after a brief network blip\n2. Wait a few seconds and try again\n3. Wait longer after repeated failures\n4. Stop and leave the job for a person\nThe criterion is how long the worker pauses. Waiting longer helps when the far side is overloaded, and it does nothing if the input itself is wrong.\n\nWhich of those waits would you use after a timeout rather than a bad input?",
       "channels": [
         "threads"
       ],
@@ -1488,7 +1488,7 @@
     {
       "id": "x-20270115-0900",
       "at": "2027-01-15T09:00+00:00",
-      "text": "Hold an AI agent to these checks before it files anything.\n1. Can a person see the suggested folder quickly?\n2. Does it stop when the label is unclear?\n3. Is every move logged?\n4. Can you undo the last batch of moves?\nOne no means the agent should suggest, not file.",
+      "text": "A webhook receiver does two separate jobs.\n1. It checks that the payload is readable.\n2. It stores the event id.\n3. It acknowledges the sender.\n4. It queues the real work for a worker.\nThe sender can get a success reply before the worker has even started.",
       "channels": [
         "x"
       ]
@@ -1504,7 +1504,7 @@
     {
       "id": "x-20270115-1800",
       "at": "2027-01-15T18:00+00:00",
-      "text": "Rehearse an AI agent with last week's real rows.\nUse the awkward rows, not only the tidy ones. Count the stops, the guesses, and the drafts a person rewrote.\nA clean run on perfect sample data tells you little about Monday morning.",
+      "text": "Planning writes the steps before any tool runs. Reacting chooses the next step after each result.\nA planner stays on a stable path. A reacting agent can change course when a tool returns something unexpected.\nMost agent loops react, even when the goal sounds like a plan.",
       "channels": [
         "x"
       ]
@@ -1530,7 +1530,7 @@
     {
       "id": "x-20270116-0830",
       "at": "2027-01-16T08:30+00:00",
-      "text": "Suggestions already save time.\nAn AI agent can label the queue, draft the reply, and flag the blank field while a person still presses send. Write access can wait.\nThe first week should show where the agent is useful and where it is confidently wrong.\n\nWhere did the agent look confidently wrong in the first week?",
+      "text": "Agent memory is state the next turn can read.\nThe current run keeps tool results in a scratch store. A later run sees none of that unless something writes the notes out and loads them again.\nYesterday's work is gone unless that save and load actually happened.\n\nWhere does this agent keep a fact that must survive until tomorrow?",
       "channels": [
         "threads"
       ],
@@ -1563,7 +1563,7 @@
     {
       "id": "x-20270116-1900",
       "at": "2027-01-16T19:00+00:00",
-      "text": "Jobs to give an AI agent first, ranked by check time.\n1. Sort emails into folders\n2. Extract tasks from meeting notes\n3. Draft a sales reply\n4. Update a CRM record\nThe criterion is how long a person needs to confirm the result. Start with the jobs that take seconds to check.\n\nWhich of those four jobs could you confirm in under a minute?",
+      "text": "Queue delays ranked by where the job waits.\n1. Behind older jobs already in the queue\n2. While no worker is free\n3. During a retry wait after a failure\n4. Inside a tool call that has not returned\nThe criterion is where the clock is spent. A slow model is only one of those waits.\n\nWhich of those waits would a step limit fail to catch?",
       "channels": [
         "threads"
       ],
@@ -1572,7 +1572,7 @@
     {
       "id": "x-20270116-2130",
       "at": "2027-01-16T21:30+00:00",
-      "text": "Most people think day one filing puts an AI agent further ahead.\nA week of suggested labels, checked by a person, shows the miss rate while the files stay put. Silent moves hide the errors until the wrong item is buried.\nSuggest first. File after the suggestions stay clean.",
+      "text": "Many people expect agent loops to end when the model feels finished.\nThe runtime ends the loop when the model writes a final reply, a guardrail blocks the next action, or the step limit is reached.\nA model that keeps calling tools has not ended the loop. The runtime has simply not stopped it yet.",
       "channels": [
         "threads"
       ],
@@ -1581,7 +1581,7 @@
     {
       "id": "x-20270117-0830",
       "at": "2027-01-17T08:30+00:00",
-      "text": "Keep write access for an AI agent narrow with these four rules.\n1. One named field, not the whole record.\n2. One queue, not every queue.\n3. A person confirms the first fifty writes.\n4. Undo is tested before the first live write.\nNarrow rights make the first mistakes cheap.",
+      "text": "A guardrail check runs before the tool call leaves the runtime.\n1. The tool name must be on the allow list.\n2. The inputs must match the expected shape.\n3. A write must name the record it will change.\n4. A failed check stops the call and writes the reason.\nThe model proposed the action. The guardrail decided whether it ran.",
       "channels": [
         "threads"
       ],
@@ -1692,7 +1692,7 @@
     {
       "id": "x-20270119-0900",
       "at": "2027-01-19T09:00+00:00",
-      "text": "Weekly agent reviews ranked by payoff.\n1. Sample rewritten drafts\n2. Read every stop reason\n3. Confirm undo still works\n4. Check that the owner still has time\nThe criterion is how soon a silent miss would appear.",
+      "text": "Stop reasons ranked by how much they tell the next run.\n1. Final reply written\n2. Guardrail blocked the action\n3. Tool error recorded\n4. Step limit reached\nThe criterion is how clearly the reason names the cause. A step limit says the loop ran long, not which result caused it.",
       "channels": [
         "x"
       ]
@@ -1700,7 +1700,7 @@
     {
       "id": "x-20270119-1530",
       "at": "2027-01-19T15:30+00:00",
-      "text": "Most people think wider access makes an AI agent more useful on day one.\nSuggestions already save time. Write access can wait until those suggestions stay accurate.\nThe blast radius stays smaller while the team is still learning the job.",
+      "text": "Most people think retries are always safe.\nA retry is safe when the step can run twice and still leave one result. A write that already succeeded is not safe to repeat unless the step checks for that earlier success.\nThe second attempt must recognise the first one.",
       "channels": [
         "x"
       ]

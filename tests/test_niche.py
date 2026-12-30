@@ -43,6 +43,9 @@ class NicheGuardTests(unittest.TestCase):
         self.assertTrue(topup.niche_ok(
             "Caching keeps a copy of a file closer to the person who asked for it."
         ))
+        self.assertTrue(topup.niche_ok(
+            "A webhook stores the event id before a worker picks the job off the queue."
+        ))
 
     def test_off_topic_subjects_are_rejected_even_when_ai_is_mentioned(self):
         self.assertFalse(topup.niche_ok(

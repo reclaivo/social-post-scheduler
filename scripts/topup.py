@@ -25,14 +25,16 @@ Duplicate safety:
   * the x channel is skipped when the post's Europe/London time is at or after
     x_cutoff_hour_london (default 16:00). Threads still gets every slot. Evening
     posts stay in posts.json for Threads and the X Community workflow,
-  * a future post is skipped if it is off niche. The niche is AI automation,
-    AI agents, AI agencies, AI itself, general tech such as LLMs, tokens,
-    context windows, data centres, GPUs, caching, APIs, cloud and chips,
-    and using AI to become smarter: learning faster, studying, testing
-    yourself, thinking more clearly, and checking an AI answer against
-    sources. About 12% of posts sit in that last share.
+  * a future post is skipped if it is off niche. The niche is how AI agents
+    and automation work, general tech such as LLMs, tokens, context windows,
+    data centres, GPUs, caching, APIs, cloud and chips, and using AI to
+    become smarter: learning faster, studying, testing yourself, thinking
+    more clearly, and checking an AI answer against sources. About 55% of
+    posts explain agent and automation mechanics, about 33% explain how AI
+    and tech work, and about 12% sit in the become smarter share.
     Refund, return, form, receptionist, booking, delivery and travel topics
-    are blocked even when AI is mentioned,
+    are blocked even when AI is mentioned. Posts about saving time,
+    efficiency, productivity, or why to automate are also skipped,
   * a future post is also skipped if it breaks the content rules: save worthy
     checklists or how it works explainers, about 1 in 3 posts ending on a
     question, myth versus fact used sometimes, formats rotated so the same
@@ -75,7 +77,7 @@ THREADS_TOPIC_MAX = 50
 LONDON = ZoneInfo("Europe/London")
 # First London clock hour that is NOT sent to the x channel. 16 keeps 15:30 and skips 16:00.
 DEFAULT_X_CUTOFF_HOUR_LONDON = 16
-# Niche: AI automation, AI agents, AI agencies, AI itself, general tech,
+# Niche: how AI agents and automation work, general tech,
 # and using AI to become smarter (learning, studying, testing yourself).
 NICHE_RE = re.compile(
     r"\b(ai|agents?|automation|automations|n8n|zapier|pipedream|activepieces|"
@@ -83,6 +85,7 @@ NICHE_RE = re.compile(
     r"gpus?|cpus?|chips?|caches?|caching|cached|apis?|cloud|"
     r"data centres?|data centers?|servers?|context windows?|"
     r"neural|inference|datasets?|embeddings?|latency|"
+    r"webhooks?|queues?|retries|retry|idempoten(?:t|cy)|guardrails?|"
     r"learn(?:ing)?|study(?:ing)?|revise|revision|quiz|"
     r"sources?|thinking)\b",
     re.IGNORECASE,
@@ -213,7 +216,10 @@ def niche_ok(text):
 CONTENT_BLOCK_RE = re.compile(
     r"(let me explain|\bhaha+\b|https?://|www\.|"
     r"\b(my view|i think|i would|i prefer|i like)\b|"
-    r"which would you start with\?)",
+    r"which would you start with\?|"
+    r"\b(save time|saves time|saving time|saved time|"
+    r"efficiency|efficient|productivity|productive|"
+    r"why you should automate|why automate)\b)",
     re.IGNORECASE,
 )
 

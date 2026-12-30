@@ -48,7 +48,8 @@ Rules:
 - Myth versus fact openers are used sometimes, for factual tension only. Never claim personal views.
 - Rotate formats so the same format does not repeat on consecutive slots on the same platform: checklist, short explainer, myth versus fact, ranking, plain observation. Rankings stay occasional, roughly 1 in 6.
 - Never use "Let me explain.", "haha", links, hashtags, or personal views. Tag a company account only when the post explains that company's technology.
-- Keep text within 280 characters for X and 500 for Threads. Longer posts are skipped and logged. The top-up script skips a future post that breaks these content rules.
+- Every closing question must be unique and specific to that post. No first line may share its first four words with another unpublished post. No topic should repeat within 3 days.
+- Keep text within 280 characters for X and 500 for Threads. Longer posts are skipped and logged. The top-up script skips a future post that breaks these content rules, including a duplicate closing line or a duplicate first four words.
 - Add posts at least a few hours before their time. A post is never scheduled if its time has passed or is under 10 minutes away.
 - Posts already scheduled in Buffer by hand (for example the 1:00 PM main posts) are left alone. If the same text is already in Buffer, it is not added again.
 

@@ -58,6 +58,18 @@ class ContentRuleTests(unittest.TestCase):
                     f"{channel} {left['id']} and {right['id']}",
                 )
 
+        self.assertEqual(topup.uniqueness_failures(planned, now), set())
+
+    def test_duplicate_openers_and_closers_are_detected(self):
+        now = dt.datetime(2026, 12, 30, 3, 0, tzinfo=dt.timezone.utc)
+        posts = [
+            {"id": "a", "at": "2026-12-31T09:00+00:00", "text": "Tokens split a prompt into pieces.\n\nThe model then predicts the next piece."},
+            {"id": "b", "at": "2026-12-31T18:00+00:00", "text": "Tokens split a prompt into pieces.\n\nA different closing line sits here."},
+            {"id": "c", "at": "2027-01-01T09:00+00:00", "text": "Cooling keeps a GPU rack stable.\n\nThe model then predicts the next piece."},
+        ]
+        bad = topup.uniqueness_failures(posts, now)
+        self.assertEqual(bad, {"a", "b", "c"})
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

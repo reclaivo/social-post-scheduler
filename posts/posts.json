@@ -680,7 +680,7 @@
     {
       "id": "x-20261230-1530",
       "at": "2026-12-30T15:30+00:00",
-      "text": "Four checks before an AI agent sends anything alone.\n1. Can a person read the draft quickly?\n2. Does it stop when data is missing?\n3. Is every action logged?\n4. Can the last ten actions be undone?\nOne no means not ready.",
+      "text": "Four checks before an AI agent sends anything on its own.\n1. Can a person read the draft in ten seconds?\n2. Does it stop when data is missing?\n3. Is every action logged?\n4. Can you undo the last ten actions at once?\nOne \"no\" means it is not ready yet.",
       "channels": [
         "x"
       ]
@@ -688,7 +688,7 @@
     {
       "id": "x-20261230-1800",
       "at": "2026-12-30T18:00+00:00",
-      "text": "Most people think an AI agent is ready once the demo looks clean. Not really.\nLive mail has missing names and contacts that already exist twice.\nThe demo proves the happy path. It does not prove the stop path.",
+      "text": "Most people think a bigger context window means a better memory. Not really.\nThe model still rereads the whole window on every reply, and details in the middle often get less attention than the start and the end.\nLong chats drift for that reason.",
       "channels": [
         "x"
       ]
@@ -696,7 +696,7 @@
     {
       "id": "x-20261230-1900",
       "at": "2026-12-30T19:00+00:00",
-      "text": "A short checklist for the first live week of an AI agent.\n1. Read five actions at random each day.\n2. Count the jobs it stopped, and read why.\n3. Count the drafts a person rewrote.\n4. Confirm the pause switch still works.\nIf those four stay dull and clear, the agent is earning trust. If any one of them is a mystery, the agent is not ready to run wider.\n\nWhich of these checks is missing today?",
+      "text": "How a language model writes, one token at a time.\nThe prompt is split into pieces called tokens. Models such as those from @openai then score the likely next token, add it, and repeat until the answer ends.\nThere is no separate moment where the full paragraph appears at once. The fluent reply is a long chain of small predictions, which is why a tiny change in wording can send the chain down a different path.",
       "channels": [
         "threads"
       ],
@@ -705,7 +705,7 @@
     {
       "id": "x-20261230-2130",
       "at": "2026-12-30T21:30+00:00",
-      "text": "Most people think a bigger context window means the model remembers more. Not really. It rereads the whole window on every reply, and details buried in the middle often get less attention than the start and the end. That is why long chats slowly drift.\nThe window is a limit on what can be seen. It is not a promise that every line is used with equal care.\n\nWhich part of that myth still shows up in live use?",
+      "text": "Most people think training happens on every prompt. Not really.\nTraining adjusts the model over a large pile of text, often on many GPUs. Inference is the later moment when a prompt is answered with those saved weights.\nThe chat window only shows inference. The heavy run already happened.",
       "channels": [
         "threads"
       ],
@@ -714,7 +714,7 @@
     {
       "id": "x-20261231-0830",
       "at": "2026-12-31T08:30+00:00",
-      "text": "A short how it works list for tokens.\n1. The prompt is split into pieces.\n2. The model scores likely next pieces.\n3. One piece is added.\n4. The loop repeats until the answer ends.\nThat is the whole writing process. There is no separate moment where the full paragraph appears at once.\n\nWhat would the stop message need to name?",
+      "text": "How retrieval changes an answer before the model writes.\nInstead of relying only on patterns from training, the system fetches a document, a note or a row, then drafts with that text in view.\nThis helps when the fact is recent, private, or too specific to live inside the weights. The useful extra is a quote from the fetched text, so a reader can see what the answer stood on.\n\nCan a reader see which document the answer used?",
       "channels": [
         "threads"
       ],
@@ -723,7 +723,7 @@
     {
       "id": "x-20261231-0900",
       "at": "2026-12-31T09:00+00:00",
-      "text": "Checks before an AI agent trusts its own answer.\n1. Ask for the source line.\n2. Ask what it is unsure about.\n3. Compare with the original document.\n4. Try a shorter prompt.\nA fluent tone is not a source. The document is.",
+      "text": "How token limits affect an AI agent.\nA limit counted in tokens is not the same as a limit counted in words. Rare words, punctuation and spaces all take room.\nA note can look short on the page and still overflow the model.\n\nWould this note still fit if the rare words were counted?",
       "channels": [
         "x"
       ]
@@ -731,7 +731,7 @@
     {
       "id": "x-20261231-1530",
       "at": "2026-12-31T15:30+00:00",
-      "text": "How an LLM writes a reply.\nThe prompt is split into tokens. The model scores likely next tokens, adds one, and repeats.\nThe fluent paragraph is a sequence of small predictions.\n\nWhere would this step fail first?",
+      "text": "Every AI agent reply uses electricity in a building most people never see.\nData centres now pick sites around power first and land second.\nThe part of AI on the screen is the cheap part. The building behind it is not.",
       "channels": [
         "x"
       ]
@@ -739,7 +739,7 @@
     {
       "id": "x-20261231-1800",
       "at": "2026-12-31T18:00+00:00",
-      "text": "Most people think a faster AI agent is always the better agent. Not really.\nA fast wrong CRM update spreads. A draft a person can read in ten seconds often saves more time than it costs.",
+      "text": "Five checks before an agent is allowed to write.\n1. Did a week of suggestions stay accurate?\n2. Are the writable fields named?\n3. Is every write logged?\n4. Can a person pause the job?\n5. Can the last actions be undone?\nRead first. Write later.",
       "channels": [
         "x"
       ]
@@ -747,7 +747,7 @@
     {
       "id": "x-20261231-1900",
       "at": "2026-12-31T19:00+00:00",
-      "text": "How an AI agent differs from a chatbot.\nA chatbot answers. An agent takes a step after the reply. It can open a CRM record, write a new value, and leave a note of what changed.\nThat extra step is useful, and it is also where a wrong value can spread. The stop before the write is part of the design, not a delay for its own sake.\n\nWhere would this step fail first?",
+      "text": "Storage and compute are different bills in the cloud.\nStorage holds the files, the logs and the model weights. Compute is the running work, including GPU time while a model answers.\nA quiet archive can be cheap to keep and expensive to process. An idle GPU is the reverse, expensive to keep ready.\n\nWhich bill grows first when the agent sits idle?",
       "channels": [
         "threads"
       ],
@@ -756,7 +756,7 @@
     {
       "id": "x-20261231-2130",
       "at": "2026-12-31T21:30+00:00",
-      "text": "Most people think hallucination is a random glitch. Not really.\nThe model is built to continue text in a likely way. A fluent paragraph can still contain a made up date. Asking for a quote from a provided document narrows that gap.\n\nWhich part of that myth still shows up in live use?",
+      "text": "A first week review for a new agent can stay short.\n1. Read five actions at random each day.\n2. Count the jobs it stopped, and read why.\n3. Count the drafts a person rewrote.\n4. Confirm the pause switch still works.\nIf those four stay dull and clear, the agent is earning trust. If any one of them is a mystery, it is not ready to run wider.",
       "channels": [
         "threads"
       ],
@@ -765,7 +765,7 @@
     {
       "id": "x-20270101-0830",
       "at": "2027-01-01T08:30+00:00",
-      "text": "An AI agent that drafts a sales reply still needs the last customer line in view.\nIf the draft answers a different question, the polish does not matter.\nThe useful check is to read the request, then read the draft, then decide.\n\nWhere does this show up in a live inbox?",
+      "text": "Where an answer is made, ranked from the prompt outwards.\n1. The device sends the prompt\n2. A server receives it\n3. GPUs run the model\n4. Cooling takes the heat away\n5. The answer travels back\nEach step is ordinary infrastructure. The chat window hides all five.\n\nIs the cache copy dated beside the source?",
       "channels": [
         "threads"
       ],
@@ -774,7 +774,7 @@
     {
       "id": "x-20270101-0900",
       "at": "2027-01-01T09:00+00:00",
-      "text": "Every chatbot answer uses electricity in a building you will never see. Data centres now pick their sites around power first and land second. The part of AI you see is the cheap part.",
+      "text": "Hardware limits on an AI agent, ranked.\n1. GPU memory\n2. Power and cooling\n3. Network distance\n4. Storage speed for the weights\nA short prompt can still need a large amount of memory.\n\nWhich hardware limit would stop this agent first?",
       "channels": [
         "x"
       ]
@@ -782,7 +782,7 @@
     {
       "id": "x-20270101-1530",
       "at": "2027-01-01T15:30+00:00",
-      "text": "AI agent jobs ranked by how easy they are to check.\n1. File a newsletter\n2. Extract a date from a note\n3. Draft a reply for review\n4. Update a CRM phone number\nThe easier check belongs first.",
+      "text": "Training and answering are often treated as one job for an AI agent. They are not.\nTraining builds the weights. Answering uses them.\nMixing the two makes every agent reply look more magical than it is.",
       "channels": [
         "x"
       ]
@@ -790,7 +790,7 @@
     {
       "id": "x-20270101-1800",
       "at": "2027-01-01T18:00+00:00",
-      "text": "How an AI agent should handle a missing field.\nIt stops. It names the gap. It leaves the record unchanged.\nA guessed company name is harder to spot than an empty field.\n\nHow old is the source note behind this?",
+      "text": "An AI agent answers during inference, not during training.\nTraining already adjusted the weights. The reply uses those weights and does not rewrite them.\nThat split is why a short agent reply can feel cheap even when the model was costly to build.",
       "channels": [
         "x"
       ]
@@ -798,7 +798,7 @@
     {
       "id": "x-20270101-1900",
       "at": "2027-01-01T19:00+00:00",
-      "text": "First jobs for an AI agent, ranked by clarity.\n1. Label incoming email\n2. Extract a date and a name\n3. Draft a reply for review\n4. Prepare a CRM update\n5. Send only after a check\nA job with a written path is a kinder first job than a whole department.\n\nWhich item on this list is hardest to check?",
+      "text": "Hallucination is often described as a random glitch. The model is built to continue text in a likely way.\nA fluent paragraph can still contain a made up date. Asking for a quote from a provided document narrows that gap.\nThe failure is confidence without a source, not a sudden crash.",
       "channels": [
         "threads"
       ],
@@ -807,7 +807,7 @@
     {
       "id": "x-20270101-2130",
       "at": "2027-01-01T21:30+00:00",
-      "text": "How an AI agent still depends on the way an LLM builds an answer.\nThe prompt is split into tokens. The model predicts the next token, adds it, and repeats.\nThe agent cannot skip that loop. It can only check the finished draft.\n\nWhere would this step fail first?",
+      "text": "How a data centre keeps AI chips alive.\nRows of racks hold servers. Power comes in at a scale most offices never see. Cooling runs all day, because chips turn electricity into heat as they work.\nWhen people say a model lives in the cloud, this is the physical place they are pointing at. GPUs from companies such as @nvidia sit inside that building.",
       "channels": [
         "threads"
       ],
@@ -816,7 +816,7 @@
     {
       "id": "x-20270102-0830",
       "at": "2027-01-02T08:30+00:00",
-      "text": "Before an AI agent merges two CRM contacts, check these.\n1. The emails differ or match.\n2. The companies differ or match.\n3. A person can see both rows.\n4. The merge is a suggestion, not a silent write.\nSuggest is the key word. A bad merge is hard to unwind.\n\nWhere would a missing field show up first?",
+      "text": "Quantisation is more than a compression trick.\nNot really.\nThe numbers inside the model are stored with fewer bits. Memory use drops, and a smaller device can run the model.\nPush the shrink too far and quality slips, especially on harder prompts. The trade is size against fidelity, and it is a hardware choice as much as a model choice.\n\nDoes the evaluation set include a hard case?",
       "channels": [
         "threads"
       ],
@@ -825,7 +825,7 @@
     {
       "id": "x-20270102-0900",
       "at": "2027-01-02T09:00+00:00",
-      "text": "Checks for meeting notes an AI agent turns into tasks.\n1. Is the owner named?\n2. Is the date a real commitment?\n3. Is the source sentence kept?\n4. Did a suggestion become a task?\nAn idea is not yet a task.",
+      "text": "How RAG lets an agent fetch first.\nThe system fetches a document, a note or a row, then drafts with that text in view.\nThis helps when the fact is recent or too specific to live inside the model weights.\n\nCan the fetched document be shown beside the draft?",
       "channels": [
         "x"
       ]
@@ -833,7 +833,7 @@
     {
       "id": "x-20270102-1530",
       "at": "2027-01-02T15:30+00:00",
-      "text": "How caching makes a second request faster.\nThe first request may go to the original server. The next one can use a stored copy.\n@Cloudflare sits in that path for a lot of the web. A stale copy is the risk.",
+      "text": "A GPU earns its place in an AI agent server by doing the same maths many times at once.\nA CPU is better at mixed, branching work. AI maths is repetitive, so the GPU shape fits.\nThe two chips often share a server. One does not replace the other.",
       "channels": [
         "x"
       ]
@@ -841,7 +841,7 @@
     {
       "id": "x-20270102-1800",
       "at": "2027-01-02T18:00+00:00",
-      "text": "Most people think a short prompt means an AI agent uses little compute. Not really.\nThe model weights still have to sit in memory. A one line question can wake a large model on a heavy GPU.",
+      "text": "Surprising answers need a source check.\n1. Ask for the source line.\n2. Ask what is uncertain.\n3. Compare with the original document.\n4. Try a shorter prompt.\nA fluent tone is not a source.",
       "channels": [
         "x"
       ]
@@ -849,7 +849,7 @@
     {
       "id": "x-20270102-1900",
       "at": "2027-01-02T19:00+00:00",
-      "text": "How a pause before send protects a sales draft.\nThe AI agent can pull the name, the date and the next step from the thread. A person can still catch a wrong name or a promise the team cannot keep.\nThe pause looks slow on a demo. In a live inbox it is the step that stops a bad draft from leaving.\n\nWhere would this step fail first?",
+      "text": "Cloud regions are physical places with abstract names.\nA prompt can be answered in one region while the person who typed it sits in another. Distance adds wait.\nRules about where data may sit can also decide which region is allowed. The cloud is a map of buildings, not a single floating machine.\n\nDoes the answering region sit near the person who asked?",
       "channels": [
         "threads"
       ],
@@ -858,7 +858,7 @@
     {
       "id": "x-20270102-2130",
       "at": "2027-01-02T21:30+00:00",
-      "text": "Most people think the newest message in a thread is always the latest decision. Not really.\nThreads fork. Someone replies to an older note. An AI agent should say which message it treated as the latest, so a person can spot the fork.\n\nWhich part of that myth still shows up in live use?",
+      "text": "A how it works list for tokens.\n1. The prompt is split into pieces.\n2. The model scores likely next pieces.\n3. One piece is added.\n4. The loop repeats until the answer ends.\nThat is the whole writing process. There is no separate moment where the full paragraph appears at once.",
       "channels": [
         "threads"
       ],
@@ -867,7 +867,7 @@
     {
       "id": "x-20270103-0830",
       "at": "2027-01-03T08:30+00:00",
-      "text": "An AI agent waiting on a slow reply should not guess the rest.\nSome of the wait is the model. Some of it is the network. Some of it is a busy server.\nA pause with a reason is better than a filled gap.\n\nWhere does this show up in a live inbox?",
+      "text": "Reasons a cached reply can be faster, ranked.\n1. The copy sits closer to the reader\n2. The original server is skipped\n3. Less network distance is needed\n4. The same request is not rebuilt\nSpeed is the gain. Staleness is the bill, unless the copy carries a date.\n\nIs the tool result visible before the next step?",
       "channels": [
         "threads"
       ],
@@ -876,7 +876,7 @@
     {
       "id": "x-20270103-0900",
       "at": "2027-01-03T09:00+00:00",
-      "text": "An AI agent that never stops is not being helpful. It is guessing past the point where the input ran out. The empty field was the signal.\n\nWhere does this show up in a live inbox?",
+      "text": "Places an AI agent cache can sit, ranked from close to far.\n1. The browser on the device\n2. A nearby network edge\n3. The application server\n4. The original database\nCloser copies save a trip. They can also serve yesterday if nobody dates them.",
       "channels": [
         "x"
       ]
@@ -884,7 +884,7 @@
     {
       "id": "x-20270103-1530",
       "at": "2027-01-03T15:30+00:00",
-      "text": "Reasons an AI reply can feel slow, ranked.\n1. The model is large\n2. The server is busy\n3. The prompt is long\n4. The network path is distant\nLatency is one wait. Throughput is the crowd measure.",
+      "text": "A short prompt is often assumed to mean an AI agent uses little compute. The weights still have to sit in memory.\nA one line question can wake a large model on a heavy GPU.\nThe length of the question is not the size of the machine.",
       "channels": [
         "x"
       ]
@@ -892,7 +892,7 @@
     {
       "id": "x-20270103-1800",
       "at": "2027-01-03T18:00+00:00",
-      "text": "How a CRM update from an AI agent stays checkable.\nThe log keeps the record, the old value, the new value, and the source sentence.\nA bare done is hard to trust. A short trail can be scanned quickly.",
+      "text": "Embedding search can find nearby notes.\nTwo sentences can sit close together even when they share few of the same words.\nThe agent should still show which note it picked.",
       "channels": [
         "x"
       ]
@@ -900,7 +900,7 @@
     {
       "id": "x-20270103-1900",
       "at": "2027-01-03T19:00+00:00",
-      "text": "Where an AI answer is made, ranked from the prompt outwards.\n1. The device sends the prompt\n2. A server receives it\n3. GPUs run the model\n4. Cooling takes the heat away\n5. The answer travels back\nEach step is ordinary infrastructure. The chat window hides all five.\n\nWhich item on this list is hardest to check?",
+      "text": "A tokenizer is often treated as a minor detail. It decides how the sentence is split before the model scores the next piece.\nDifferent models can split the same sentence in different ways, which is why token counts do not always match.\nThe split happens before any answer is written.",
       "channels": [
         "threads"
       ],
@@ -909,7 +909,7 @@
     {
       "id": "x-20270103-2130",
       "at": "2027-01-03T21:30+00:00",
-      "text": "How retrieval changes an AI answer.\nInstead of relying only on patterns from training, the system fetches a document, a note or a database row, then writes with that text in view.\nThis helps when the fact is recent, private, or too specific to live inside the model weights. The useful extra is a quote from the fetched text.\n\nWhere would this step fail first?",
+      "text": "How embeddings help search find a note by meaning.\nText is turned into a list of numbers. Two sentences can sit close together even when they share few of the same words.\nThe system is looking for nearby meaning, not only a keyword. The useful extra is showing which note was picked, so a person can see whether the match was fair.",
       "channels": [
         "threads"
       ],
@@ -918,7 +918,7 @@
     {
       "id": "x-20270104-0830",
       "at": "2027-01-04T08:30+00:00",
-      "text": "Checks before an AI agent updates a live CRM field.\n1. Is the contact the right one?\n2. Is the old value still visible?\n3. Is the source email named?\n4. Can the write be undone?\nA tidy new value on the wrong record is still a wrong update.\n\nWhich of these checks is missing today?",
+      "text": "A larger window does not end chat drift.\nNot really.\nThe model rereads the tokens that still fit. Older lines drop out when the window is full.\nA long chat drifts because the early brief is no longer in view, not because the model formed a private memory and then lost it. A short recap of the brief often restores the thread.\n\nDoes the dry run leave the live record unchanged?",
       "channels": [
         "threads"
       ],
@@ -927,7 +927,7 @@
     {
       "id": "x-20270104-0900",
       "at": "2027-01-04T09:00+00:00",
-      "text": "Checks when a long AI chat starts to drift.\n1. Is the early instruction still in view?\n2. Did a middle detail get less attention?\n3. Would a short recap restore the brief?\nThe model rereads what it can still see.",
+      "text": "How temperature changes an AI agent reply.\nA low setting stays close to the most likely wording. A higher setting lets less likely wording through.\nVariety can rise. A fact check still has to come from somewhere else.",
       "channels": [
         "x"
       ]
@@ -935,7 +935,7 @@
     {
       "id": "x-20270104-1530",
       "at": "2027-01-04T15:30+00:00",
-      "text": "How a GPU earns its place in an AI server.\nA CPU suits mixed branching work. A GPU has thousands of small cores that like the same maths in parallel.\nThe chip still needs memory, power and cooling.",
+      "text": "Model weights for an AI agent are files, often very large ones.\nLoading them into GPU memory is part of starting a model. Serving a prompt then uses those weights without rewriting them.\nThat is why a model can be copied to another region and still answer in the same style.",
       "channels": [
         "x"
       ]
@@ -943,7 +943,7 @@
     {
       "id": "x-20270104-1800",
       "at": "2027-01-04T18:00+00:00",
-      "text": "Most people think an empty AI automation log means a quiet day. Not really.\nSilence can mean the job never ran. A skipped list, with missing fields and blocked writes, is more honest.",
+      "text": "Long chats need a drift check.\n1. Is the early instruction still in view?\n2. Did a middle detail get less attention?\n3. Would a short recap restore the brief?\nThe model rereads what it can still see.",
       "channels": [
         "x"
       ]
@@ -951,7 +951,7 @@
     {
       "id": "x-20270104-1900",
       "at": "2027-01-04T19:00+00:00",
-      "text": "How read access should come before write access.\nLet the AI agent suggest the folder, the task list, or the CRM change. Watch a week of suggestions. Then allow writes on the fields that stayed accurate.\nThe first mistakes stay in a draft, not in the live record. The order feels slow. It is also how trust is earned.\n\nWhere would this step fail first?",
+      "text": "A server is a computer that waits for requests.\nA data centre stacks thousands of those waiting machines and shares them across many users.\nA single prompt can wake a GPU that costs more than the laptop that sent it. The wait on the screen is only the last part of that chain.\n\nHow many waiting machines sit behind one agent reply?",
       "channels": [
         "threads"
       ],
@@ -960,7 +960,7 @@
     {
       "id": "x-20270104-2130",
       "at": "2027-01-04T21:30+00:00",
-      "text": "Most people think open weights make hosting free. Not really.\nGroups such as @AIatMeta publish model weights that teams can inspect. The GPUs still need power, memory and care. Convenience and control are different constraints.\n\nWhich part of that myth still shows up in live use?",
+      "text": "When a reply never arrives, check the ordinary software too.\n1. Did the API return an error?\n2. Did the region receive the prompt?\n3. Did a cache serve an old failure?\n4. Did the app fail to draw the text?\nThe GPU is only one suspect. The doorway and the app can fail as well.",
       "channels": [
         "threads"
       ],
@@ -969,7 +969,7 @@
     {
       "id": "x-20270105-0830",
       "at": "2027-01-05T08:30+00:00",
-      "text": "An AI agent can turn a call note into three lines: decision, owner, date.\nThat is a small job, and it is a job people skip when the day is full.\nIf the owner is missing, the line stays incomplete rather than guessed.\n\nWhere does this show up in a live inbox?",
+      "text": "Limits that cap serving capacity, ranked.\n1. Power from the grid\n2. Cooling for the racks\n3. GPU memory\n4. Network capacity\nA new model name does not raise those limits. The building does.\n\nDoes the handoff note say what was missing?",
       "channels": [
         "threads"
       ],
@@ -978,7 +978,7 @@
     {
       "id": "x-20270105-0900",
       "at": "2027-01-05T09:00+00:00",
-      "text": "A context window is measured in tokens, not pages. A dense page can eat more tokens than a page of short lines. That is why a document can look short and still overflow.\n\nWhere does this show up in a live inbox?",
+      "text": "Reasons an AI agent reply can feel slow, ranked.\n1. The model is large\n2. The server is busy\n3. The prompt is long\n4. The network path is distant\nThe wait a person feels and the load a crowd creates are different measures.\n\nIs the slow reply caused by the model or by the queue?",
       "channels": [
         "x"
       ]
@@ -986,7 +986,7 @@
     {
       "id": "x-20270105-1530",
       "at": "2027-01-05T15:30+00:00",
-      "text": "AI automation errors ranked by how hard they are to unwind.\n1. A wrong folder label\n2. A draft with a wrong date\n3. A CRM field overwritten\n4. A message already sent\nThe last one has already left.",
+      "text": "The cloud is often pictured as having no location. A prompt is answered in a region, on servers in a building.\nDistance still adds wait. Rules about where data may sit can also decide which region is allowed.",
       "channels": [
         "x"
       ]
@@ -994,7 +994,7 @@
     {
       "id": "x-20270105-1800",
       "at": "2027-01-05T18:00+00:00",
-      "text": "How an inbox agent should treat two similar names.\nIt shows both records. It does not pick the first match in silence.\nThe pause is cheaper than the wrong update.\n\nWhere would a missing field show up first?",
+      "text": "Hallucination from an AI agent is a confident continuation, not a random crash.\nThe model is built to carry text forward in a likely way. Likely is not the same as checked.\nAsking for a quote from a provided document narrows that gap.",
       "channels": [
         "x"
       ]
@@ -1002,7 +1002,7 @@
     {
       "id": "x-20270105-1900",
       "at": "2027-01-05T19:00+00:00",
-      "text": "AI automation mistakes ranked by public cost.\n1. A wrong internal label\n2. A draft with a missing date\n3. A CRM field overwritten\n4. A customer message already sent\nThe ranking is about unwind time. A sent message has already left.\n\nWhich item on this list is hardest to check?",
+      "text": "Inference and training are often given the same name. Training builds the weights. Inference uses them to answer a prompt.\nMixing the two makes every chat look more expensive, and more magical, than it is.\nThe reply on the screen is the second job, not the first.",
       "channels": [
         "threads"
       ],
@@ -1011,7 +1011,7 @@
     {
       "id": "x-20270105-2130",
       "at": "2027-01-05T21:30+00:00",
-      "text": "How a data centre keeps AI chips alive.\nRows of racks hold servers. Power comes in at a scale most offices never see. Cooling runs all day, because chips turn electricity into heat as they work.\nWhen people say a model lives in the cloud, this is the physical place they are pointing at. GPUs from companies such as @nvidia sit inside that building.\n\nWhere would this step fail first?",
+      "text": "How training differs from the reply on the screen.\nTraining adjusts the model over a large pile of text, often on many GPUs, and it can take a long time. Inference is the later moment when a prompt is answered.\nThe chat window only shows inference. The heavy run already happened, which is why the reply can feel ordinary even though the model was expensive to build.",
       "channels": [
         "threads"
       ],
@@ -1020,7 +1020,7 @@
     {
       "id": "x-20270106-0830",
       "at": "2027-01-06T08:30+00:00",
-      "text": "A Friday scan of an AI automation can stay this short.\n1. Which emails were filed.\n2. Which CRM fields changed.\n3. Which drafts were edited before send.\n4. Which jobs stopped, and why.\nThe scan is not a rebuild. It is how drift gets caught before Monday.\n\nWhat would a safe pause look like here?",
+      "text": "Unread tool results should not steer the next step.\nNot really.\nThe AI agent calls a tool, reads what came back, and decides the next step. That loop can gather facts a person would otherwise copy by hand.\nThe risk sits in the unread result. If the tool returns an empty or wrong value, the next step can carry that error forward. Showing the result before the write keeps the loop checkable.\n\nWould a smaller model still pass the marked questions?",
       "channels": [
         "threads"
       ],
@@ -1029,7 +1029,7 @@
     {
       "id": "x-20270106-0900",
       "at": "2027-01-06T09:00+00:00",
-      "text": "Checks before widening an AI agent pilot.\n1. Are stopped jobs explained?\n2. Are draft edits small?\n3. Does the log name the record?\n4. Can a person pause it quickly?\nTwo dull weeks beat a wide launch on hope.",
+      "text": "How cooling protects an AI agent workload.\nThe chips turn electricity into heat. Without a way to move that heat out, the hardware slows down or shuts off.\nAI capacity is a cooling problem as well as a chip problem.\n\nWould the rack throttle if cooling fell behind the chips?",
       "channels": [
         "x"
       ]
@@ -1037,7 +1037,7 @@
     {
       "id": "x-20270106-1530",
       "at": "2027-01-06T15:30+00:00",
-      "text": "How tokens explain a sudden length limit.\nA token limit is not a word limit. Rare words, punctuation and spaces all take room.\nA long note can overflow even when the page count looks modest.",
+      "text": "Quantisation shrinks an AI agent model so smaller hardware can run it.\nThe numbers are stored with less precision. Memory use drops.\nPush the shrink too far and quality slips, especially on harder prompts.",
       "channels": [
         "x"
       ]
@@ -1045,7 +1045,7 @@
     {
       "id": "x-20270106-1800",
       "at": "2027-01-06T18:00+00:00",
-      "text": "Most people think an AI agent in the cloud has no location. Not really.\nA prompt is answered in a region, on servers in a building, under a power limit. Distance still adds wait.",
+      "text": "Cached answers need a date check.\n1. How old is the copy?\n2. Did the source change?\n3. Is a date stored beside it?\nA stale cache looks like a model error. Often it is an old copy.",
       "channels": [
         "x"
       ]
@@ -1053,7 +1053,7 @@
     {
       "id": "x-20270106-1900",
       "at": "2027-01-06T19:00+00:00",
-      "text": "How an AI agent should extract a date.\nIt keeps the source sentence beside the date. If it cannot find the line, the field stays empty.\nA guessed date looks finished. An empty field asks for a check. Applications reviewed on a rolling basis is not a closing date.",
+      "text": "Edge computing moves some work closer to the user.\nInstead of every request travelling to a distant data centre, a nearby machine handles part of the job. Caching is one version of that idea.\nThe large training clusters still sit in bigger buildings. The edge is about the wait, not about replacing those buildings.",
       "channels": [
         "threads"
       ],
@@ -1062,7 +1062,7 @@
     {
       "id": "x-20270106-2130",
       "at": "2027-01-06T21:30+00:00",
-      "text": "Most people think a shared prompt library is bureaucracy. Not really.\nWhen each person keeps a secret wording, the AI agent behaves differently depending on who asked. Five prompts the team actually uses beat fifty nobody trusts.",
+      "text": "A model card rewards four careful looks.\n1. What the model is for.\n2. Where it is weak.\n3. What data it was trained on, if stated.\n4. Which jobs it should not be asked to do.\nThe card does not make the model perfect. It gives a reader a place to start.",
       "channels": [
         "threads"
       ],
@@ -1071,7 +1071,7 @@
     {
       "id": "x-20270107-0830",
       "at": "2027-01-07T08:30+00:00",
-      "text": "An AI agent that wakes a GPU still depends on the server underneath.\nA server is a computer that waits for requests. A data centre stacks thousands of them.\nThe agent is only as available as that waiting machine.",
+      "text": "Ways text can fail to fit a context window, ranked.\n1. The note is longer than the window\n2. Earlier turns already filled it\n3. A dense table used more tokens than expected\n4. A recap dropped the original brief\nThe window is a hard edge. Text outside it is simply not in view.\n\nCan the API caller see which version answered?",
       "channels": [
         "threads"
       ],
@@ -1080,7 +1080,7 @@
     {
       "id": "x-20270107-0900",
       "at": "2027-01-07T09:00+00:00",
-      "text": "The leftover pile is a health sign for an inbox agent. If every message is forced into a neat label, the labels are probably too loose. Odd requests need somewhere honest to wait.",
+      "text": "Layers between a person and an AI agent, ranked from near to far.\n1. The app on the screen\n2. The API that carries the prompt\n3. The cloud region that receives it\n4. The server and GPU that run it\nA failed reply can sit in any of those layers.",
       "channels": [
         "x"
       ]
@@ -1088,7 +1088,7 @@
     {
       "id": "x-20270107-1530",
       "at": "2027-01-07T15:30+00:00",
-      "text": "Hardware limits on AI answers, ranked.\n1. GPU memory\n2. Power and cooling\n3. Network distance\n4. Storage speed for the weights\nA short prompt can still need a large amount of memory.",
+      "text": "Open weights are often treated as free hosting for an AI agent. The files can be inspected. The GPUs still need power, memory and care.\nPublishing a model does not remove the cost of running it.",
       "channels": [
         "x"
       ]
@@ -1096,7 +1096,7 @@
     {
       "id": "x-20270107-1800",
       "at": "2027-01-07T18:00+00:00",
-      "text": "How a stop rule keeps an AI agent from looping.\nWithout a finish line it can draft, revise and draft again. With a stop rule it ends and waits.\nThe dull rule is the feature.\n\nHow old is the source note behind this?",
+      "text": "An AI agent cannot run more jobs than the site has power for.\nGPUs need electricity, and a data centre has a fixed supply from the grid.\nMore chips only help if the building can feed them and carry the heat away.",
       "channels": [
         "x"
       ]
@@ -1104,7 +1104,7 @@
     {
       "id": "x-20270107-1900",
       "at": "2027-01-07T19:00+00:00",
-      "text": "Reasons a cached reply can be faster, ranked.\n1. The copy sits closer to the reader\n2. The original server is skipped\n3. Less network distance is needed\n4. The same request is not rebuilt\nSpeed is the gain. Staleness is the bill, unless the copy carries a date.",
+      "text": "Cooling is often treated as separate from AI. GPUs turn electricity into heat.\nWithout a way to move that heat out, the hardware slows down or shuts off.\nA rack of chips is also a cooling system. The two cannot be planned apart.",
       "channels": [
         "threads"
       ],
@@ -1113,7 +1113,7 @@
     {
       "id": "x-20270107-2130",
       "at": "2027-01-07T21:30+00:00",
-      "text": "How an AI agent can find a note even when the wording changed.\nText is turned into embeddings. Two sentences can sit close together even when they share few of the same words.\nThe agent should still show which note it picked.",
+      "text": "How a dry run protects a live automation.\nThe job walks the path and writes nothing. The log can show the field it would have changed and the gap it would have stopped on.\nThat rehearsal is dull, and it is cheaper than discovering a bad mapping on a live record. A dry run does not prove the live system will stay healthy, but it catches the obvious breaks first.",
       "channels": [
         "threads"
       ],
@@ -1122,7 +1122,7 @@
     {
       "id": "x-20270108-0830",
       "at": "2027-01-08T08:30+00:00",
-      "text": "Checks for an AI agent that extracts tasks from notes.\n1. Is the owner named?\n2. Is the date a real commitment?\n3. Is the source sentence kept?\n4. Did a suggestion become a task?\nAn idea is not yet a task.",
+      "text": "Wider access does not make an agent safer.\nNot really.\nThe AI agent receives only the access the job needs. Reading a queue is not the same as writing a live value.\nIf a step goes wrong, narrow scope limits the damage. Wide access on day one makes every mistake larger than it needed to be.\n\nDoes the miss list include the awkward cases?",
       "channels": [
         "threads"
       ],
@@ -1131,7 +1131,7 @@
     {
       "id": "x-20270108-0900",
       "at": "2027-01-08T09:00+00:00",
-      "text": "Checks before an AI agent reuses a cached answer.\n1. How old is the copy?\n2. Did the source change?\n3. Is a date stored beside it?\nA stale cache looks like a model error. Often it is an old copy.",
+      "text": "How cached answers should be treated.\nThe first request may go to the original server. The next one can use the stored copy.\nA stale copy is the risk, which is why the source date matters.\n\nHas the source changed since this cached answer was stored?",
       "channels": [
         "x"
       ]
@@ -1139,7 +1139,7 @@
     {
       "id": "x-20270108-1530",
       "at": "2027-01-08T15:30+00:00",
-      "text": "How inference differs from training.\nTraining adjusts the model over a large pile of text, often on many GPUs. Inference is the later moment when a prompt is answered.\nThe chat window only shows inference.",
+      "text": "Batching lets an AI agent server answer several prompts together.\nGPUs like parallel work, so grouping requests can raise throughput.\nOne person may wait a little longer. The system can finish more work overall.",
       "channels": [
         "x"
       ]
@@ -1147,7 +1147,7 @@
     {
       "id": "x-20270108-1800",
       "at": "2027-01-08T18:00+00:00",
-      "text": "Most people think an AI agent should auto file on day one. Not really.\nA week of suggested folders, checked by a person, teaches more than a week of silent moves.\n\nWhat would a safe pause look like here?",
+      "text": "Checks for a safe automation stop.\n1. Did the job leave a half written record?\n2. Did it send a partial message?\n3. Did it pause before the write?\n4. Is the halt noted in the log?\nA safe stop leaves the old state intact.\n\nCan the owner of the automation be named today?",
       "channels": [
         "x"
       ]
@@ -1155,7 +1155,7 @@
     {
       "id": "x-20270108-1900",
       "at": "2027-01-08T19:00+00:00",
-      "text": "How a weekly summary makes an AI agent reviewable.\nHow many emails it labelled. How many drafts a person edited. How many jobs it stopped because a field was missing.\nThat summary is more useful than a vague sense that the automation is fine. The numbers point to the next check.",
+      "text": "Some model work never leaves the device.\nA small model can run on a laptop or a phone, which keeps the prompt local and cuts the network wait.\nThe trade is size. A device cannot hold the largest models that a data centre can. Local still wins on privacy and wait for small jobs.",
       "channels": [
         "threads"
       ],
@@ -1164,7 +1164,7 @@
     {
       "id": "x-20270108-2130",
       "at": "2027-01-08T21:30+00:00",
-      "text": "Most people think a CPU and a GPU do the same job in an AI server. Not really.\nThe CPU runs the general program. The GPU runs the heavy repeated maths. A typical AI server uses both.",
+      "text": "Batching is easier to judge with these checks.\n1. Are several prompts grouped together?\n2. Does one person wait a little longer?\n3. Does the system finish more requests overall?\n4. Is the extra wait still acceptable?\nGPUs like parallel work. Throughput is the crowd measure. Latency is the wait one person feels.",
       "channels": [
         "threads"
       ],
@@ -1173,7 +1173,7 @@
     {
       "id": "x-20270109-0830",
       "at": "2027-01-09T08:30+00:00",
-      "text": "An AI agent should quote the customer, not smooth the request away.\nOnly if the invoice is already paid can vanish in a paraphrase.\nThe original line is often the safer source.",
+      "text": "Placements for a model, ranked by how local the prompt stays.\n1. On the device\n2. In a nearby edge machine\n3. In a regional cloud\n4. In a distant serving cluster\nA device cannot hold the largest models. Local still wins on privacy and wait for small jobs.\n\nWould a fresh fetch change the cached answer?",
       "channels": [
         "threads"
       ],
@@ -1182,7 +1182,7 @@
     {
       "id": "x-20270109-0900",
       "at": "2027-01-09T09:00+00:00",
-      "text": "Power is a hard limit on AI capacity. GPUs need electricity, and a data centre has a fixed supply from the grid. More chips only help if cooling can carry the heat.",
+      "text": "Settings that change an AI agent reply, ranked by visibility.\n1. The prompt itself\n2. What sits in the context window\n3. Temperature\n4. The model size\nTemperature changes the next token. It does not add a fact check.\n\nDoes the context window still hold the original brief?",
       "channels": [
         "x"
       ]
@@ -1190,7 +1190,7 @@
     {
       "id": "x-20270109-1530",
       "at": "2027-01-09T15:30+00:00",
-      "text": "Weekly checks for a live AI agent, ranked by payoff.\n1. Read five random actions\n2. Count stopped jobs\n3. Count rewritten drafts\n4. Confirm the off switch still works\nA vague sense that it is fine is not a check.",
+      "text": "A fluent paragraph from an AI agent is often treated as a checked fact. The model continues text in a likely way.\nLikely is not the same as sourced.\nA surprising date still deserves a look at the document behind it.",
       "channels": [
         "x"
       ]
@@ -1198,7 +1198,7 @@
     {
       "id": "x-20270109-1800",
       "at": "2027-01-09T18:00+00:00",
-      "text": "How an AI agent should quote a customer request.\nA paraphrase can drop a condition. Only if the invoice is already paid can vanish.\nThe quote keeps the condition visible.\n\nWhich record would confirm the change?",
+      "text": "An AI agent often sits on top of an API.\nOne system asks for a specific thing. The other answers in a set shape.\nIf a field name changes, the agent feels it first.",
       "channels": [
         "x"
       ]
@@ -1206,7 +1206,7 @@
     {
       "id": "x-20270109-1900",
       "at": "2027-01-09T19:00+00:00",
-      "text": "Parts of a trustworthy AI agent log, ranked.\n1. What it was asked to do\n2. Which record it touched\n3. The source line it used\n4. What it changed\n5. Whether a person approved it\nA log that only says done cannot settle an argument later.",
+      "text": "A CPU and a GPU are often treated as the same kind of chip. They are not.\nThe CPU runs the general program. The GPU runs the heavy repeated maths.\nA typical AI server uses both. One does not replace the other.",
       "channels": [
         "threads"
       ],
@@ -1215,7 +1215,7 @@
     {
       "id": "x-20270109-2130",
       "at": "2027-01-09T21:30+00:00",
-      "text": "How quantisation shrinks a model.\nThe numbers inside the model are stored with less precision. Memory use drops, and a smaller machine can run the model. Push the shrink too far and quality slips, especially on harder prompts.\nThe trade is size against fidelity. It is a hardware choice as much as a model choice.",
+      "text": "How evaluation tells a demo from a reliable model.\nA demo shows one clean path. An evaluation uses a set of known questions, including hard ones, and marks the misses.\nA fluent reply can still fail the marked answer. The useful report is the miss list, not the single impressive example.",
       "channels": [
         "threads"
       ],
@@ -1224,7 +1224,7 @@
     {
       "id": "x-20270110-0830",
       "at": "2027-01-10T08:30+00:00",
-      "text": "Give an AI agent examples, then check these.\n1. Is there a sample of a good reply?\n2. Is there a sample of a stop?\n3. Do the samples match this team's tone?\n4. Are the rules shorter than the samples?\nA rule can say keep the reply short. An example shows what short looks like here.\n\nHow old is the source note behind this?",
+      "text": "Open and closed models do not behave alike.\nNot really.\nA closed hosted model is reached through an API. An open weight model can be inspected and run on hardware a team controls.\nThe trade is convenience against control, plus the skill needed to keep the machine healthy. Publishing weights does not make the GPUs free to run.\n\nDoes the pilot log count stops as well as writes?",
       "channels": [
         "threads"
       ],
@@ -1233,7 +1233,7 @@
     {
       "id": "x-20270110-0900",
       "at": "2027-01-10T09:00+00:00",
-      "text": "Checks for a safe stop by an AI agent.\n1. Did it leave a half written record?\n2. Did it send a partial message?\n3. Did it pause before the write?\n4. Is the halt noted in the log?\nA safe stop leaves the old state intact.",
+      "text": "How latency reaches an AI agent reply.\nSome of that wait is the model. Some of it is the network. Some of it is a busy server sharing GPUs.\nA fast model on a crowded path can still feel slow.\n\nCan the wait be split into model time and network time?",
       "channels": [
         "x"
       ]
@@ -1241,7 +1241,7 @@
     {
       "id": "x-20270110-1530",
       "at": "2027-01-10T15:30+00:00",
-      "text": "How a context window limits what the model can see.\nThe model rereads the tokens that still fit. Older lines drop out when the window is full.\nA long chat drifts because the early brief is no longer in view.",
+      "text": "Model cards tell a reader what an AI agent model is for.\nIt can say where the model is weak, and which jobs it should not be asked to do.\nThe card is a starting note, not a guarantee that the model is ready.",
       "channels": [
         "x"
       ]
@@ -1249,7 +1249,7 @@
     {
       "id": "x-20270110-1800",
       "at": "2027-01-10T18:00+00:00",
-      "text": "Most people think temperature makes a model more truthful. Not really.\nIt changes how adventurous the next token is. Truth still depends on the source and the check.\n\nWhere would a missing field show up first?",
+      "text": "Token counts need a tokenizer check.\n1. Which tokenizer was used?\n2. Does another model split the sentence differently?\n3. Is the limit in tokens or in words?\nTwo models can count one sentence differently.",
       "channels": [
         "x"
       ]
@@ -1257,7 +1257,7 @@
     {
       "id": "x-20270110-1900",
       "at": "2027-01-10T19:00+00:00",
-      "text": "How an AI agent should handle a thread that forks.\nIt quotes the message it treated as the latest decision. A person can then see if someone replied to an older note.\nThe newest timestamp is not always the newest decision. The quote makes that visible.",
+      "text": "The prompt and the standing brief are not the same text.\nThe standing brief is the role and the limits. The prompt is the request of the moment.\nIf those two conflict, the answer can wobble. A clear brief keeps the model from guessing the role each time.",
       "channels": [
         "threads"
       ],
@@ -1266,7 +1266,7 @@
     {
       "id": "x-20270110-2130",
       "at": "2027-01-10T21:30+00:00",
-      "text": "Most people think more access makes an AI agent more useful on day one. Not really.\nRead access plus suggestions already save time. Write access can wait until the suggestions stay accurate. The blast radius stays smaller.",
+      "text": "A context window check can stay this short.\n1. How many tokens does the note use?\n2. Did earlier turns already fill the window?\n3. Is the early brief still in view?\n4. Would a short recap restore it?\nOverflow is a hard edge, not a mood.",
       "channels": [
         "threads"
       ],
@@ -1275,7 +1275,7 @@
     {
       "id": "x-20270111-0830",
       "at": "2027-01-11T08:30+00:00",
-      "text": "An API is a doorway between two pieces of software. One system asks. The other answers in a set shape. If the doorway changes a field name, the automation feels it first.\n\nWhat would a safe pause look like here?",
+      "text": "Hardware steps behind a GPU, ranked from design to the rack.\n1. Chip design\n2. Fabrication\n3. Packaging\n4. Shipping\n5. Power and cooling in the data centre\nA shortage at any step can slow how many models a site can run. Firms such as @AMD and @intel work in that wider hardware world.\n\nIs the source sentence kept beside the extracted date?",
       "channels": [
         "threads"
       ],
@@ -1284,7 +1284,7 @@
     {
       "id": "x-20270111-0900",
       "at": "2027-01-11T09:00+00:00",
-      "text": "A workflow with no owner becomes a rumour. People say the automation usually files the email. Nobody can say who checks it on Friday.",
+      "text": "Agent jobs ranked by how costly a silent error is.\n1. Filing an internal label\n2. Drafting a note for review\n3. Updating a stored field\n4. Sending a message with no pause\nThe last one has already left. That is why a pause still matters.",
       "channels": [
         "x"
       ]
@@ -1292,7 +1292,7 @@
     {
       "id": "x-20270111-1530",
       "at": "2027-01-11T15:30+00:00",
-      "text": "Places a cache can sit, ranked from close to far.\n1. The browser on the device\n2. A nearby network edge\n3. The application server\n4. The original database\nCloser copies save a trip. They can also serve yesterday.",
+      "text": "More context is often treated as perfect recall for an AI agent. The model rereads what still fits in the window.\nA detail can be present and still get less attention than the latest lines.\nA short recap of the brief often helps more than another pasted page.",
       "channels": [
         "x"
       ]
@@ -1300,7 +1300,7 @@
     {
       "id": "x-20270111-1800",
       "at": "2027-01-11T18:00+00:00",
-      "text": "How an AI agent should propose a CRM change.\nIt names the contact, the field, the old value and the source email. Then it waits for a yes.\nThe proposal is the fast part. The yes is the safe part.",
+      "text": "Open weights and hosted models differ.\nOpen weights can be inspected and run on hardware a team controls.\nA hosted model is reached through an API, which is simpler and less under local control.",
       "channels": [
         "x"
       ]
@@ -1308,7 +1308,7 @@
     {
       "id": "x-20270111-1900",
       "at": "2027-01-11T19:00+00:00",
-      "text": "Limits that cap how many AI answers a site can serve, ranked.\n1. Power from the grid\n2. Cooling for the racks\n3. GPU memory\n4. Network capacity\nA new model name does not raise those limits. The building does.",
+      "text": "Context size is often mistaken for perfect recall.\nLong chats can drift even when the early line is still technically in view.\nA short restatement of the brief often helps more than another pasted page.\nThe same limit shapes every AI answer.",
       "channels": [
         "threads"
       ],
@@ -1317,7 +1317,7 @@
     {
       "id": "x-20270111-2130",
       "at": "2027-01-11T21:30+00:00",
-      "text": "How it works when a cache stores an AI answer.\nThe first request does the full work. A later similar request can reuse the stored copy and skip some of that work.\nThe risk is a stale copy. If the source changed, the cache can serve yesterday's fact with today's confidence. A date beside the copy is the simple guard.",
+      "text": "How wait time splits across model and network.\nSome of the wait is the model scoring tokens. Some of it is the network. Some of it is a busy server sharing GPUs with other requests.\nA fast model on a crowded path can still feel slow. Timing the pieces separately shows which part actually moved.",
       "channels": [
         "threads"
       ],
@@ -1326,7 +1326,7 @@
     {
       "id": "x-20270112-0830",
       "at": "2027-01-12T08:30+00:00",
-      "text": "Checks before an AI agent is given write access.\n1. Did a week of suggestions stay accurate?\n2. Are the writable fields named?\n3. Is every write logged?\n4. Can a person pause the job?\nRead first. Write later.",
+      "text": "A cache is not always the faster truth.\nNot really.\nThe first request does the full work. A later similar request can reuse the stored copy and skip some of that work.\nThe risk is a stale copy. If the source changed, the cache can serve yesterday's fact with today's confidence. A date beside the copy is the simple guard.\n\nWould a person notice if the middle of the window was ignored?",
       "channels": [
         "threads"
       ],
@@ -1335,7 +1335,7 @@
     {
       "id": "x-20270112-0900",
       "at": "2027-01-12T09:00+00:00",
-      "text": "Checks before trusting a token count.\n1. Which tokenizer was used?\n2. Does the other model split differently?\n3. Is the limit in tokens or words?\nTwo models can count one sentence differently.",
+      "text": "How evaluation should follow a fluent reply.\nA model can sound sure and still miss the date, the name or the condition that mattered.\nA small set of known questions, marked by a person, tells more than one demo.\n\nAre the marked questions harder than the demo path?",
       "channels": [
         "x"
       ]
@@ -1343,7 +1343,7 @@
     {
       "id": "x-20270112-1530",
       "at": "2027-01-12T15:30+00:00",
-      "text": "How it works when a model card is read before use.\nThe card can say what the model is for, where it is weak, and which jobs it should not do.\nIt does not make the model perfect. It gives a reader a place to start.",
+      "text": "Safety filters sit around an AI agent model, not inside the chat bubble.\nA product can block some requests or refuse a tool action.\nTwo products using similar models can behave differently for that reason.",
       "channels": [
         "x"
       ]
@@ -1351,7 +1351,7 @@
     {
       "id": "x-20270112-1800",
       "at": "2027-01-12T18:00+00:00",
-      "text": "Most people think an AI agent should invent a missing email address. Not really.\nA guessed address can send the reply to the wrong person. Waiting is safer than a plausible blank.\n\nWhich record would confirm the change?",
+      "text": "Checks an AI agent should log when a reply never arrives.\n1. Which cloud region received the prompt?\n2. Was a cache used?\n3. Did the API return an error?\nThe model is only one suspect.",
       "channels": [
         "x"
       ]
@@ -1359,7 +1359,7 @@
     {
       "id": "x-20270112-1900",
       "at": "2027-01-12T19:00+00:00",
-      "text": "How an AI agent should treat a message with two requests.\nIt answers both, or it says which one it will handle first. Dropping the second request looks tidy and leaves the job half done.\nThe split is easy to miss if the only check is that a reply arrived.",
+      "text": "A live automation needs a way to switch it off.\nIf the mapping breaks, someone should be able to pause the agent without hunting through five tools.\nThe pause is part of the design. It is not an admission that the idea failed.",
       "channels": [
         "threads"
       ],
@@ -1368,7 +1368,7 @@
     {
       "id": "x-20270112-2130",
       "at": "2027-01-12T21:30+00:00",
-      "text": "Most people think a tokenizer is a minor detail. Not really.\nIt decides how the sentence is split before the model scores the next piece. Different models can split the same sentence in different ways, which is why token counts do not always match.",
+      "text": "Before write access, an agent can already do these.\n1. Suggest a next step.\n2. Draft the change.\n3. Name the record it would touch.\n4. Wait for a yes.\nThe suggestions are the rehearsal. The writes come after the rehearsal stays accurate.",
       "channels": [
         "threads"
       ],
@@ -1377,7 +1377,7 @@
     {
       "id": "x-20270113-0830",
       "at": "2027-01-13T08:30+00:00",
-      "text": "An AI agent with a shared prompt library behaves more consistently.\nWhen each person keeps a private wording, the same job comes out differently depending on who asked.\nFive prompts the team actually uses are enough to start.",
+      "text": "Agent starts ranked from safer to bolder.\n1. Suggest a next step\n2. Draft a change\n3. Write a low risk field\n4. Send with no pause\nThe safer start teaches more than a silent first day.\n\nDoes the latency split show the network separately from the model?",
       "channels": [
         "threads"
       ],
@@ -1386,7 +1386,7 @@
     {
       "id": "x-20270113-0900",
       "at": "2027-01-13T09:00+00:00",
-      "text": "Model weights are files, often very large ones. Loading them into GPU memory is part of starting a model. Serving a prompt then uses those weights without rewriting them.",
+      "text": "Access an agent should receive, ranked from safer to wider.\n1. Read a queue\n2. Suggest a next step\n3. Draft a change\n4. Write a low risk field\n5. Send with no pause\nWider access can wait until the earlier steps stay accurate.",
       "channels": [
         "x"
       ]
@@ -1394,7 +1394,7 @@
     {
       "id": "x-20270113-1530",
       "at": "2027-01-13T15:30+00:00",
-      "text": "Fields an AI agent should treat with rising care, ranked.\n1. An internal label\n2. A draft reply\n3. A CRM phone number\n4. A live price\nNarrow write access is ordinary access control, applied to automation.",
+      "text": "A successful status note is often treated as a finished job. The destination still has to show the change.\nIf the record still holds the old value, the automation is not done.\nThe useful check is at the place the work was meant to land.",
       "channels": [
         "x"
       ]
@@ -1402,7 +1402,7 @@
     {
       "id": "x-20270113-1800",
       "at": "2027-01-13T18:00+00:00",
-      "text": "How an AI agent should log a skipped job.\nIt records the input, the missing field, and the record it left unchanged.\nA skip with a reason is useful. A silent skip is just a gap.",
+      "text": "An AI agent needs a finish line.\nWithout one it can draft, revise and draft again, and still not ask whether the job is done.\nThe dull stop rule is what keeps a helpful loop from becoming a wander.",
       "channels": [
         "x"
       ]
@@ -1410,7 +1410,7 @@
     {
       "id": "x-20270113-1900",
       "at": "2027-01-13T19:00+00:00",
-      "text": "Access an AI agent should receive, ranked from safer to wider.\n1. Read a shared inbox\n2. Suggest a folder\n3. Draft a reply\n4. Write a low risk CRM field\n5. Send with no pause\nWider access can wait until the earlier steps stay accurate.",
+      "text": "A successful automation is often defined as one that never stops. A stop on a missing field is a safe path.\nA guessed value that keeps the job moving is the failure.\nThe useful log includes the skips, not only the writes.",
       "channels": [
         "threads"
       ],
@@ -1419,7 +1419,7 @@
     {
       "id": "x-20270113-2130",
       "at": "2027-01-13T21:30+00:00",
-      "text": "How it works when model weights are loaded.\nThe saved training result is a large file. It is loaded into GPU memory before prompts are served. Answering then uses those weights without rewriting them.\nThat is why a model can be copied to another region and still answer in the same style.",
+      "text": "How an API version change reaches every caller.\nA field name changes, or a date format shifts. Software that copied yesterday's shape fails in a tidy, confusing way.\nThe doorway is shared. When it moves, every automation sitting on it feels the change at once.",
       "channels": [
         "threads"
       ],
@@ -1428,7 +1428,7 @@
     {
       "id": "x-20270114-0830",
       "at": "2027-01-14T08:30+00:00",
-      "text": "If the source document changes, the agent needs these checks.\n1. Is the document date stored beside the extract?\n2. Does a new date force a fresh read?\n3. Are old prices kept out of new drafts?\n4. Can a person see which copy was used?\nStale context looks like a model error. Often it is last month's file.\n\nWhere would a missing field show up first?",
+      "text": "Capacity is not only a chip count.\nNot really.\nGPUs need electricity, and a data centre has a fixed supply from the grid. The chips turn that electricity into heat.\nExtra hardware only helps if the building can feed it and carry the heat away. Capacity is a building limit before it is a model limit.\n\nIs the undo path tested before write access is granted?",
       "channels": [
         "threads"
       ],
@@ -1437,7 +1437,7 @@
     {
       "id": "x-20270114-0900",
       "at": "2027-01-14T09:00+00:00",
-      "text": "Checks for a duplicate CRM contact.\n1. Do the emails differ?\n2. Do the companies differ?\n3. Can a person see both rows?\n4. Is a merge only a suggestion?\nA bad merge is hard to unwind.",
+      "text": "How tool results should be shown first.\nThe agent calls a tool, reads what came back, and takes another step.\nA bad tool result can steer that next step, so the output should be shown before the write.\n\nIs the tool output visible before the agent writes?",
       "channels": [
         "x"
       ]
@@ -1445,7 +1445,7 @@
     {
       "id": "x-20270114-1530",
       "at": "2027-01-14T15:30+00:00",
-      "text": "How it works when temperature is changed.\nA low setting keeps the next token close to the most likely wording. A higher setting lets less likely tokens through.\nThe setting changes variety. It does not add a fact check.",
+      "text": "The last mile of an AI agent answer is ordinary software.\nAfter the GPU finishes, an API carries the text back. The app draws it on the screen. A cache may store it.\nWhen a reply never arrives, the model is only one suspect.",
       "channels": [
         "x"
       ]
@@ -1453,7 +1453,7 @@
     {
       "id": "x-20270114-1800",
       "at": "2027-01-14T18:00+00:00",
-      "text": "Most people think an AI agent retrains every time a prompt is sent. Not really.\nTraining already adjusted the weights. The reply is inference, one token at a time.",
+      "text": "Checks before widening an agent pilot.\n1. Are stopped jobs explained?\n2. Are draft edits small?\n3. Does the log name the record?\n4. Can a person pause it quickly?\nTwo dull weeks beat a wide launch on hope.\n\nDoes the nearby cache expire when the source changes?",
       "channels": [
         "x"
       ]
@@ -1461,7 +1461,7 @@
     {
       "id": "x-20270114-1900",
       "at": "2027-01-14T19:00+00:00",
-      "text": "How a source line works beside a task an AI agent extracts.\nThe original sentence stays next to the task. Look at the pricing page cannot quietly become rewrite the pricing page.\nThe drift becomes visible in one glance.",
+      "text": "Handoff notes matter when an agent cannot finish.\nThe person joining should see what was tried, what was found, and what was missing.\nWithout that note, the next person starts from a blank page and the gathered facts are wasted.",
       "channels": [
         "threads"
       ],
@@ -1470,7 +1470,7 @@
     {
       "id": "x-20270114-2130",
       "at": "2027-01-14T21:30+00:00",
-      "text": "Most people think a successful automation is one that never stops. Not really.\nA stop on a missing field is a successful safety path. A guessed value that keeps the job moving is the failure.",
+      "text": "A stopped job should leave these four traces.\n1. The input that arrived.\n2. The field that was missing.\n3. The record that was left unchanged.\n4. The person who can restart it.\nA stop without those traces is just a silence.\nAn AI agent should leave those traces.",
       "channels": [
         "threads"
       ],
@@ -1479,7 +1479,7 @@
     {
       "id": "x-20270115-0830",
       "at": "2027-01-15T08:30+00:00",
-      "text": "Storage and compute are different bills in the cloud. Storage holds the logs and the weights. Compute is the running work, including GPU time while a model answers. An idle GPU is expensive to keep ready.\n\nWhat would the stop message need to name?",
+      "text": "Log fields ranked by how much they help a later review.\n1. What the agent was asked to do\n2. Which record it touched\n3. The source line it used\n4. What it changed\n5. Whether a person approved it\nA log that only says done cannot settle an argument later.\n\nCan the serving site name its power limit?",
       "channels": [
         "threads"
       ],
@@ -1488,7 +1488,7 @@
     {
       "id": "x-20270115-0900",
       "at": "2027-01-15T09:00+00:00",
-      "text": "Edit rate is a plain measure of an AI agent draft.\nIf almost every draft is rewritten, the agent is not saving the time it appears to save.\nSmall rare edits are the better sign.",
+      "text": "Weekly checks for a live agent, ranked by payoff.\n1. Read five random actions\n2. Count stopped jobs\n3. Count rewritten drafts\n4. Confirm the off switch still works\nA vague sense that the automation is fine is not a check.",
       "channels": [
         "x"
       ]
@@ -1496,7 +1496,7 @@
     {
       "id": "x-20270115-1530",
       "at": "2027-01-15T15:30+00:00",
-      "text": "Layers to an AI model, ranked from near to far.\n1. The app on the screen\n2. The API that carries the prompt\n3. The cloud region that receives it\n4. The server and GPU that run it\nA failed reply can sit in any layer.",
+      "text": "An agent that never stops is often treated as the helpful one. A stop on a missing field is the safer path.\nA guessed value keeps the job moving and hides the gap.\nEmpty is easier to notice than plausible.",
       "channels": [
         "x"
       ]
@@ -1504,7 +1504,7 @@
     {
       "id": "x-20270115-1800",
       "at": "2027-01-15T18:00+00:00",
-      "text": "How a leftover pile works when an AI agent sorts an inbox.\nMessages that do not fit a neat label wait there for a person.\nIf the pile is always empty, the labels may be too loose.\n\nWhich record would confirm the change?",
+      "text": "An AI agent should be rehearsed with a dry run.\nThe job walks the path and writes nothing. The log can show which field it would have changed.\nThat rehearsal is cheaper than discovering the path on a live row.",
       "channels": [
         "x"
       ]
@@ -1512,7 +1512,7 @@
     {
       "id": "x-20270115-1900",
       "at": "2027-01-15T19:00+00:00",
-      "text": "Ways text can fail to fit a context window, ranked.\n1. The note is longer than the window\n2. Earlier turns already filled it\n3. A dense table used more tokens than expected\n4. A recap dropped the original brief\nThe window is a hard edge. Text outside it is simply not in view.",
+      "text": "A long prompt library is often treated as a mature setup. A short library the team actually uses is easier to keep consistent.\nFifty unused prompts do not make an agent more reliable.\nThe useful set is the one people still open.",
       "channels": [
         "threads"
       ],
@@ -1521,7 +1521,7 @@
     {
       "id": "x-20270115-2130",
       "at": "2027-01-15T21:30+00:00",
-      "text": "How it works when a GPU and a CPU share an AI server.\nThe CPU runs the general program. The GPU runs the heavy repeated maths. Training and answering both lean on that split.\nThe two chips often sit in the same machine. One does not replace the other.",
+      "text": "How a standing brief differs from the prompt of the moment.\nThe brief holds the role and the limits. The prompt holds the request in front of the model now.\nIf those two conflict, the answer can wobble. A clear brief keeps the model from guessing the role on every turn.",
       "channels": [
         "threads"
       ],
@@ -1530,7 +1530,7 @@
     {
       "id": "x-20270116-0830",
       "at": "2027-01-16T08:30+00:00",
-      "text": "Edge computing is easier to picture with four checks.\n1. Did part of the work stay near the user?\n2. Was a cache involved?\n3. Did a small local model handle the step?\n4. Did the large cluster still do the heavy training?\nNearby work is about the wait. It does not replace the bigger buildings.\n\nHow old is the source note behind this?",
+      "text": "Not every model must run remotely.\nNot really.\nA small model can run on a laptop or a phone, which keeps the prompt local and cuts the network wait.\nThe trade is size. A device cannot hold the largest models that a data centre can. For small private jobs, the local path can still be the better fit.\n\nWould a marked hard question still pass after quantisation?",
       "channels": [
         "threads"
       ],
@@ -1539,7 +1539,7 @@
     {
       "id": "x-20270116-0900",
       "at": "2027-01-16T09:00+00:00",
-      "text": "Checks for where an AI answer was made.\n1. Which cloud region received the prompt?\n2. Was a cache used?\n3. Did the API return an error?\n4. Did the app fail to draw the text?\nThe model is only one suspect.",
+      "text": "How permission scopes keep writes narrow.\nReading a queue is not the same as writing a live price.\nAn AI agent with narrow scope limits the damage if a step goes wrong.\n\nCan this agent write a field the job never needed?",
       "channels": [
         "x"
       ]
@@ -1547,7 +1547,7 @@
     {
       "id": "x-20270116-1530",
       "at": "2027-01-16T15:30+00:00",
-      "text": "How it works when two models count the same sentence.\nEach tokenizer splits text in its own way. Spaces and rare words can land in different pieces.\nThat is why token counts do not always match.",
+      "text": "Every live automation needs a named owner.\nSomeone has to know who checks it on Friday, and who can pause it when the path breaks.\nWithout a name, the workflow becomes a rumour that usually works.",
       "channels": [
         "x"
       ]
@@ -1555,7 +1555,7 @@
     {
       "id": "x-20270116-1800",
       "at": "2027-01-16T18:00+00:00",
-      "text": "Most people think a success note means the destination changed. Not really.\nIf the folder does not show the email, or the CRM row still has the old value, the job is not finished.",
+      "text": "Demo results need a harder evaluation.\n1. Are the questions known in advance?\n2. Is there a marked right answer?\n3. Are hard cases included?\nA single demo is not an evaluation.\nA single demo is not an AI evaluation.",
       "channels": [
         "x"
       ]
@@ -1563,7 +1563,7 @@
     {
       "id": "x-20270116-1900",
       "at": "2027-01-16T19:00+00:00",
-      "text": "How an AI agent should ask for approval on a live write.\nIt shows the record, the field, the old value and the new value. The write waits.\nThe wait is short if the proposal is clear. It is expensive if the write already happened.",
+      "text": "A dry run is a rehearsal, not a live write.\nThe automation walks the path and leaves the record unchanged. The log shows what it would have done.\nThat is the cheapest moment to catch a bad mapping.",
       "channels": [
         "threads"
       ],
@@ -1572,7 +1572,7 @@
     {
       "id": "x-20270116-2130",
       "at": "2027-01-16T21:30+00:00",
-      "text": "Most people think inference and training are two names for the same run. Not really.\nTraining builds the weights. Inference uses them to answer a prompt. Mixing the two makes every chat look more expensive, and more magical, than it is.",
+      "text": "An evaluation set needs these four pieces.\n1. Questions known in advance.\n2. A marked right answer.\n3. Hard cases, not only easy ones.\n4. A person reviewing the misses.\nA single demo cannot stand in for that set.\nA single demo cannot stand in for an AI evaluation.",
       "channels": [
         "threads"
       ],
@@ -1581,7 +1581,7 @@
     {
       "id": "x-20270117-0830",
       "at": "2027-01-17T08:30+00:00",
-      "text": "The best automation notes are written for the person who was not in the room. What starts the job. What the agent may change. What it must never change. Who to call when it stops.\n\nWhere would a missing field show up first?",
+      "text": "Pilot scopes ranked from narrow to wide.\n1. One queue\n2. One field\n3. One team\n4. One department\nA narrow pilot makes stops and edits countable.\n\nCan the off switch be found by someone who did not build the job?\nA narrow AI agent pilot makes stops countable.",
       "channels": [
         "threads"
       ],
@@ -1590,7 +1590,7 @@
     {
       "id": "x-20270117-0900",
       "at": "2027-01-17T09:00+00:00",
-      "text": "The cloud is still a building full of computers. Servers sit in racks, power arrives through heavy cables, and cooling runs all day. The name sounds weightless. The work is not.",
+      "text": "Pilot scopes for an AI agent, ranked from narrow to wide.\n1. One queue\n2. One field\n3. One team\n4. One department\nA narrow pilot makes stops and edits countable.\n\nWould a wider pilot hide the stops this log now shows?",
       "channels": [
         "x"
       ]
@@ -1598,7 +1598,7 @@
     {
       "id": "x-20270117-1530",
       "at": "2027-01-17T15:30+00:00",
-      "text": "Signs an AI agent can widen a pilot, ranked.\n1. Stops are rare and explained\n2. Draft edits are small\n3. Logs name the record touched\n4. A person can pause it quickly\nMore inboxes will not tidy a messy pilot.",
+      "text": "Day one autofile is often treated as the brave start. A week of suggestions, checked by a person, teaches more.\nSilent moves hide the misses until the wrong item is buried.\nThe slower start is easier to audit for an AI agent.",
       "channels": [
         "x"
       ]
@@ -1606,7 +1606,7 @@
     {
       "id": "x-20270117-1800",
       "at": "2027-01-17T18:00+00:00",
-      "text": "How an AI agent should close the loop.\nIf it filed an email, the folder should show the message. If it prepared a CRM update, the record should show the new value.\nA success note without a visible change is not finished.",
+      "text": "An AI agent that cannot finish should hand off the facts already gathered.\nThe person joining should not have to start from a blank page.\nA short note of what was tried, and what was missing, is the useful part.",
       "channels": [
         "x"
       ]
@@ -1614,7 +1614,7 @@
     {
       "id": "x-20270117-1900",
       "at": "2027-01-17T19:00+00:00",
-      "text": "Pilot scopes for an AI agent, ranked from narrow to wide.\n1. One inbox\n2. One CRM field\n3. One team\n4. One department\nA narrow pilot makes stops and edits countable. A wide launch hides them.",
+      "text": "Day one write access is often treated as the real start. Suggestions already save time.\nWrite access can wait until those suggestions stay accurate.\nThe first mistakes stay cheaper if they remain drafts.\nThe first AI agent mistakes stay cheaper as drafts.",
       "channels": [
         "threads"
       ],
@@ -1623,7 +1623,7 @@
     {
       "id": "x-20270117-2130",
       "at": "2027-01-17T21:30+00:00",
-      "text": "How it works when a long document meets a context window.\nThe model can only see a limited stretch of tokens. Text outside that stretch is not in view, even if it was in the uploaded file.\nA detail from the first page can vanish by page twenty for that reason.",
+      "text": "How safety filters wrap a model without changing the weights.\nA product can block some requests, rewrite some answers, or refuse a tool action. The underlying model may still be capable of the raw continuation.\nThat is why two products using similar models can behave differently. The filter is part of the product, not a hidden change to the weights.",
       "channels": [
         "threads"
       ],
@@ -1632,7 +1632,7 @@
     {
       "id": "x-20270118-0830",
       "at": "2027-01-18T08:30+00:00",
-      "text": "A stopped AI job should leave these four traces.\n1. The input that arrived.\n2. The field that was missing.\n3. The record that was left unchanged.\n4. The person who can restart it.\nA stop without those traces is just a silence.\n\nWhat would a safe pause look like here?",
+      "text": "An automation cannot run well without an owner.\nNot really.\nSomeone checks the log on Friday. Someone knows what happens when the path breaks. Someone can pause the job.\nWithout a name, the workflow lives in one person's head and becomes a rumour for everyone else.\n\nDoes the model card name a job the model should refuse?",
       "channels": [
         "threads"
       ],
@@ -1641,7 +1641,7 @@
     {
       "id": "x-20270118-0900",
       "at": "2027-01-18T09:00+00:00",
-      "text": "Checks before an AI agent files a sales email.\n1. Is the company name present?\n2. Is there already a matching contact?\n3. Is the folder only a suggestion?\n4. Is the action logged?\nA missing name is a stop, not a guess.",
+      "text": "How a GPU and a CPU share an AI agent server.\nThe CPU runs the general program. The GPU runs the heavy repeated maths.\nTraining and answering both lean on that split. One chip does not replace the other.\n\nWhich chip is doing the repeated maths on this server?",
       "channels": [
         "x"
       ]
@@ -1649,7 +1649,7 @@
     {
       "id": "x-20270118-1530",
       "at": "2027-01-18T15:30+00:00",
-      "text": "How it works when a prompt is answered in a cloud region.\nThe request lands on servers in a physical place. Distance adds wait.\nThe cloud is a map of buildings, not one floating machine.",
+      "text": "Edit rate is a plain measure of an agent draft.\nIf almost every draft is rewritten, the agent is not saving the time it appears to save.\nSmall rare edits are the better sign.",
       "channels": [
         "x"
       ]
@@ -1657,7 +1657,7 @@
     {
       "id": "x-20270118-1800",
       "at": "2027-01-18T18:00+00:00",
-      "text": "Most people think an AI agent fails only when it crashes. Not really.\nIt can repeat the training cases and still stumble on a new sentence that says the same thing.",
+      "text": "Checks before an agent calls a tool.\n1. Is the tool result shown?\n2. Can the agent stop if the result is empty?\n3. Is the call logged?\n4. Can a person refuse the next step?\nA tool loop without those checks is hard to audit.",
       "channels": [
         "x"
       ]
@@ -1665,7 +1665,7 @@
     {
       "id": "x-20270118-1900",
       "at": "2027-01-18T19:00+00:00",
-      "text": "How a named owner works for a live automation.\nSomeone checks it on Friday. Someone knows what happens when the label list changes. Someone can pause it.\nWithout a name, the workflow becomes a rumour that usually works.",
+      "text": "Undo is part of giving an agent write access.\nA wrong value is cheaper to reverse if the last actions can be rolled back together.\nWithout that path, every mistake becomes a manual repair, and the time saved by the agent disappears.",
       "channels": [
         "threads"
       ],
@@ -1674,7 +1674,7 @@
     {
       "id": "x-20270118-2130",
       "at": "2027-01-18T21:30+00:00",
-      "text": "Most people think a long prompt library is the mark of a mature AI agent. Not really.\nA short library the team actually uses is easier to keep consistent. Fifty unused prompts do not make the agent more reliable.",
+      "text": "Tool calls are easier to audit with these checks.\n1. Is the tool result shown?\n2. Can the agent stop if the result is empty?\n3. Is the call logged?\n4. Can a person refuse the next step?\nA loop that hides the tool result is hard to trust.",
       "channels": [
         "threads"
       ],
@@ -1683,7 +1683,7 @@
     {
       "id": "x-20270119-0830",
       "at": "2027-01-19T08:30+00:00",
-      "text": "Safety filters sit around a model, not inside the chat bubble. A product can block some requests or refuse a tool action. Two products using similar models can behave differently for that reason.\n\nWhich record would confirm the change?",
+      "text": "Failure costs ranked by how hard they are to unwind.\n1. A wrong internal label\n2. A draft with a missing date\n3. A stored field overwritten\n4. A message already sent\nThe ranking is about unwind time. A sent message has already left.\n\nCan the weekly review be done from the log alone?\nThe ranking is about AI automation unwind time.",
       "channels": [
         "threads"
       ],
@@ -1692,7 +1692,7 @@
     {
       "id": "x-20270119-0900",
       "at": "2027-01-19T09:00+00:00",
-      "text": "An AI agent with more access than the job needs has a larger blast radius. Filing an email does not require permission to edit prices. Narrow access is part of the design.",
+      "text": "Limits that cap how many AI agent answers a site can serve, ranked.\n1. Power from the grid\n2. Cooling for the racks\n3. GPU memory\n4. Network capacity\nA new model name does not raise those limits. The building does.\n\nCan the building name the power ceiling for these answers?",
       "channels": [
         "x"
       ]
@@ -1700,7 +1700,7 @@
     {
       "id": "x-20270119-1530",
       "at": "2027-01-19T15:30+00:00",
-      "text": "Settings that change an LLM reply, ranked.\n1. The prompt itself\n2. What sits in the context window\n3. Temperature\n4. The model size\nTemperature changes the next token. It does not add a fact check.",
+      "text": "More access is often treated as more usefulness for an AI agent on day one. Suggestions already save time.\nWrite access can wait until those suggestions stay accurate.\nThe blast radius stays smaller while the agent is still learning the job.",
       "channels": [
         "x"
       ]
@@ -1708,7 +1708,7 @@
     {
       "id": "x-20270119-1800",
       "at": "2027-01-19T18:00+00:00",
-      "text": "How a narrow pilot works for an AI agent.\nOne inbox, one CRM field, one team, two weeks. Count stops, edits and surprises.\nDull and reliable is the result worth widening.\n\nHow old is the source note behind this?",
+      "text": "How weight loading delays the first reply.\nThe saved training result is a large file. It is loaded into GPU memory first.\nAnswering then uses those weights without rewriting them.",
       "channels": [
         "x"
       ]
@@ -1716,7 +1716,7 @@
     {
       "id": "x-20270119-1900",
       "at": "2027-01-19T19:00+00:00",
-      "text": "Placements for a model, ranked by how local the prompt stays.\n1. On the device\n2. In a nearby edge machine\n3. In a regional cloud\n4. In a distant training style cluster used for serving\nA device cannot hold the largest models. Local still wins on privacy and wait for small jobs.",
+      "text": "A demo is often treated as an evaluation. A demo shows one clean path.\nAn evaluation uses known questions, including hard ones, and marks the misses.\nOne impressive reply does not tell you how the model behaves on the next awkward case.",
       "channels": [
         "threads"
       ],
@@ -1725,7 +1725,7 @@
     {
       "id": "x-20270119-2130",
       "at": "2027-01-19T21:30+00:00",
-      "text": "How it works when power caps AI capacity.\nGPUs need electricity, and a data centre has a fixed supply from the grid. Extra chips only help if cooling can carry the heat.\nThat is why new AI buildings are discussed in megawatts as well as in model names.",
+      "text": "How undo belongs beside write access.\nOnce an AI agent can change a live record, a wrong value needs a reverse path. Rolling back the last actions together is cheaper than repairing each row by hand.\nWrite access without undo turns every mistake into a manual job, and the time saved by the agent disappears.",
       "channels": [
         "threads"
       ],

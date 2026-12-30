@@ -35,6 +35,8 @@ Duplicate safety:
     question, myth versus fact used sometimes, formats rotated so the same
     format does not repeat on consecutive slots on one platform, rankings
     only occasionally, no Let me explain, no haha, no links, no personal views,
+  * unpublished posts are also skipped when two of them share the same closing
+    line, or the same first four words of the first line,
   * only six scheduler slots are ever pushed to Buffer: Threads 08:30, 19:00
     and 21:30 UK, X 09:00, 15:30 and 18:00 UK. The owner's 13:00 UK posts are
     left alone. Queued scheduler posts in any other slot are deleted.
@@ -224,7 +226,16 @@ def detect_format(text):
     raw = text or ""
     low = raw.lower()
     first = first_line(raw).lower()
-    if "most people think" in low or "not really" in low:
+    if (
+        "most people think" in low
+        or "not really" in low
+        or "often treated" in low
+        or "often assumed" in low
+        or "often pictured" in low
+        or "often described" in low
+        or "often sold" in low
+        or "often given" in low
+    ):
         return "myth"
     if "ranked" in first or first.endswith("ranked") or "ranking" in first:
         return "ranking"
@@ -247,6 +258,42 @@ def content_ok(text):
     if "-" in stripped or "—" in raw or "–" in raw:
         return False
     return True
+
+
+def first_four_words(text):
+    words = first_line(text).split()
+    return " ".join(words[:4]).lower()
+
+
+def closing_line(text):
+    return last_line(text).lower()
+
+
+def uniqueness_failures(posts, now):
+    """Return ids of unpublished posts that share a closing line or first four words."""
+    future = []
+    for post in posts:
+        try:
+            due = parse_time(post["at"])
+        except Exception:
+            continue
+        if due > now:
+            future.append(post)
+    openers = {}
+    closers = {}
+    bad = set()
+    for post in future:
+        pid = post.get("id") or ""
+        opener = first_four_words(post.get("text"))
+        closer = closing_line(post.get("text"))
+        if opener:
+            openers.setdefault(opener, []).append(pid)
+        if closer:
+            closers.setdefault(closer, []).append(pid)
+    for group in list(openers.values()) + list(closers.values()):
+        if len(group) > 1:
+            bad.update(group)
+    return bad
 
 
 def threads_topic(post_topic, default):
@@ -566,6 +613,7 @@ def main():
     topic_overrides = {}
     seen_ids = set()
     x_skipped = 0
+    duplicate_ids = uniqueness_failures(planned, now_utc())
     for p in planned:
         pid = p.get("id") or ""
         try:
@@ -590,6 +638,9 @@ def main():
             continue
         if due > now_utc() and not content_ok(p.get("text")):
             problems.append(f"{pid}: content rules failed, skipped")
+            continue
+        if due > now_utc() and pid in duplicate_ids:
+            problems.append(f"{pid}: duplicate closing line or first four words, skipped")
             continue
         for ch in selected:
             if due > now_utc() and not allowed_slot(ch, due):

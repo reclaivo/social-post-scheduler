@@ -754,7 +754,7 @@
       "status": "scheduled",
       "due_at": "2026-12-30T19:00:00+00:00",
       "recorded_at": "2026-12-27T15:42:21+00:00",
-      "text": "An AI model never writes a full answer in one go.\n\nIt builds it one small piece at a time.\n\nLarge language models, such as those from @openai, split text into pieces called tokens. During training, the model learns patterns from huge amounts of text. When you send a prompt, it predicts the most likely next token, adds it, and repeats until the answer is complete.\n\nHow would you explain an LLM to someone new to AI?"
+      "text": "A short checklist for the first live week of an AI agent.\n1. Read five actions at random each day.\n2. Count the jobs it stopped, and read why.\n3. Count the drafts a person rewrote.\n4. Confirm the pause switch still works.\nIf those four stay dull and clear, the agent is earning trust. If any one of them is a mystery, the agent is not ready to run wider.\n\nWhich of these checks is missing today?"
     },
     "x-20261229-1530|x": {
       "state": "deleted",
@@ -769,7 +769,7 @@
       "status": "scheduled",
       "due_at": "2026-12-31T08:30:00+00:00",
       "recorded_at": "2026-12-27T20:02:02+00:00",
-      "text": "What happens when two emails ask for the same thing in different words?\n\nInbox sorting looks simple until that moment. An AI agent can group those messages, yet the labels still need a check. A sales enquiry filed as a newsletter is a quiet miss.\n\nWhich inbox label would you check first?"
+      "text": "A short how it works list for tokens.\n1. The prompt is split into pieces.\n2. The model scores likely next pieces.\n3. One piece is added.\n4. The loop repeats until the answer ends.\nThat is the whole writing process. There is no separate moment where the full paragraph appears at once.\n\nWhat would the stop message need to name?"
     },
     "x-20261229-1800|x": {
       "state": "created",
@@ -792,7 +792,7 @@
       "status": "scheduled",
       "due_at": "2026-12-31T19:00:00+00:00",
       "recorded_at": "2026-12-28T11:24:19+00:00",
-      "text": "A chatbot answers. An AI agent takes a step.\n\nThe difference shows up after the reply. A chatbot can explain how to update a CRM record. An agent can open the record, write the new value, and leave a note of what changed.\n\nThat extra step is useful, and it is also where a wrong value can spread.\n\nWhere would you want an agent to stop and wait?"
+      "text": "How an AI agent differs from a chatbot.\nA chatbot answers. An agent takes a step after the reply. It can open a CRM record, write a new value, and leave a note of what changed.\nThat extra step is useful, and it is also where a wrong value can spread. The stop before the write is part of the design, not a delay for its own sake.\n\nWhere would this step fail first?"
     },
     "x-20261230-1100|x": {
       "state": "deleted",
@@ -814,7 +814,7 @@
       "status": "scheduled",
       "due_at": "2026-12-30T18:00:00+00:00",
       "recorded_at": "2026-12-28T19:19:25+00:00",
-      "text": "An AI agent can draft the follow up after a sales call.\n\nThe useful pause sits just before send. A wrong name or a missing date is easier to catch in a draft.\n\nWould you keep that pause on every draft?"
+      "text": "Most people think an AI agent is ready once the demo looks clean. Not really.\nLive mail has missing names and contacts that already exist twice.\nThe demo proves the happy path. It does not prove the stop path."
     },
     "x-20270101-0830|threads": {
       "state": "created",
@@ -822,7 +822,7 @@
       "status": "scheduled",
       "due_at": "2027-01-01T08:30:00+00:00",
       "recorded_at": "2026-12-28T19:19:26+00:00",
-      "text": "Have you ever seen a workflow break because an API field moved?\n\nAn API is a doorway between two pieces of software. One system asks. The other answers in a set shape.\n\nAI automation often sits on top of those doorways. If the doorway changes, the automation feels it first.\n\nWhich doorway in your tools feels most fragile?"
+      "text": "An AI agent that drafts a sales reply still needs the last customer line in view.\nIf the draft answers a different question, the polish does not matter.\nThe useful check is to read the request, then read the draft, then decide.\n\nWhere does this show up in a live inbox?"
     },
     "x-20270101-1900|threads": {
       "state": "created",
@@ -830,7 +830,7 @@
       "status": "scheduled",
       "due_at": "2027-01-01T19:00:00+00:00",
       "recorded_at": "2026-12-28T19:19:26+00:00",
-      "text": "The safest AI automation often has a pause in it.\n\nThe agent gathers the details, drafts the change, and waits. A person reads the draft, then the change goes through.\n\nThat pause looks slow on a demo. In a live CRM or inbox, it is the step that stops a wrong value from spreading to the next system.\n\nWhere would a pause save you the most cleanup?"
+      "text": "First jobs for an AI agent, ranked by clarity.\n1. Label incoming email\n2. Extract a date and a name\n3. Draft a reply for review\n4. Prepare a CRM update\n5. Send only after a check\nA job with a written path is a kinder first job than a whole department.\n\nWhich item on this list is hardest to check?"
     },
     "x-20261231-0900|x": {
       "state": "created",
@@ -838,7 +838,7 @@
       "status": "scheduled",
       "due_at": "2026-12-31T09:00:00+00:00",
       "recorded_at": "2026-12-28T20:51:28+00:00",
-      "text": "Why do tiny wording changes shift an AI answer?\n\nTokens are smaller than most people expect. A short word can be one token. A longer word can split.\n\nDid you know models read tokens, not whole sentences?"
+      "text": "Checks before an AI agent trusts its own answer.\n1. Ask for the source line.\n2. Ask what it is unsure about.\n3. Compare with the original document.\n4. Try a shorter prompt.\nA fluent tone is not a source. The document is."
     },
     "x-20261231-1800|x": {
       "state": "created",
@@ -846,7 +846,7 @@
       "status": "scheduled",
       "due_at": "2026-12-31T18:00:00+00:00",
       "recorded_at": "2026-12-28T20:51:28+00:00",
-      "text": "Meeting notes hide tasks in ordinary sentences.\n\nAn AI agent that turns every suggestion into a task invents work nobody agreed.\n\nAsk it to separate decisions from ideas.\n\nDo your notes mix decisions with loose ideas?"
+      "text": "Most people think a faster AI agent is always the better agent. Not really.\nA fast wrong CRM update spreads. A draft a person can read in ten seconds often saves more time than it costs."
     },
     "x-20270101-0900|x": {
       "state": "created",
@@ -854,7 +854,7 @@
       "status": "scheduled",
       "due_at": "2027-01-01T09:00:00+00:00",
       "recorded_at": "2026-12-28T20:51:28+00:00",
-      "text": "Updating a CRM record is a small job with a long tail.\n\nAn AI agent can write the new number in seconds. The check is whether it updated the right contact.\n\nWhich CRM field causes the most duplicate trouble?"
+      "text": "Every chatbot answer uses electricity in a building you will never see. Data centres now pick their sites around power first and land second. The part of AI you see is the cheap part."
     },
     "x-20270101-1800|x": {
       "state": "created",
@@ -862,7 +862,7 @@
       "status": "scheduled",
       "due_at": "2027-01-01T18:00:00+00:00",
       "recorded_at": "2026-12-28T20:51:28+00:00",
-      "text": "Caching keeps a copy closer to the person who asked.\n\nThe first request may go a long way. The next one can use the stored copy.\n\nHave you noticed a second load arriving quicker?"
+      "text": "How an AI agent should handle a missing field.\nIt stops. It names the gap. It leaves the record unchanged.\nA guessed company name is harder to spot than an empty field.\n\nHow old is the source note behind this?"
     },
     "x-20270102-0900|x": {
       "state": "created",
@@ -870,7 +870,7 @@
       "status": "scheduled",
       "due_at": "2027-01-02T09:00:00+00:00",
       "recorded_at": "2026-12-29T13:03:58+00:00",
-      "text": "A prompt is just the text you send in.\n\nThe model does not keep last week unless that text is still in view. Each chat starts from what you paste.\n\nWhat do you usually forget to put in a prompt?"
+      "text": "Checks for meeting notes an AI agent turns into tasks.\n1. Is the owner named?\n2. Is the date a real commitment?\n3. Is the source sentence kept?\n4. Did a suggestion become a task?\nAn idea is not yet a task."
     },
     "x-20270102-0830|threads": {
       "state": "created",
@@ -878,7 +878,7 @@
       "status": "scheduled",
       "due_at": "2027-01-02T08:30:00+00:00",
       "recorded_at": "2026-12-29T13:03:59+00:00",
-      "text": "A sales reply can look finished and still miss the question that was asked.\n\nAn AI agent can draft the reply from the thread. The check is simple. Read the last customer line, then read the draft. If the draft answers a different question, the polish does not matter.\n\nWould you rather see the draft beside the original email?"
+      "text": "Before an AI agent merges two CRM contacts, check these.\n1. The emails differ or match.\n2. The companies differ or match.\n3. A person can see both rows.\n4. The merge is a suggestion, not a silent write.\nSuggest is the key word. A bad merge is hard to unwind.\n\nWhere would a missing field show up first?"
     },
     "x-20270102-1800|x": {
       "state": "created",
@@ -886,7 +886,7 @@
       "status": "scheduled",
       "due_at": "2027-01-02T18:00:00+00:00",
       "recorded_at": "2026-12-29T20:45:46+00:00",
-      "text": "An AI agent that extracts tasks needs a source line.\n\nWithout the original sentence, \"look at the pricing page\" can become \"rewrite the pricing page\".\n\nWould a source line change how you trust the list?"
+      "text": "Most people think a short prompt means an AI agent uses little compute. Not really.\nThe model weights still have to sit in memory. A one line question can wake a large model on a heavy GPU."
     },
     "x-20270103-0900|x": {
       "state": "created",
@@ -894,7 +894,7 @@
       "status": "scheduled",
       "due_at": "2027-01-03T09:00:00+00:00",
       "recorded_at": "2026-12-29T20:45:46+00:00",
-      "text": "An AI agent needs a stop rule.\n\nWithout one, it can draft, revise, and draft again, and still not ask whether the job is done.\n\nWhat stop rule would you give an inbox agent?"
+      "text": "An AI agent that never stops is not being helpful. It is guessing past the point where the input ran out. The empty field was the signal.\n\nWhere does this show up in a live inbox?"
     },
     "x-20270102-1900|threads": {
       "state": "created",
@@ -902,7 +902,7 @@
       "status": "scheduled",
       "due_at": "2027-01-02T19:00:00+00:00",
       "recorded_at": "2026-12-29T20:45:46+00:00",
-      "text": "How long should an AI agent wait before it asks for help?\n\nSome jobs stall because a field is missing. Some stall because two records share a name. A useful agent stops and says why, rather than guessing and moving on.\n\nThe wait is not wasted if the stop note is clear.\n\nWhen an agent pauses, do you want a reason or just a retry?"
+      "text": "How a pause before send protects a sales draft.\nThe AI agent can pull the name, the date and the next step from the thread. A person can still catch a wrong name or a promise the team cannot keep.\nThe pause looks slow on a demo. In a live inbox it is the step that stops a bad draft from leaving.\n\nWhere would this step fail first?"
     },
     "x-20270103-0830|threads": {
       "state": "created",
@@ -910,7 +910,7 @@
       "status": "scheduled",
       "due_at": "2027-01-03T08:30:00+00:00",
       "recorded_at": "2026-12-29T20:45:46+00:00",
-      "text": "Which is the heavier job, training a model or answering a prompt?\n\nTraining happens first, over huge amounts of text, and it can take a long time on many GPUs. Answering happens later, one prompt at a time.\n\nThe model you chat with is using patterns learned earlier. It is not retraining itself on your sentence in that moment.\n\nWhich of those two jobs did you picture first?"
+      "text": "An AI agent waiting on a slow reply should not guess the rest.\nSome of the wait is the model. Some of it is the network. Some of it is a busy server.\nA pause with a reason is better than a filled gap.\n\nWhere does this show up in a live inbox?"
     }
   }
 }

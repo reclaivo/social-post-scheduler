@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Future posts must follow the published content rules.
+
+Run: python3 tests/test_content.py
+"""
+import datetime as dt
+import json
+import os
+import sys
+import unittest
+from collections import defaultdict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+
+import topup  # noqa: E402
+
+KEEP = {"x-20261230-0830", "x-20261230-0900"}
+
+
+class ContentRuleTests(unittest.TestCase):
+    def test_blocked_phrases_fail(self):
+        self.assertFalse(topup.content_ok("Let me explain. An AI agent can draft a reply."))
+        self.assertFalse(topup.content_ok("An AI agent can draft a reply, haha."))
+        self.assertFalse(topup.content_ok("See https://example.com for the AI agent notes."))
+        self.assertFalse(topup.content_ok("I think an AI agent should send the draft."))
+        self.assertFalse(topup.content_ok("Easiest first. Which would you start with?"))
+
+    def test_plain_ai_post_passes(self):
+        self.assertTrue(topup.content_ok(
+            "An AI agent should stop when a required field is missing."
+        ))
+
+    def test_unpublished_posts_follow_content_rules(self):
+        now = dt.datetime.now(dt.timezone.utc)
+        with open(os.path.join(ROOT, "posts", "posts.json"), encoding="utf-8") as f:
+            planned = json.load(f)["posts"]
+        future = [p for p in planned if topup.parse_time(p["at"]) > now]
+        self.assertGreater(len(future), 0)
+        bad = [p["id"] for p in future if not topup.content_ok(p["text"])]
+        self.assertEqual(bad, [])
+
+        rewritten = [p for p in future if p["id"] not in KEEP]
+        questions = [p["id"] for p in rewritten if topup.ends_with_question(p["text"])]
+        share = len(questions) / len(rewritten)
+        self.assertGreaterEqual(share, 0.25)
+        self.assertLessEqual(share, 0.40)
+
+        by_channel = defaultdict(list)
+        for post in future:
+            by_channel[post["channels"][0]].append(post)
+        for channel, rows in by_channel.items():
+            rows = sorted(rows, key=lambda p: p["at"])
+            for left, right in zip(rows, rows[1:]):
+                self.assertNotEqual(
+                    topup.detect_format(left["text"]),
+                    topup.detect_format(right["text"]),
+                    f"{channel} {left['id']} and {right['id']}",
+                )
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

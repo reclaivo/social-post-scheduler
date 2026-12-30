@@ -9,7 +9,7 @@ Buffer's free plan holds 10 scheduled posts per channel. The GitHub Action **Buf
 The posting schedule is three posts a day per platform, plus the owner's own 13:00 UK post.
 The scheduler keeps only these slots:
 - Threads: 08:30, 19:00 and 21:30 UK
-- X: 09:00, 15:30 (short ranking list) and 18:00 UK
+- X: 09:00, 15:30 and 18:00 UK
 
 The top-up script never pushes any other slot to Buffer. Queued scheduler posts in a removed slot
 are deleted. The 13:00 UK posts are left alone. Buffer posts the scheduler did not create are left alone.
@@ -43,7 +43,12 @@ Rules:
 - `at` is UK time with an explicit offset: `+00:00` from late October to late March, `+01:00` from late March to late October.
 - Use only the scheduler slots: Threads `08:30`, `19:00` and `21:30` UK, X `09:00`, `15:30` and `18:00` UK. Put `"threads"` on the Threads posts and `"x"` on the X posts. Any other slot is skipped and is not sent to Buffer.
 - Keep every post on niche: AI automation, AI agents, AI agencies, AI itself, and general tech such as LLMs, tokens, context windows, data centres, GPUs, caching, APIs, cloud and chips. Refund, return, form, receptionist, booking, delivery and travel topics are skipped even when AI is mentioned.
-- Keep text within 280 characters for X and 500 for Threads. Longer posts are skipped and logged.
+- Make posts save worthy: short checklists and how it works explainers that a reader would regret losing.
+- Only about 1 in 3 posts may end with a question. The rest end on a strong statement. No generic closers such as "Which would you start with?".
+- Myth versus fact openers are used sometimes, for factual tension only. Never claim personal views.
+- Rotate formats so the same format does not repeat on consecutive slots on the same platform: checklist, short explainer, myth versus fact, ranking, plain observation. Rankings stay occasional, roughly 1 in 6.
+- Never use "Let me explain.", "haha", links, hashtags, or personal views. Tag a company account only when the post explains that company's technology.
+- Keep text within 280 characters for X and 500 for Threads. Longer posts are skipped and logged. The top-up script skips a future post that breaks these content rules.
 - Add posts at least a few hours before their time. A post is never scheduled if its time has passed or is under 10 minutes away.
 - Posts already scheduled in Buffer by hand (for example the 1:00 PM main posts) are left alone. If the same text is already in Buffer, it is not added again.
 

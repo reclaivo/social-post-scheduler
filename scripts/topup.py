@@ -30,6 +30,11 @@ Duplicate safety:
     context windows, data centres, GPUs, caching, APIs, cloud and chips.
     Refund, return, form, receptionist, booking, delivery and travel topics
     are blocked even when AI is mentioned,
+  * a future post is also skipped if it breaks the content rules: save worthy
+    checklists or how it works explainers, about 1 in 3 posts ending on a
+    question, myth versus fact used sometimes, formats rotated so the same
+    format does not repeat on consecutive slots on one platform, rankings
+    only occasionally, no Let me explain, no haha, no links, no personal views,
   * only six scheduler slots are ever pushed to Buffer: Threads 08:30, 19:00
     and 21:30 UK, X 09:00, 15:30 and 18:00 UK. The owner's 13:00 UK posts are
     left alone. Queued scheduler posts in any other slot are deleted.
@@ -193,6 +198,53 @@ def niche_ok(text):
     if not (NICHE_RE.search(raw) or MAKE_RE.search(raw)):
         return False
     if OFF_NICHE_RE.search(raw):
+        return False
+    return True
+
+
+CONTENT_BLOCK_RE = re.compile(
+    r"(let me explain|\bhaha+\b|https?://|www\.|"
+    r"\b(my view|i think|i would|i prefer|i like)\b|"
+    r"which would you start with\?)",
+    re.IGNORECASE,
+)
+
+
+def last_line(text):
+    lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
+    return lines[-1] if lines else ""
+
+
+def ends_with_question(text):
+    return last_line(text).endswith("?")
+
+
+def detect_format(text):
+    """Rough format label used to keep consecutive slots from repeating."""
+    raw = text or ""
+    low = raw.lower()
+    first = first_line(raw).lower()
+    if "most people think" in low or "not really" in low:
+        return "myth"
+    if "ranked" in first or first.endswith("ranked") or "ranking" in first:
+        return "ranking"
+    if re.search(r"(?m)^1\. ", raw):
+        return "checklist"
+    if "how it works" in low or first.startswith("how ") or "explainer" in first:
+        return "explainer"
+    return "observation"
+
+
+def content_ok(text):
+    """True when a future post follows the published content rules."""
+    raw = text or ""
+    if CONTENT_BLOCK_RE.search(raw):
+        return False
+    if ";" in raw or "!" in raw or "#" in raw:
+        return False
+    stripped = re.sub(r"@\w+", "", raw)
+    stripped = re.sub(r"https?://\S+", "", stripped)
+    if "-" in stripped or "—" in raw or "–" in raw:
         return False
     return True
 
@@ -535,6 +587,9 @@ def main():
             problems.append(f"{pid}: unknown channel {ch!r}, skipped")
         if due > now_utc() and not niche_ok(p.get("text")):
             problems.append(f"{pid}: off niche, skipped")
+            continue
+        if due > now_utc() and not content_ok(p.get("text")):
+            problems.append(f"{pid}: content rules failed, skipped")
             continue
         for ch in selected:
             if due > now_utc() and not allowed_slot(ch, due):

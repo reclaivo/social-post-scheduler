@@ -26,8 +26,11 @@ Duplicate safety:
     x_cutoff_hour_london (default 16:00). Threads still gets every slot. Evening
     posts stay in posts.json for Threads and the X Community workflow,
   * a future post is skipped if it is off niche. The niche is AI automation,
-    AI agents, AI agencies, AI itself and general tech such as LLMs, tokens,
-    context windows, data centres, GPUs, caching, APIs, cloud and chips.
+    AI agents, AI agencies, AI itself, general tech such as LLMs, tokens,
+    context windows, data centres, GPUs, caching, APIs, cloud and chips,
+    and using AI to become smarter: learning faster, studying, testing
+    yourself, thinking more clearly, and checking an AI answer against
+    sources. About 12% of posts sit in that last share.
     Refund, return, form, receptionist, booking, delivery and travel topics
     are blocked even when AI is mentioned,
   * a future post is also skipped if it breaks the content rules: save worthy
@@ -72,13 +75,16 @@ THREADS_TOPIC_MAX = 50
 LONDON = ZoneInfo("Europe/London")
 # First London clock hour that is NOT sent to the x channel. 16 keeps 15:30 and skips 16:00.
 DEFAULT_X_CUTOFF_HOUR_LONDON = 16
-# Niche: AI automation, AI agents, AI agencies, AI itself, and general tech.
+# Niche: AI automation, AI agents, AI agencies, AI itself, general tech,
+# and using AI to become smarter (learning, studying, testing yourself).
 NICHE_RE = re.compile(
     r"\b(ai|agents?|automation|automations|n8n|zapier|pipedream|activepieces|"
     r"chatbots?|workflows?|llms?|models?|crm|tokens?|prompts?|"
     r"gpus?|cpus?|chips?|caches?|caching|cached|apis?|cloud|"
     r"data centres?|data centers?|servers?|context windows?|"
-    r"neural|inference|datasets?|embeddings?|latency)\b",
+    r"neural|inference|datasets?|embeddings?|latency|"
+    r"learn(?:ing)?|study(?:ing)?|revise|revision|quiz|"
+    r"sources?|thinking)\b",
     re.IGNORECASE,
 )
 MAKE_RE = re.compile(r"\bMake\b")
@@ -228,13 +234,13 @@ def detect_format(text):
     first = first_line(raw).lower()
     if (
         "most people think" in low
-        or "not really" in low
-        or "often treated" in low
-        or "often assumed" in low
-        or "often pictured" in low
-        or "often described" in low
-        or "often sold" in low
-        or "often given" in low
+        or "it is easy to assume" in low
+        or "a common myth" in low
+        or "many people expect" in low
+        or "the usual story" in low
+        or "a common myth" in low
+        or "widely taken as" in low
+        or "widely treated as" in low
     ):
         return "myth"
     if "ranked" in first or first.endswith("ranked") or "ranking" in first:

@@ -42,10 +42,10 @@ Rules:
 - `id` must be unique. Use `x-YYYYMMDD-HHMM` in UK time.
 - `at` is UK time with an explicit offset: `+00:00` from late October to late March, `+01:00` from late March to late October.
 - Use only the scheduler slots: Threads `08:30`, `19:00` and `21:30` UK, X `09:00`, `15:30` and `18:00` UK. Put `"threads"` on the Threads posts and `"x"` on the X posts. Any other slot is skipped and is not sent to Buffer.
-- Keep every post on niche: AI automation, AI agents, AI agencies, AI itself, and general tech such as LLMs, tokens, context windows, data centres, GPUs, caching, APIs, cloud and chips. Refund, return, form, receptionist, booking, delivery and travel topics are skipped even when AI is mentioned.
+- Keep every post on niche: AI automation, AI agents, AI agencies, AI itself, and general tech such as LLMs, tokens, context windows, data centres, GPUs, caching, APIs, cloud and chips. About 12% of posts cover using AI to become smarter: learning faster, studying, testing yourself, thinking more clearly, and checking an AI answer against sources, without promoting a tool. Refund, return, form, receptionist, booking, delivery and travel topics are skipped even when AI is mentioned.
 - Make posts save worthy: short checklists and how it works explainers that a reader would regret losing.
 - Only about 1 in 3 posts may end with a question. The rest end on a strong statement. No generic closers such as "Which would you start with?".
-- Myth versus fact openers are used sometimes, for factual tension only. Never claim personal views.
+- Myth versus fact posts state the myth first, for example "Most people think..." or "It is easy to assume...", then the correction. Never claim personal views.
 - Rotate formats so the same format does not repeat on consecutive slots on the same platform: checklist, short explainer, myth versus fact, ranking, plain observation. Rankings stay occasional, roughly 1 in 6.
 - Never use "Let me explain.", "haha", links, hashtags, or personal views. Tag a company account only when the post explains that company's technology.
 - Every closing question must be unique and specific to that post. No first line may share its first four words with another unpublished post. No topic should repeat within 3 days.

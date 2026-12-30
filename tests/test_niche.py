@@ -25,6 +25,14 @@ class NicheGuardTests(unittest.TestCase):
             "Zapier is simpler but costs grow with volume. Make sits in between."
         ))
 
+    def test_become_smarter_posts_are_kept(self):
+        self.assertTrue(topup.niche_ok(
+            "Ask AI to quiz you, then check each answer against the source."
+        ))
+        self.assertTrue(topup.niche_ok(
+            "Use AI to study a hard idea, then write it back in your own words."
+        ))
+
     def test_general_tech_posts_are_kept(self):
         self.assertTrue(topup.niche_ok(
             "A context window is the amount of text a model can see at once."

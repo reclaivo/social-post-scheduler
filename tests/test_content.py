@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import topup  # noqa: E402
 
-KEEP = {"x-20261230-0830", "x-20261230-0900"}
+KEEP = {"x-20261230-0830", "x-20261230-0900", "x-20261230-1530"}
 
 
 class ContentRuleTests(unittest.TestCase):

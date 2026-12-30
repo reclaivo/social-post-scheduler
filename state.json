@@ -722,7 +722,7 @@
     "x-20261230-0830|threads": {
       "state": "created",
       "buffer_post_id": "6b30d0103b7750b7ea6121e4",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-30T08:30:00+00:00",
       "recorded_at": "2026-12-27T08:45:04+00:00",
       "text": "Ever thought about how many hours go into copying details from one app to another?\n\nAI automation can take that job.\n\nAn email arrives.\nAI pulls out the name and the request.\nIt lands in your CRM in seconds.\n\nWhich copy and paste task would you hand over first?"
@@ -911,6 +911,14 @@
       "due_at": "2027-01-03T08:30:00+00:00",
       "recorded_at": "2026-12-29T20:45:46+00:00",
       "text": "Many people expect an AI agent to remember the last run.\nUsually each run starts blank. Memory appears only when the builder saves state and feeds it back in.\nWhat looks like memory is often a file the agent reads first."
+    },
+    "x-20261230-2130|threads": {
+      "state": "created",
+      "buffer_post_id": "6b34c3ac57756705bfad9c3a",
+      "status": "scheduled",
+      "due_at": "2026-12-30T21:30:00+00:00",
+      "text": "Most people think the model is trained again each time a prompt arrives.\nTraining builds the weights over a huge pile of text, often across many GPUs. Answering is a later job called inference. The weights stay fixed while the model predicts the next token.\nA prompt does not rewrite the model. It only uses the weights that training already stored.\n\nIf a prompt never rewrites the weights, what actually changes when you ask again?",
+      "recorded_at": "2026-12-30T08:41:16+00:00"
     }
   }
 }

@@ -4,7 +4,12 @@ Keeps Buffer's X (@abyanhammad_) and Threads (@abyanhammad_) queues topped up fr
 so posts keep going out on schedule even when Grok Bot usage runs out.
 
 Buffer's free plan holds 10 scheduled posts per channel. The GitHub Action **Buffer top-up** runs every
-15 minutes, reads Buffer, and schedules the next due posts, earliest first, until each channel holds 10.
+15 minutes, reads Buffer, and schedules the next due posts, earliest first. It counts every scheduled
+post on the channel, from any source, and never adds a post when that total is already 6
+(`MAX_TOTAL_SCHEDULED_PER_CHANNEL`). That leaves at least 4 slots free for the owner's 1 PM queue.
+If this scheduler holds more than 6 scheduled posts on a channel, it deletes only its own furthest
+future posts until the channel total is 6, and marks those posts unqueued in `posts/posts.json` so
+they can be added again later in date order.
 
 The posting schedule is three posts a day per platform, plus the owner's own 13:00 UK post.
 The scheduler keeps only these slots:
@@ -20,7 +25,7 @@ are deleted. The 13:00 UK posts are left alone. Buffer posts the scheduler did n
 | --- | --- |
 | `posts/posts.json` | The planned posts. Add each new week here. |
 | `state.json` | Written by the Action. Records what has been scheduled so nothing is posted twice. Do not edit. |
-| `config.json` | Buffer organisation and channel ids, queue limit (10), lead time (10 minutes), Threads topic, and `x_cutoff_hour_london` (16). |
+| `config.json` | Buffer organisation and channel ids, queue limit, lead time (10 minutes), Threads topic, and `x_cutoff_hour_london` (16). The live cap is `MAX_TOTAL_SCHEDULED_PER_CHANNEL` (6) in `scripts/topup.py`. |
 | `scripts/topup.py` | The script the Action runs. Python standard library only. |
 | `.github/workflows/buffer-topup.yml` | The schedule, plus a manual run (Actions tab, Buffer top-up, Run workflow, optional dry run). |
 

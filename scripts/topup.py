@@ -4,8 +4,9 @@
 Runs on a GitHub Actions schedule. Each run:
   1. reads every post Buffer knows about on the X and Threads channels (one read query),
   2. works out which planned posts are already queued or already sent (in Buffer, or in state.json),
-  3. schedules the next due planned posts, earliest first, until each channel holds
-     max_queue_per_channel posts (Buffer Free allows 10 scheduled posts per channel),
+  3. schedules the next due planned posts, earliest first, but never adds a post
+     when a channel already holds MAX_TOTAL_SCHEDULED_PER_CHANNEL scheduled posts
+     from any source (Buffer Free allows 10; the owner's 1 PM queue needs the rest),
   4. records what it scheduled in state.json so nothing is ever posted twice.
 
 Duplicate safety:
@@ -44,7 +45,13 @@ Duplicate safety:
     line, or the same first four words of the first line,
   * only six scheduler slots are ever pushed to Buffer: Threads 08:30, 19:00
     and 21:30 UK, X 09:00, 15:30 and 18:00 UK. The owner's 13:00 UK posts are
-    left alone. Queued scheduler posts in any other slot are deleted.
+    left alone. Queued scheduler posts in any other slot are deleted,
+  * each channel is counted in full, including posts this scheduler did not
+    create. A post is never added when that total is already 6. If this
+    scheduler holds more than 6 scheduled posts on a channel, its furthest
+    future posts are deleted until the total is 6 and those posts are marked
+    unqueued in posts.json. 13:00 posts, LinkedIn posts, and posts this
+    scheduler did not create are never deleted.
 
 Usage:
   python3 scripts/topup.py            # real run (needs BUFFER_API_KEY)
@@ -107,6 +114,12 @@ ALLOWED_SLOTS = {
     "threads": {(8, 30), (19, 0), (21, 30)},
     "x": {(9, 0), (15, 30), (18, 0)},
 }
+# Buffer Free holds 10 scheduled posts per channel. The owner's separate 1 PM
+# queue (reclaivo/reclaivo tools/post_queue.py) only posts when a channel has
+# fewer than 7 scheduled posts. Count every scheduled post on the channel, from
+# any source, and never add when the total is already 6, so at least 4 of the
+# 10 slots stay free for that 1 PM queue.
+MAX_TOTAL_SCHEDULED_PER_CHANNEL = 6
 
 POSTS_Q = """
 query($org: OrganizationId!, $ch: [ChannelId!], $after: String) {
@@ -471,6 +484,61 @@ def apply_buffer_text_to_posts(planned, pid, buffer_text):
     return False
 
 
+def set_post_queued(planned, pid, queued):
+    """Mark a posts.json entry queued or unqueued. Never changes post text."""
+    for post in planned:
+        if post.get("id") == pid:
+            if post.get("queued") is queued:
+                return False
+            post["queued"] = queued
+            return True
+    return False
+
+
+def scheduler_owned_ids(entries, channel):
+    """Buffer ids this scheduler created on one channel."""
+    owned = set()
+    suffix = "|" + channel
+    for skey, ent in (entries or {}).items():
+        if not skey.endswith(suffix):
+            continue
+        if (ent or {}).get("state") == "deleted":
+            continue
+        if (ent or {}).get("source") == "found_in_buffer":
+            continue
+        bid = (ent or {}).get("buffer_post_id")
+        if bid:
+            owned.add(bid)
+    return owned
+
+
+def posts_to_trim(queued_posts, owned_ids, cap=MAX_TOTAL_SCHEDULED_PER_CHANNEL):
+    """Furthest-future scheduler posts to delete so the channel total can fall to cap.
+
+    Only posts this scheduler created are eligible. 13:00 posts stay. If this
+    scheduler holds cap or fewer scheduled posts, nothing is deleted even when
+    other sources have filled the channel.
+    """
+    owned = []
+    for post in queued_posts:
+        if post.get("id") not in owned_ids:
+            continue
+        if is_thirteen_hundred(post):
+            continue
+        owned.append(post)
+    if len(owned) <= cap:
+        return []
+    total = len(queued_posts)
+    owned.sort(key=lambda p: p.get("dueAt") or "", reverse=True)
+    chosen = []
+    for post in owned:
+        if total <= cap:
+            break
+        chosen.append(post)
+        total -= 1
+    return chosen
+
+
 def sync_queued_text(key, found, text, skey, dry, errors, ent=None, planned=None, pid=None):
     """Keep Buffer and posts.json aligned without overwriting a manual Buffer edit.
 
@@ -588,6 +656,63 @@ def delete_queued_off_slot(key, index, entries, planned_ids, dry, errors):
     return deleted, state_changed
 
 
+def trim_over_cap(key, index, entries, planned, dry, errors):
+    """Drop this scheduler's furthest posts when it holds more than the cap.
+
+    Counts every scheduled post on the channel. Deletes only posts recorded in
+    state.json as created here. Never deletes 13:00 posts, LinkedIn posts, or
+    anything this scheduler did not create. Trimmed posts are marked unqueued
+    in posts.json so they can be added again later in date order.
+    """
+    deleted = 0
+    state_changed = False
+    posts_changed = False
+    id_to_skey = {}
+    for skey, ent in entries.items():
+        bid = (ent or {}).get("buffer_post_id")
+        if bid:
+            id_to_skey[bid] = skey
+    for ch, idx in index.items():
+        if ch == "linkedin":
+            continue
+        queued_posts = [p for p in idx.posts if p.get("status") in QUEUED_STATUSES]
+        owned_ids = scheduler_owned_ids(entries, ch)
+        victims = posts_to_trim(queued_posts, owned_ids)
+        for found in victims:
+            bid = found["id"]
+            skey = id_to_skey.get(bid, f"?|{ch}")
+            pid = skey.split("|", 1)[0] if "|" in skey else ""
+            due_label = ""
+            if found.get("dueAt"):
+                due_label = london_clock(found["dueAt"]).strftime("%Y-%m-%d %H:%M UK")
+            if dry:
+                log(f"DRY-RUN TRIM {skey}: would delete Buffer id={bid} {due_label}")
+                deleted += 1
+                continue
+            try:
+                res = gql(key, DELETE_M, {"input": {"id": bid}})["deletePost"]
+            except Exception as e:
+                log(f"NOTE {skey}: trim delete failed for Buffer id={bid}: {e}")
+                errors.append(f"{skey}: trim delete failed: {e}")
+                continue
+            if res.get("__typename") == "DeletePostSuccess":
+                found["status"] = "deleted"
+                ent = entries.get(skey)
+                if ent is not None:
+                    ent["status"] = "deleted"
+                    ent["state"] = "deleted"
+                    state_changed = True
+                if pid and set_post_queued(planned, pid, False):
+                    posts_changed = True
+                deleted += 1
+                log(f"TRIM {skey}: deleted Buffer id={bid} {due_label}")
+                continue
+            log(f"NOTE {skey}: trim delete refused for Buffer id={bid}: "
+                f"{res.get('__typename')} {res.get('message')}")
+            errors.append(f"{skey}: trim delete refused: {res.get('__typename')} {res.get('message')}")
+    return deleted, state_changed, posts_changed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="plan only, create and write nothing")
@@ -602,7 +727,7 @@ def main():
     cfg = load_json(CONFIG_FILE)
     org = cfg["organization_id"]
     channels = cfg["channels"]
-    max_queue = int(cfg.get("max_queue_per_channel", 10))
+    max_queue = MAX_TOTAL_SCHEDULED_PER_CHANNEL
     lead = dt.timedelta(minutes=int(cfg.get("min_lead_minutes", 10)))
     limits = cfg.get("char_limits", {})
     default_topic = threads_topic(None, cfg.get("threads_topic", DEFAULT_THREADS_TOPIC))
@@ -675,6 +800,16 @@ def main():
     deleted, deleted_state = delete_queued_off_slot(key, index, entries, planned_ids, dry, errors)
     state_changed = deleted_state
     if deleted and not dry:
+        buffer_posts, extra_reads = fetch_buffer_posts(key, org, list(channels.values()))
+        reads += extra_reads
+        index = {name: ChannelIndex([b for b in buffer_posts if b["channelId"] == cid])
+                 for name, cid in channels.items()}
+    trimmed, trimmed_state, trimmed_posts = trim_over_cap(
+        key, index, entries, planned, dry, errors)
+    deleted += trimmed
+    state_changed = state_changed or trimmed_state
+    posts_changed = posts_changed or trimmed_posts
+    if trimmed and not dry:
         buffer_posts, extra_reads = fetch_buffer_posts(key, org, list(channels.values()))
         reads += extra_reads
         index = {name: ChannelIndex([b for b in buffer_posts if b["channelId"] == cid])
@@ -758,7 +893,9 @@ def main():
     for ch, cid in channels.items():
         idx = index[ch]
         queued_before = idx.queued()
-        slots = max(0, max_queue - queued_before)
+        # Count every scheduled post on the channel, from any source. Never add
+        # when that total is already MAX_TOTAL_SCHEDULED_PER_CHANNEL.
+        slots = 0 if queued_before >= max_queue else max(0, max_queue - queued_before)
         scheduled = []
         for due, pid, _, text in todo[ch][:slots]:
             due_s = due.strftime("%Y-%m-%dT%H:%M:%S.000Z")
@@ -791,6 +928,8 @@ def main():
                 save_json(STATE_FILE, state)
                 idx.add({"id": post["id"], "status": post["status"], "dueAt": post["dueAt"],
                          "channelId": cid, "text": text})
+                if set_post_queued(planned, pid, True):
+                    posts_changed = True
                 scheduled.append(f"{label} id={post['id']}")
             else:
                 # Buffer refused it, so nothing was created. Drop the pending mark so it can be retried.
@@ -904,6 +1043,8 @@ def main():
     log(("DRY-RUN " if dry else "") + f"reads={reads} creates={creates} deleted={deleted} {cutoff_note}")
     for line in summary:
         log(line)
+    for ch, idx in index.items():
+        log(f"FINAL {ch} scheduled={idx.queued()} cap={MAX_TOTAL_SCHEDULED_PER_CHANNEL}")
     for p in problems:
         log("PROBLEM " + p)
     for e in errors:

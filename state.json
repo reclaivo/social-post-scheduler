@@ -766,7 +766,7 @@
     "x-20261231-0830|threads": {
       "state": "created",
       "buffer_post_id": "6b316ebaff2c8162da868d63",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-31T08:30:00+00:00",
       "recorded_at": "2026-12-27T20:02:02+00:00",
       "text": "An AI agent picks one action, reads the result, then picks again.\n1. The goal and the notes so far go into the prompt.\n2. The model chooses a tool or a reply.\n3. The tool result is added to the state.\n4. The loop stops at a step limit if the job never finishes.\nWithout that limit, a useless tool result can keep the run going.\n\nWhich step in that loop would you log first?"

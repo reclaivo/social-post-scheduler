@@ -789,7 +789,7 @@
     "x-20261231-1900|threads": {
       "state": "created",
       "buffer_post_id": "6b3246e35e47106afe66e565",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-31T19:00:00+00:00",
       "recorded_at": "2026-12-28T11:24:19+00:00",
       "text": "A cache stores a finished answer so the next similar request can skip the heavy work.\nThe first prompt still pays the full cost. The second prompt is faster only if the stored copy still matches the question.\nAn old cache can serve yesterday's figure with today's confidence. Date the copy, or the speed is a trap."
@@ -844,7 +844,7 @@
     "x-20261231-1800|x": {
       "state": "created",
       "buffer_post_id": "6b32cbd0342c77b881528ae3",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2026-12-31T18:00:00+00:00",
       "recorded_at": "2026-12-28T20:51:28+00:00",
       "text": "Agent loop exits ranked by what ends the run.\n1. The model writes a final reply\n2. A usable tool result meets the goal\n3. A missing field stops the run\n4. The step limit is reached\nThe criterion is what the runtime can observe. A step limit stops a loop that cannot finish."

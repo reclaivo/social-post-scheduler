@@ -8,5 +8,6 @@
   "min_lead_minutes": 10,
   "char_limits": {"x": 280, "threads": 500},
   "threads_topic": "AI Threads",
-  "x_cutoff_hour_london": 24
+  "x_cutoff_hour_london": 24,
+  "box_publisher_exclusive": true
 }

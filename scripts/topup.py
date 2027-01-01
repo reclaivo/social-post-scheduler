@@ -946,6 +946,11 @@ def main():
         candidates = list(fallback[ch])
         if slots == 0:
             candidates += [item for item in waiting_items if fallback_eligible(item[0], now)]
+        # The box publisher (networking/box_publisher.py) publishes at slot time.
+        # When config.json sets box_publisher_exclusive=true, Actions never shareNow,
+        # so the two cannot both publish the same post.
+        if cfg.get("box_publisher_exclusive") is True:
+            candidates = []
         for due, pid, _, text in candidates:
             if slots > 0 and due > now:
                 continue

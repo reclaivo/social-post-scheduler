@@ -43,9 +43,9 @@ Duplicate safety:
     only occasionally, no Let me explain, no haha, no links, no personal views,
   * unpublished posts are also skipped when two of them share the same closing
     line, or the same first four words of the first line,
-  * only six scheduler slots are ever pushed to Buffer: Threads 08:30, 19:00
-    and 21:30 UK, X 09:00, 15:30 and 18:00 UK. The owner's 13:00 UK posts are
-    left alone. Queued scheduler posts in any other slot are deleted,
+  * only four scheduler slots are ever pushed to Buffer: Threads 08:30 and 19:00
+    UK, X 09:00 and 18:00 UK. The owner's 13:00 UK posts are left alone. Queued
+    scheduler posts in any other slot are deleted,
   * each channel is counted in full, including posts this scheduler did not
     create. A post is never added when that total is already 6. If this
     scheduler holds more than 6 scheduled posts on a channel, its furthest
@@ -111,8 +111,8 @@ OFF_NICHE_RE = re.compile(
 )
 # Scheduler slots only. The owner posts separately at 13:00 UK.
 ALLOWED_SLOTS = {
-    "threads": {(8, 30), (19, 0), (21, 30)},
-    "x": {(9, 0), (15, 30), (18, 0)},
+    "threads": {(8, 30), (19, 0)},
+    "x": {(9, 0), (18, 0)},
 }
 # Buffer Free holds 10 scheduled posts per channel. The owner's separate 1 PM
 # queue (reclaivo/reclaivo tools/post_queue.py) only posts when a channel has

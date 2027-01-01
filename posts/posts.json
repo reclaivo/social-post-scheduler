@@ -835,14 +835,6 @@
       "queued": false
     },
     {
-      "id": "x-20270102-1530",
-      "at": "2027-01-02T15:30+00:00",
-      "text": "Never copy a surprising AI figure straight into your notes.\n\n1. Find its source page or table.\n2. Match the date.\n3. Match units and rounding.\n4. Save the quote beside it.\n\nNo page behind it means it is still a guess.\n\nA figure without a source should stay out of your notes.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270102-1800",
       "at": "2027-01-02T18:00+00:00",
       "text": "Asking AI to rewrite your practice answer hides where you went wrong.\n\nUse AI to mark it, then mark it yourself.\nAsk for the weak step. Check it in your textbook.\n\nCannot defend that step? There is your gap.\n\nWould you rather AI mark one step or the whole answer?",
@@ -860,15 +852,6 @@
       ],
       "topic": "AI Threads",
       "queued": false
-    },
-    {
-      "id": "x-20270102-2130",
-      "at": "2027-01-02T21:30+00:00",
-      "text": "Your laptop can run a model that once needed a larger GPU. There is a catch.\n\nQuantisation stores the model's numbers with fewer bits.\nThat cuts memory use and lets smaller hardware hold it.\n\nCut too far and rare words suffer first.\nTest the same questions before and after shrinking it.\n\nWhen would you keep a larger model on a GPU instead of quantising it for a laptop?",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
     },
     {
       "id": "x-20270103-0830",
@@ -890,14 +873,6 @@
       "queued": false
     },
     {
-      "id": "x-20270103-1530",
-      "at": "2027-01-03T15:30+00:00",
-      "text": "The cloud has a street address.\n\nMany people expect a cloud region to have none.\nYour prompt is answered in a real building, on hardware using power and making heat.\n\nLocation affects delay, data storage and law.\n\nWhere a prompt runs matters as much as which model answers.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270103-1800",
       "at": "2027-01-03T18:00+00:00",
       "text": "An agent cannot use a tool result that never reached its state.\n\nThe runtime stores the goal, tool results and notes.\nThe next call reads that state and chooses again.\n\nThe model never sees what the runtime failed to save.\n\nWhat should an agent do if saving a tool result fails?",
@@ -909,15 +884,6 @@
       "id": "x-20270103-1900",
       "at": "2027-01-03T19:00+00:00",
       "text": "Counting tokens from one AI model tells you little about another.\n\nThe tokenizer splits your sentence before the model scores the next piece.\nThe same sentence can become different tokens in two models.\n\nToken counts are not a universal ruler.\nCompare costs and limits using each model's own tokenizer.\n\nComparing AI costs across models is misleading unless every estimate uses the tokenizer of the model being priced.",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270103-2130",
-      "at": "2027-01-03T21:30+00:00",
-      "text": "Rereading an AI explanation is not the same as testing yourself.\n\nTry this instead:\n\n1. Read the source yourself first.\n2. Ask AI for five questions about it.\n3. Close your notes and answer.\n4. Check each answer against the page, not another AI reply.\n\nYou cannot claim to know an answer until you can point to the line that proves it.",
       "channels": [
         "threads"
       ],
@@ -941,14 +907,6 @@
       ]
     },
     {
-      "id": "x-20270104-1530",
-      "at": "2027-01-04T15:30+00:00",
-      "text": "A fast AI model can still feel slow on a busy server.\n\nBefore an agent shows its first token, it may wait on the network, the queue in front of the GPU, or loading the weights.\n\nWhich of those waits would you check first when an agent goes quiet?",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270104-1800",
       "at": "2027-01-04T18:00+00:00",
       "text": "A success message does not mean your automation did the job.\n\nMost people think that note is proof.\nThe destination record has the final say.\nIf the CRM still shows the old value, the job is unfinished.\n\nTrust the updated record over the automation log every time.",
@@ -960,15 +918,6 @@
       "id": "x-20270104-1900",
       "at": "2027-01-04T19:00+00:00",
       "text": "AI models can ship in a week. Grid power takes far longer. Limits ranked by lead time:\n\n1. Power from the grid\n2. Cooling for the racks\n3. GPU memory\n4. Spare servers in the same region\n\nThese are the hardware limits on serving AI.\n\nGrid power, not GPU supply, is the biggest physical limit on how much AI can be served.",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270104-2130",
-      "at": "2027-01-04T21:30+00:00",
-      "text": "The same webhook can start the same automation twice.\n\nThe sender posts an event.\nThe receiver checks the payload, acknowledges it and queues the work.\nOnly after that does any model run.\n\nIf the receiver never records the event id, a repeat of that webhook looks like a new job.\n\nWould you rather the sender or the receiver stop duplicate webhooks?",
       "channels": [
         "threads"
       ],
@@ -992,14 +941,6 @@
       ]
     },
     {
-      "id": "x-20270105-1530",
-      "at": "2027-01-05T15:30+00:00",
-      "text": "An agent needs to say why it stopped. Reasons ranked by clarity:\n\n1. Model wrote a final answer\n2. Guardrail blocked the action\n3. Tool returned an error\n4. Step limit cut the loop\n\nA timeout says less than a named error.\n\nA named stop reason should beat a longer log.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270105-1800",
       "at": "2027-01-05T18:00+00:00",
       "text": "A silent AI agent is harder to fix than one that clearly refuses.\n\nStopped with no draft? Check:\n\n1. Was a required field blank?\n2. Did the tool return nothing?\n3. Is the destination unchanged?\n4. Did the log give a reason?\n\nWhich trace would you want first after a silent stop?",
@@ -1011,15 +952,6 @@
       "id": "x-20270105-1900",
       "at": "2027-01-05T19:00+00:00",
       "text": "Two workers picking up the same queued job can write it twice.\n\nHere is the path through an automation queue:\n\n1. The trigger adds a job to the queue.\n2. A worker takes one job at a time.\n3. The worker records success or failure.\n4. A failed job can go back on the queue for a retry.\n\nAn automation queue should lock each job to one worker before any write begins.",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270105-2130",
-      "at": "2027-01-05T21:30+00:00",
-      "text": "No AI model can outrun an overheating GPU rack.\n\nChips turn electricity into heat.\nFans, liquid loops or both carry that heat out of the building.\n\nLet the heat build up, and the hardware slows down or shuts off.\n\nWhere does cooling rank when you compare data centres for AI?",
       "channels": [
         "threads"
       ],
@@ -1043,14 +975,6 @@
       ]
     },
     {
-      "id": "x-20270106-1530",
-      "at": "2027-01-06T15:30+00:00",
-      "text": "The AI model sees more than your latest prompt.\n\nMany people expect standing briefs to match the latest prompt.\nThe brief holds lasting rules. The prompt covers this turn.\n\nA missing rule can change the next action.\n\nLasting rules belong in the standing brief.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270106-1800",
       "at": "2027-01-06T18:00+00:00",
       "text": "Understanding an AI explanation does not mean you can recall it.\n\nAsk for a plain explanation.\nClose the chat and write the idea in your own words.\nCheck it against the source.\n\nIf your version fails, it did not stick.\n\nHow soon would you test yourself after reading?",
@@ -1062,15 +986,6 @@
       "id": "x-20270106-1900",
       "at": "2027-01-06T19:00+00:00",
       "text": "An AI agent can run its whole loop without changing a single live record.\n\nThat is a dry run.\nRead tools may still be called.\nPlanned writes go into the log, and the destination stays untouched.\n\nThe agent still thinks through the job. Only the write step changes.\n\nA dry run should never be called a complete test unless it uses the same read tools as the live agent.",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270106-2130",
-      "at": "2027-01-06T21:30+00:00",
-      "text": "The long GPU run is already over by the time an AI model answers you.\n\nMost people think training and inference are two names for the same job.\nTraining adjusts the weights.\nInference uses those weights to write the answer.\n\nWhat appears on your screen is inference.\n\nCalling every AI reply \"learning\" confuses two completely different jobs.",
       "channels": [
         "threads"
       ],
@@ -1094,14 +1009,6 @@
       ]
     },
     {
-      "id": "x-20270107-1530",
-      "at": "2027-01-07T15:30+00:00",
-      "text": "You only see the prompt, yet more shapes an AI reply. Ranked by visibility:\n\n1. Typed prompt\n2. Standing brief\n3. Retrieved notes\n4. Temperature and token limit\n\nAll four affect the agent.\n\nHidden settings deserve as much scrutiny as the prompt.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270107-1800",
       "at": "2027-01-07T18:00+00:00",
       "text": "An AI agent repeating a tool call may be stuck on a vague answer.\n\nIt reads the reply, still sees an unfinished job and calls again.\nThe step limit ends the loop.\n\nThe repeated call points to a result the model could not use.\n\nWhen should an agent give up on vague tool results?",
@@ -1113,15 +1020,6 @@
       "id": "x-20270107-1900",
       "at": "2027-01-07T19:00+00:00",
       "text": "Yes or no questions are a weak way to test what you studied with AI.\n\nHow it works: ask for questions that need a reason.\nAnswer without looking.\nThen open the source and mark your answers in a different colour.\n\nYour mark from the source counts.\nThe AI mark only tells you where to look again.\n\nMarking your own answers against the source should always win over accepting a mark from AI.",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270107-2130",
-      "at": "2027-01-07T21:30+00:00",
-      "text": "Two sentences can use completely different words and still mean the same thing.\n\nEmbeddings turn a sentence into numbers that capture its meaning.\nAn AI search can then find a relevant note that keyword search misses because the wording differs.\n\nBut a vague note stays vague once it becomes numbers.\n\nWhat kind of notes would you still search by exact keyword rather than meaning?",
       "channels": [
         "threads"
       ],
@@ -1145,14 +1043,6 @@
       ]
     },
     {
-      "id": "x-20270108-1530",
-      "at": "2027-01-08T15:30+00:00",
-      "text": "Mixing guesses into evidence is a common mistake with messy notes.\n\nAsk AI to separate the claim, evidence and open question.\nCompare with the original.\nIf a guess entered the evidence, rewrite all three.\n\nAI is better at sorting notes than judging evidence.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270108-1800",
       "at": "2027-01-08T18:00+00:00",
       "text": "Never let an AI model be its own guardrail.\n\nPut guardrails in code outside it:\n\n1. Allow only listed tools.\n2. Check inputs before calling.\n3. Block writes that break rules.\n4. Log the block as the stop reason.\n\nHow many tools would you allow a new agent on day one?",
@@ -1164,15 +1054,6 @@
       "id": "x-20270108-1900",
       "at": "2027-01-08T19:00+00:00",
       "text": "A local AI model is not simply a smaller version of a cloud model.\n\nMost people think local models behave like smaller cloud models.\nA local model keeps your prompt on your device and removes the network wait.\nIt also has less memory, so context and quality can drop.\n\nYou trade size for privacy and speed.\nTest the same questions on both before choosing.\n\nWould you accept a shorter context and lower quality to keep every prompt on your own device?",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270108-2130",
-      "at": "2027-01-08T21:30+00:00",
-      "text": "If an AI agent stops without a trace, nobody can tell it from a crash.\n\nEvery stopped agent should record:\n\n1. The last tool it called.\n2. The result that made it stop.\n3. The record it refused to change.\n4. The person who should take over.\n\nThose traces turn a dead end into a handoff.\n\nEvery stopped AI agent should name a person to take over, even when the failure looks minor.",
       "channels": [
         "threads"
       ],
@@ -1196,14 +1077,6 @@
       ]
     },
     {
-      "id": "x-20270109-1530",
-      "at": "2027-01-09T15:30+00:00",
-      "text": "Hallucination is a confident continuation, not a random glitch.\nThe model predicts a likely next token even when the fact is missing. The sentence can stay smooth while the date is invented.\nSmooth prose is not a source.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270109-1800",
       "at": "2027-01-09T18:00+00:00",
       "text": "Most people think one clean demo proves an AI agent is ready.\nA demo shows one clean path. An evaluation uses known questions, including hard ones, and marks the misses.\nOne impressive reply says little about the next awkward case.",
@@ -1215,15 +1088,6 @@
       "id": "x-20270109-1900",
       "at": "2027-01-09T19:00+00:00",
       "text": "An AI agent often sits on top of an API.\nThe chat is the front. The API is the door the agent uses to read and write. If the API changes a field name, the agent can keep talking and still write to the wrong place.\nWatch the API version as closely as the prompt.\n\nWhat happens to the write if the API changes a field name?",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270109-2130",
-      "at": "2027-01-09T21:30+00:00",
-      "text": "Wait time on an AI reply, ranked by where the delay usually sits.\n1. Queue in front of a busy GPU\n2. Network hop to the region\n3. Loading large weights into memory\n4. Drawing the tokens on the screen\nThe criterion is typical share of the wait. The model name is often blamed for a queue the reader never sees.",
       "channels": [
         "threads"
       ],
@@ -1247,14 +1111,6 @@
       ]
     },
     {
-      "id": "x-20270110-1530",
-      "at": "2027-01-10T15:30+00:00",
-      "text": "An AI agent context check can stay this short.\n1. Does the brief still fit with the notes?\n2. Are the must keep facts still inside?\n3. Did old turns push a needed line out?\n4. Can the agent quote that line back?\nIf the quote is missing, the window is already too crowded.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270110-1800",
       "at": "2027-01-10T18:00+00:00",
       "text": "Missing data should stop an AI agent.\nIf the account name is blank, it stops and flags the row. It does not invent a placeholder to keep the flow pretty.\nEmpty is easier to fix than a confident wrong value.",
@@ -1266,15 +1122,6 @@
       "id": "x-20270110-1900",
       "at": "2027-01-10T19:00+00:00",
       "text": "Judge a batch of AI agent replies with these checks.\n1. Did each prompt get its own answer?\n2. Did a slow prompt hold up the rest?\n3. Did quality drop when the batch grew?\n4. Did the log keep each prompt separate?\nBatching raises throughput. It should not mix two customers' facts.",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270110-2130",
-      "at": "2027-01-10T21:30+00:00",
-      "text": "How an evaluation set tells a demo from a reliable agent.\nCollect questions the agent will actually see, including the awkward ones. Write the expected result for each. Run the set after every prompt change.\nA demo can stay perfect while the set quietly gets worse.\n\nDid the set get worse after the last prompt change?",
       "channels": [
         "threads"
       ],
@@ -1298,14 +1145,6 @@
       ]
     },
     {
-      "id": "x-20270111-1530",
-      "at": "2027-01-11T15:30+00:00",
-      "text": "Most people think more context means perfect recall.\nThe model rereads what still fits. A detail can sit in the window and still get less attention than the latest lines.\nAsk the model to quote the critical fact back.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270111-1800",
       "at": "2027-01-11T18:00+00:00",
       "text": "How a standing brief steers an AI agent.\nThe brief holds the lasting rules. The prompt holds today's task.\nIf the brief is vague, every prompt has to repeat the rules, and one missed line changes the behaviour.",
@@ -1317,15 +1156,6 @@
       "id": "x-20270111-1900",
       "at": "2027-01-11T19:00+00:00",
       "text": "Agent log fields ranked by how much they help a later review.\n1. The tool result\n2. The record before and after\n3. The stop reason\n4. The model name and time\nThe criterion is whether a stranger could reconstruct the decision. A success flag alone cannot do that.",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270111-2130",
-      "at": "2027-01-11T21:30+00:00",
-      "text": "Many people expect triggers and workers to be the same process.\nThe trigger only places the job. A worker later picks it up, runs the steps, and writes the result. If the worker dies mid job, the queue still holds the unfinished item.",
       "channels": [
         "threads"
       ],
@@ -1349,14 +1179,6 @@
       ]
     },
     {
-      "id": "x-20270112-1530",
-      "at": "2027-01-12T15:30+00:00",
-      "text": "Safety filters sit around a model, not inside the chat bubble.\nThe prompt can be blocked before the model sees it. The reply can be blocked before the reader sees it.\nA filter is a gate. It does not teach the model a new fact.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270112-1800",
       "at": "2027-01-12T18:00+00:00",
       "text": "Most people think asking AI for the answer is the same as learning it.\nA fluent reply can feel like understanding. The test is whether you can explain the idea later with the chat closed.\nAsk AI to question you. Then answer without looking.",
@@ -1368,15 +1190,6 @@
       "id": "x-20270112-1900",
       "at": "2027-01-12T19:00+00:00",
       "text": "How batching lets a server answer several prompts together.\nThe GPU works on a group of requests in one pass. Throughput rises. A single prompt may wait a little longer for the group to fill.\nWatch both numbers. A busy server can still feel slow to one person.",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270112-2130",
-      "at": "2027-01-12T21:30+00:00",
-      "text": "Idempotency means the same job can arrive twice and still change the record once.\nThe worker looks for a job id it has already finished. If that id is present, it returns the old result and writes nothing new.\nA retry is safe only when the step can recognise its own earlier success.\n\nHave you seen a retry write the same record a second time?",
       "channels": [
         "threads"
       ],
@@ -1400,14 +1213,6 @@
       ]
     },
     {
-      "id": "x-20270113-1530",
-      "at": "2027-01-13T15:30+00:00",
-      "text": "Agent memory sources ranked by how long they last.\n1. The current turn in the prompt\n2. Tool results stored for this run\n3. A notes file read at the start\n4. A row from an earlier run\nThe criterion is how long the fact survives. A fact held only in this turn vanishes at the end.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270113-1800",
       "at": "2027-01-13T18:00+00:00",
       "text": "Token counts need a tokenizer check.\n1. Use the tokenizer for that model.\n2. Count the brief, the notes, and the answer.\n3. Leave room for the reply.\n4. Recheck after you paste a long source.\nA count from the wrong tokenizer can still overflow.",
@@ -1419,15 +1224,6 @@
       "id": "x-20270113-1900",
       "at": "2027-01-13T19:00+00:00",
       "text": "Most people think short prompts use little compute.\nThe standing brief, the chat history, and the retrieved notes all count. A one line question can still carry a long hidden packet.\nLook at the full token count, not at the sentence the person typed.",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270113-2130",
-      "at": "2027-01-13T21:30+00:00",
-      "text": "A step limit ends an agent loop that cannot finish.\n1. The runtime counts each model turn.\n2. Each tool call adds to that count.\n3. At the limit, the loop stops even if the goal is unmet.\n4. The log records the limit as the stop reason.\nWithout the limit, a useless tool result can keep the same call repeating.\n\nWhat stop reason does the log show when that limit is hit?",
       "channels": [
         "threads"
       ],
@@ -1451,14 +1247,6 @@
       ]
     },
     {
-      "id": "x-20270114-1530",
-      "at": "2027-01-14T15:30+00:00",
-      "text": "Many people expect fluent agent drafts to need no source check.\nThe draft can sound finished while a date or a name is wrong. Ask the agent to point at the source line for each specific claim.\nIf it cannot point, the claim stays unchecked.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270114-1800",
       "at": "2027-01-14T18:00+00:00",
       "text": "How a GPU and a CPU share an AI server.\nThe CPU runs the request and the ordinary logic. The GPU runs the heavy repeated maths inside the model.\nIf either chip is starved of memory or power, the reply slows down.",
@@ -1470,15 +1258,6 @@
       "id": "x-20270114-1900",
       "at": "2027-01-14T19:00+00:00",
       "text": "Cloud regions are physical places with plain names.\nA prompt sent to one region is answered on hardware in that region. Distance changes wait time. Location can also change which rules apply to the data.\nPick the region on purpose. The default is still a real building.\n\nWhich region would you pick if wait time mattered more than habit?",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270114-2130",
-      "at": "2027-01-14T21:30+00:00",
-      "text": "Retry delays ranked by how long the worker waits.\n1. Retry at once after a brief network blip\n2. Wait a few seconds and try again\n3. Wait longer after repeated failures\n4. Stop and leave the job for a person\nThe criterion is how long the worker pauses. Waiting longer helps when the far side is overloaded, and it does nothing if the input itself is wrong.\n\nWhich of those waits would you use after a timeout rather than a bad input?",
       "channels": [
         "threads"
       ],
@@ -1502,14 +1281,6 @@
       ]
     },
     {
-      "id": "x-20270115-1530",
-      "at": "2027-01-15T15:30+00:00",
-      "text": "Reasons an AI reply can feel slow, ranked.\n1. The request waited in a GPU queue\n2. The weights were still loading\n3. The region was far from the reader\n4. The app drew the tokens late\nThe criterion is where the seconds usually go.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270115-1800",
       "at": "2027-01-15T18:00+00:00",
       "text": "Planning writes the steps before any tool runs. Reacting chooses the next step after each result.\nA planner stays on a stable path. A reacting agent can change course when a tool returns something unexpected.\nMost agent loops react, even when the goal sounds like a plan.",
@@ -1521,15 +1292,6 @@
       "id": "x-20270115-1900",
       "at": "2027-01-15T19:00+00:00",
       "text": "Read the model card before an AI agent trusts it.\n1. Intended use\n2. Training data notes\n3. Known failure cases\n4. Evaluation results\nIf the card hides the failures, ask for the missing page before you trust the model with a live job.",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270115-2130",
-      "at": "2027-01-15T21:30+00:00",
-      "text": "How four minutes can test an AI summary.\nRead the summary once. Open the source. Find each specific claim in the summary and mark the line that supports it. Any claim with no line comes out.\nA summary that cannot be traced is a rewrite, not a record of the source.\n\nWhich claim in the last summary had no line in the source?",
       "channels": [
         "threads"
       ],
@@ -1553,14 +1315,6 @@
       ]
     },
     {
-      "id": "x-20270116-1530",
-      "at": "2027-01-16T15:30+00:00",
-      "text": "How a tool loop should work inside an AI agent.\nThe agent calls a tool, reads the result, and only then chooses the next step.\nIf the tool sends an empty value, the loop stops. The next step must not paper over that empty value.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270116-1800",
       "at": "2027-01-16T18:00+00:00",
       "text": "Places an AI agent search can fail, checked in order.\n1. The note was never stored.\n2. The note used a nickname the index missed.\n3. The top hit is close in wording, wrong in meaning.\n4. The agent ignored the hit.\nIf the hit lacks the claim, search did not save you.",
@@ -1572,15 +1326,6 @@
       "id": "x-20270116-1900",
       "at": "2027-01-16T19:00+00:00",
       "text": "Queue delays ranked by where the job waits.\n1. Behind older jobs already in the queue\n2. While no worker is free\n3. During a retry wait after a failure\n4. Inside a tool call that has not returned\nThe criterion is where the clock is spent. A slow model is only one of those waits.\n\nWhich of those waits would a step limit fail to catch?",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270116-2130",
-      "at": "2027-01-16T21:30+00:00",
-      "text": "Many people expect agent loops to end when the model feels finished.\nThe runtime ends the loop when the model writes a final reply, a guardrail blocks the next action, or the step limit is reached.\nA model that keeps calling tools has not ended the loop. The runtime has simply not stopped it yet.",
       "channels": [
         "threads"
       ],
@@ -1604,14 +1349,6 @@
       ]
     },
     {
-      "id": "x-20270117-1530",
-      "at": "2027-01-17T15:30+00:00",
-      "text": "Placements for a model, ranked by how local the prompt stays.\n1. On the device\n2. On a machine in the same building\n3. In a nearby cloud region\n4. In a distant region\nThe criterion is how far the prompt goes.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270117-1800",
       "at": "2027-01-17T18:00+00:00",
       "text": "Most people think green ticks prove the CRM changed.\nOpen the record. If the old value is still there, the automation did not finish, whatever the status note says.\nThe record is the truth. The tick is a claim.",
@@ -1623,15 +1360,6 @@
       "id": "x-20270117-1900",
       "at": "2027-01-17T19:00+00:00",
       "text": "How latency splits across model and network.\nThe prompt leaves the device, crosses the network, waits for a GPU, and the first token comes back. Each hop adds time.\nA faster model cannot hide a slow hop. Measure the pieces before you change the model.\n\nWhich hop would you measure first if the reply felt slow?",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270117-2130",
-      "at": "2027-01-17T21:30+00:00",
-      "text": "Handoff notes matter when an agent cannot finish.\nThe note should list what it found, what it tried, and what is still missing. The next person should not have to start from a blank page.\nA stop without a note wastes the work the agent already did.\n\nWould the next person know what is still missing from that handoff note?",
       "channels": [
         "threads"
       ],
@@ -1655,14 +1383,6 @@
       ]
     },
     {
-      "id": "x-20270118-1530",
-      "at": "2027-01-18T15:30+00:00",
-      "text": "A slow first AI agent reply deserves these checks.\n1. Were the weights still loading?\n2. Was the GPU queue already full?\n3. Did the request go to a distant region?\n4. Did a cache miss force the full path?\nLater replies can be fast while the first pays the setup cost.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270118-1800",
       "at": "2027-01-18T18:00+00:00",
       "text": "Use AI to find the hole in your argument, not to write it.\nState your claim in one sentence. Ask AI for the strongest objection. Answer that objection with a source, in your own words.\nIf you cannot answer it, the claim was thinner than it felt.",
@@ -1674,15 +1394,6 @@
       "id": "x-20270118-1900",
       "at": "2027-01-18T19:00+00:00",
       "text": "Most people think caching always tells the faster truth.\nThe first request does the full work. A later similar request can reuse the stored copy. If the source changed, the copy is fast and wrong.\nDate the cache. Speed without a date is a risk.\n\nWhen was the cached copy stored, and has the source changed since?",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270118-2130",
-      "at": "2027-01-18T21:30+00:00",
-      "text": "Tool calls are easier to audit with these checks.\n1. The allowed tool list is short.\n2. Inputs and results are both logged.\n3. A write waits until the result is visible.\n4. A failed call stops the job.\nAn agent that hides its tool results cannot be reviewed.\n\nCan a reviewer see the tool result before the write in your current log?",
       "channels": [
         "threads"
       ],
@@ -1706,14 +1417,6 @@
       ]
     },
     {
-      "id": "x-20270119-1530",
-      "at": "2027-01-19T15:30+00:00",
-      "text": "Most people think retries are always safe.\nA retry is safe when the step can run twice and still leave one result. A write that already succeeded is not safe to repeat unless the step checks for that earlier success.\nThe second attempt must recognise the first one.",
-      "channels": [
-        "x"
-      ]
-    },
-    {
       "id": "x-20270119-1800",
       "at": "2027-01-19T18:00+00:00",
       "text": "How a cold start differs from a warm reply.\nThe first request of the morning may wait while the server loads the weights. Later requests reuse those weights and skip that wait.\nIf only the first reply is slow, look at loading and queues first.",
@@ -1725,15 +1428,6 @@
       "id": "x-20270119-1900",
       "at": "2027-01-19T19:00+00:00",
       "text": "A fluent AI agent demo can hide a weak evaluation.\nThe demo shows one clean path. The evaluation uses known questions, including hard ones, and marks the misses.\nKeep the hard questions in the set, even when the demo looks perfect.",
-      "channels": [
-        "threads"
-      ],
-      "topic": "AI Threads"
-    },
-    {
-      "id": "x-20270119-2130",
-      "at": "2027-01-19T21:30+00:00",
-      "text": "Most people think sure tones mean the model checked its facts.\nThe model predicts likely text. It does not open a source unless the system around it fetches one. A sure tone can sit on top of a missing fact.\nAsk for the source line. If none appears, the claim is still unchecked.",
       "channels": [
         "threads"
       ],

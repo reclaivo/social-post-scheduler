@@ -11,10 +11,10 @@ If this scheduler holds more than 6 scheduled posts on a channel, it deletes onl
 future posts until the channel total is 6, and marks those posts unqueued in `posts/posts.json` so
 they can be added again later in date order.
 
-The posting schedule is three posts a day per platform, plus the owner's own 13:00 UK post.
+The posting schedule is three posts a day per platform, including the owner's own 13:00 UK post.
 The scheduler keeps only these slots:
-- Threads: 08:30, 19:00 and 21:30 UK
-- X: 09:00, 15:30 and 18:00 UK
+- Threads: 08:30 and 19:00 UK
+- X: 09:00 and 18:00 UK
 
 The top-up script never pushes any other slot to Buffer. Queued scheduler posts in a removed slot
 are deleted. The 13:00 UK posts are left alone. Buffer posts the scheduler did not create are left alone.
@@ -46,7 +46,7 @@ Append new entries to the `posts` array in `posts/posts.json` and commit. Leave 
 Rules:
 - `id` must be unique. Use `x-YYYYMMDD-HHMM` in UK time.
 - `at` is UK time with an explicit offset: `+00:00` from late October to late March, `+01:00` from late March to late October.
-- Use only the scheduler slots: Threads `08:30`, `19:00` and `21:30` UK, X `09:00`, `15:30` and `18:00` UK. Put `"threads"` on the Threads posts and `"x"` on the X posts. Any other slot is skipped and is not sent to Buffer.
+- Use only the scheduler slots: Threads `08:30` and `19:00` UK, X `09:00` and `18:00` UK. Put `"threads"` on the Threads posts and `"x"` on the X posts. Any other slot is skipped and is not sent to Buffer.
 - Keep every post on niche: how AI agents and automation work, general tech such as LLMs, tokens, context windows, data centres, GPUs, caching, APIs, cloud and chips, and using AI to become smarter. Rough mix: about 55% how agents and automation work, about 33% how AI and tech work, about 12% learning, testing yourself, and checking an AI answer against sources, without promoting a tool. Refund, return, form, receptionist, booking, delivery and travel topics are skipped even when AI is mentioned.
 - Explain how things work. Do not write posts about saving time, efficiency, productivity, or why someone should automate. Agent posts should cover mechanics such as the agent loop, tool calls, retries, queues, webhooks, memory, step limits, evaluation, and guardrails.
 - Make posts save worthy: short checklists and how it works explainers that a reader would regret losing.

@@ -826,12 +826,12 @@
       "text": "How retrieval puts notes in front of an AI agent.\nThe system searches a store of documents, picks the passages that match the question, and pastes those passages into the prompt. The agent then writes from that packet, not from memory alone.\nIf the search misses the right page, the answer can still sound sure. Check that the quoted passage actually contains the claim.\n\nDoes the quoted passage actually contain the claim you plan to reuse?"
     },
     "x-20270101-1900|threads": {
-      "state": "deleted",
-      "buffer_post_id": "6b32b63e342c77b88149ce5e",
-      "status": "deleted",
+      "state": "created",
+      "buffer_post_id": "6b37fb51392b2fb2d3dd0d3d",
+      "status": "sent",
       "due_at": "2027-01-01T19:00:00+00:00",
-      "recorded_at": "2026-12-28T19:19:26+00:00",
-      "text": "Most people think fluent prose is a checked fact.\nThe model continues text in a likely way. Likely is not the same as sourced. A date, a figure, or a name still needs a page behind it.\nPolish is a writing skill. Accuracy is a separate check."
+      "source": "publish_now",
+      "recorded_at": "2027-01-01T19:15:39+00:00"
     },
     "x-20261231-0900|x": {
       "state": "created",

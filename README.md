@@ -19,6 +19,11 @@ The scheduler keeps only these slots:
 The top-up script never pushes any other slot to Buffer. Queued scheduler posts in a removed slot
 are deleted. The 13:00 UK posts are left alone. Buffer posts the scheduler did not create are left alone.
 
+GitHub's `*/15` cron is a backup. The **Slot timer** Action sleeps until 1 minute after the next
+`ALLOWED_SLOTS` time in Europe/London (sleep capped at 5 h 45 min), dispatches Buffer top-up on
+`main`, then dispatches itself again. Duplicate timer runs cannot publish twice: Buffer top-up
+stays idempotent through `state.json`, Buffer text matches, and the `buffer-topup` concurrency group.
+
 ## Files
 
 | File | Purpose |
@@ -26,8 +31,10 @@ are deleted. The 13:00 UK posts are left alone. Buffer posts the scheduler did n
 | `posts/posts.json` | The planned posts. Add each new week here. |
 | `state.json` | Written by the Action. Records what has been scheduled so nothing is posted twice. Do not edit. |
 | `config.json` | Buffer organisation and channel ids, queue limit, lead time (10 minutes), Threads topic, and `x_cutoff_hour_london` (16). The live cap is `MAX_TOTAL_SCHEDULED_PER_CHANNEL` (6) in `scripts/topup.py`. |
-| `scripts/topup.py` | The script the Action runs. Python standard library only. |
+| `scripts/topup.py` | The script the Action runs. Python standard library only. `ALLOWED_SLOTS` is the single source of slot times. |
+| `scripts/slot_timer.py` | Plans the next slot wait for the Slot timer Action. |
 | `.github/workflows/buffer-topup.yml` | The schedule, plus a manual run (Actions tab, Buffer top-up, Run workflow, optional dry run). |
+| `.github/workflows/slot-timer.yml` | Self-chaining timer that wakes 1 minute after each London slot and dispatches Buffer top-up. A `*/30` cron restarts the chain if it stops. |
 
 ## Adding a week of posts
 

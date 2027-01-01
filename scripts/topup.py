@@ -356,6 +356,85 @@ def allowed_slot(channel, due):
     return (local.hour, local.minute) in allowed
 
 
+# Slot timer wakes this long after the London slot so Buffer has a moment to send.
+SLOT_WAKE_AFTER = dt.timedelta(minutes=1)
+# Stay under the GitHub Actions 6 hour job limit.
+MAX_SLOT_SLEEP = dt.timedelta(hours=5, minutes=45)
+
+
+def allowed_slot_clocks():
+    """Unique (hour, minute) pairs from ALLOWED_SLOTS, the single source of slot times."""
+    clocks = set()
+    for slots in ALLOWED_SLOTS.values():
+        clocks.update(slots)
+    return clocks
+
+
+def london_slot_datetime(day, hour, minute):
+    """Aware Europe/London datetime for a civil clock time on `day`."""
+    return dt.datetime(day.year, day.month, day.day, hour, minute, tzinfo=LONDON)
+
+
+def next_slot_london(now=None):
+    """Next ALLOWED_SLOTS instant whose wake time (slot + 1 minute) is still ahead.
+
+    Uses Europe/London so GMT and BST both follow the London clock. A slot stays
+    current until one minute after it, which is when the slot timer wakes.
+    """
+    if now is None:
+        now = now_utc()
+    if now.tzinfo is None:
+        raise ValueError("now must be timezone-aware")
+    now_abs = now.astimezone(dt.timezone.utc)
+    london_now = now.astimezone(LONDON)
+    clocks = sorted(allowed_slot_clocks())
+    if not clocks:
+        raise RuntimeError("ALLOWED_SLOTS is empty")
+    for day_offset in range(0, 8):
+        day = (london_now + dt.timedelta(days=day_offset)).date()
+        for hour, minute in clocks:
+            slot = london_slot_datetime(day, hour, minute)
+            if slot.astimezone(dt.timezone.utc) + SLOT_WAKE_AFTER > now_abs:
+                return slot
+    raise RuntimeError("no upcoming scheduler slot in the next week")
+
+
+def slot_channels(slot):
+    """Channels that publish at this London slot, from ALLOWED_SLOTS."""
+    local = slot.astimezone(LONDON)
+    clock = (local.hour, local.minute)
+    return sorted(ch for ch, slots in ALLOWED_SLOTS.items() if clock in slots)
+
+
+def plan_slot_wait(now=None, max_sleep=None):
+    """How long the slot timer should sleep, and whether that sleep reaches the slot."""
+    if now is None:
+        now = now_utc()
+    if max_sleep is None:
+        max_sleep = MAX_SLOT_SLEEP
+    slot = next_slot_london(now)
+    wake = slot + SLOT_WAKE_AFTER
+    delay = (wake.astimezone(dt.timezone.utc) - now.astimezone(dt.timezone.utc)).total_seconds()
+    if delay < 0:
+        delay = 0.0
+    max_seconds = max_sleep.total_seconds()
+    capped = delay > max_seconds
+    if capped:
+        sleep_seconds = int(max_seconds)
+    else:
+        sleep_seconds = int(delay)
+        if sleep_seconds < delay:
+            sleep_seconds += 1
+    return {
+        "slot": slot,
+        "wake": wake,
+        "sleep_seconds": sleep_seconds,
+        "capped": capped,
+        "reached_slot": not capped,
+        "channels": slot_channels(slot),
+    }
+
+
 def schedules_on_x(due, cutoff_hour):
     """True when `due` is strictly before cutoff_hour:00 in Europe/London."""
     if cutoff_hour is None:
@@ -974,6 +1053,7 @@ def main():
                 published.append(label + " shareNow (dry-run)")
                 continue
             entries[skey] = {"state": "pending", "due_at": due.isoformat(),
+                             "text": text,
                              "recorded_at": now_utc().isoformat(timespec="seconds")}
             save_json(STATE_FILE, state)
             state_changed = True
@@ -991,6 +1071,7 @@ def main():
                 post = res["post"]
                 entries[skey] = {"state": "created", "buffer_post_id": post["id"], "status": "sent",
                                  "due_at": due.isoformat(), "source": "publish_now",
+                                 "text": text,
                                  "recorded_at": now_utc().isoformat(timespec="seconds")}
                 save_json(STATE_FILE, state)
                 idx.add({"id": post["id"], "status": post.get("status") or "sent", "dueAt": post.get("dueAt"),

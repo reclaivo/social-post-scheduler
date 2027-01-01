@@ -1,0 +1,49 @@
+name: Slot timer
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Self-healing backup if the chained run dies. GitHub cron can start late.
+    - cron: "*/30 * * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: slot-timer
+  cancel-in-progress: false
+
+jobs:
+  timer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Plan next slot
+        id: plan
+        run: python3 scripts/slot_timer.py --plan
+
+      - name: Sleep until slot or cap
+        run: |
+          echo "Sleeping ${{ steps.plan.outputs.sleep_seconds }}s toward ${{ steps.plan.outputs.next_slot_london }} (${{ steps.plan.outputs.channels }}); wake ${{ steps.plan.outputs.wake_at_london }}; capped=${{ steps.plan.outputs.capped }}"
+          sleep "${{ steps.plan.outputs.sleep_seconds }}"
+
+      - name: Dispatch Buffer top-up
+        if: steps.plan.outputs.reached_slot == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run buffer-topup.yml --ref main
+
+      - name: Continue the slot-timer chain
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run slot-timer.yml --ref main

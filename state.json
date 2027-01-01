@@ -820,7 +820,7 @@
     "x-20270101-0830|threads": {
       "state": "created",
       "buffer_post_id": "6b32b63d308dc3a0c63d776f",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2027-01-01T08:30:00+00:00",
       "recorded_at": "2026-12-28T19:19:26+00:00",
       "text": "How retrieval puts notes in front of an AI agent.\nThe system searches a store of documents, picks the passages that match the question, and pastes those passages into the prompt. The agent then writes from that packet, not from memory alone.\nIf the search misses the right page, the answer can still sound sure. Check that the quoted passage actually contains the claim.\n\nDoes the quoted passage actually contain the claim you plan to reuse?"
@@ -852,7 +852,7 @@
     "x-20270101-0900|x": {
       "state": "created",
       "buffer_post_id": "6b32cbd0308dc3a0c645cd3e",
-      "status": "scheduled",
+      "status": "sent",
       "due_at": "2027-01-01T09:00:00+00:00",
       "recorded_at": "2026-12-28T20:51:28+00:00",
       "text": "A failed tool call changes the next agent step.\n1. The runtime records the error or empty result.\n2. That result enters the agent state.\n3. The model sees the failure next turn.\n4. A retry runs only if the step is safe to repeat.\nA write that already landed must not go out twice."

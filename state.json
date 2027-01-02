@@ -874,12 +874,13 @@
       "text": "How a retry differs from a second fresh run.\nA retry repeats the same step after a timeout or a temporary error. The input should be the same, and the step should be safe to run twice.\nIf the first attempt already wrote the record, a blind retry can write it again."
     },
     "x-20270102-0830|threads": {
-      "state": "deleted",
-      "buffer_post_id": "6b33afbff825697b223bd553",
-      "status": "deleted",
+      "state": "created",
+      "buffer_post_id": "6b38b5e157624d7ef7379ba9",
+      "status": "sent",
       "due_at": "2027-01-02T08:30:00+00:00",
-      "recorded_at": "2026-12-29T13:03:59+00:00",
-      "text": "Read a model card with these four looks.\n1. What job the model was built for.\n2. Which languages and data it saw.\n3. Where the authors say it fails.\n4. Which tests they actually ran.\nA card that skips the failures is a brochure, not a brief.\n\nWhich failure on that card would change whether you use the model?"
+      "source": "publish_now",
+      "text": "A model card that skips failures is a brochure, not a brief.\n\nBefore choosing an AI model, check:\n\n1. The job it was built for.\n2. The languages and data it saw.\n3. Where its authors say it fails.\n4. Which tests they actually ran.\n\nModel builders should be judged first on how openly they list failures.",
+      "recorded_at": "2027-01-02T08:31:39+00:00"
     },
     "x-20270102-1800|x": {
       "state": "deleted",

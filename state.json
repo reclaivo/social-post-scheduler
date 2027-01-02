@@ -866,12 +866,13 @@
       "text": "Inference is the moment the model answers.\nTraining already stored the weights. The prompt arrives, the model predicts tokens, and the reply comes back.\nA fact from this morning is unknown unless the prompt or a retrieved note carries it."
     },
     "x-20270102-0900|x": {
-      "state": "deleted",
-      "buffer_post_id": "6b33afbe816c717eb71a1c33",
-      "status": "deleted",
+      "state": "created",
+      "buffer_post_id": "6b38bcda6f411e80c7f465bf",
+      "status": "sent",
       "due_at": "2027-01-02T09:00:00+00:00",
-      "recorded_at": "2026-12-29T13:03:58+00:00",
-      "text": "How a retry differs from a second fresh run.\nA retry repeats the same step after a timeout or a temporary error. The input should be the same, and the step should be safe to run twice.\nIf the first attempt already wrote the record, a blind retry can write it again."
+      "source": "publish_now",
+      "text": "A retry after a timeout can write the same record twice.\n\nA retry repeats the same step with the same input.\nOnly retry steps safe to run twice. The first write may have landed.\n\nWhich writes should never be retried automatically?",
+      "recorded_at": "2027-01-02T09:01:15+00:00"
     },
     "x-20270102-0830|threads": {
       "state": "created",
